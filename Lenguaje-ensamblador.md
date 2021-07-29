@@ -33,19 +33,19 @@ Un programa completo en ensamblador consiste de varias partes, pero por lo gener
 
 ## Comentarios
 
-Se emplea punto y coma `(;)` para indicar el inicio del comentario. Los comentarios se pueden colocar en cualquier lugar del código. Todo caracter colocado luego del `;` será ignorado por el ensamblador y considerado como comentario.
+Se emplea punto y coma `(;)` para indicar el inicio del comentario. Los comentarios se pueden colocar en cualquier lugar del código. Todo caracter colocado luego del `;` será ignorado por el ensamblador y considerado como comentario. [↑](#contenidos)
 
 ## Valores Numéricos
 
-Los valores numéricos pueden ser especificados en formato decimal, octal o hexadecimal. En _nasm_, por defecto, se emplea la base decimal. Si se desea emplear la base octal, se deberá  indicar una `q` al final del número, y si se desea emplear la base hexadecimal, el número deberá ser precedido por un `0x`.
+Los valores numéricos pueden ser especificados en formato decimal, octal o hexadecimal. En _nasm_, por defecto, se emplea la base decimal. Si se desea emplear la base octal, se deberá  indicar una `q` al final del número, y si se desea emplear la base hexadecimal, el número deberá ser precedido por un `0x`. [↑](#contenidos)
 
 ## Definiciones
 
-El valor de una definición no puede variar durante la ejecución del programa. Estas son substituidas por sus valores definidos durante el proceso de ensamblaje. Debido a esto, a las definiciones no se les asigna una dirección de memoria. Esto les da mayor flexibilidad en su uso debido a que no se les asigna un tipo de dato específico. Para realizar una definición se emplea la directiva `.equ`.
+El valor de una definición no puede variar durante la ejecución del programa. Estas son substituidas por sus valores definidos durante el proceso de ensamblaje. Debido a esto, a las definiciones no se les asigna una dirección de memoria. Esto les da mayor flexibilidad en su uso debido a que no se les asigna un tipo de dato específico. Para realizar una definición se emplea la directiva `.equ`. [↑](#contenidos)
 
 ## Sección .data
 
-En esta sección se ubican las variables y constantes. Los nombres deben empezar con letras, y al momento de ser declaradas se debe indicar su nombre, tipo de dato y valor inicial.
+En esta sección se ubican las variables y constantes. Los nombres deben empezar con letras, y al momento de ser declaradas se debe indicar su nombre, tipo de dato y valor inicial. [↑](#contenidos)
 
 Los tipos de datos que soporta _nasm_ son los siguientes:
 
@@ -60,7 +60,7 @@ Los tipos de datos que soporta _nasm_ son los siguientes:
 
 ## Sección .bss
 
-En esta sección se ubican las variables que no tienen valores iniciales. En su declaración se aplican las mismas reglas que en la sección `.data`.
+En esta sección se ubican las variables que no tienen valores iniciales. En su declaración se aplican las mismas reglas que en la sección `.data`. [↑](#contenidos)
 
 | Declaración |      Significado      |
 |:-----------:|:---------------------:|
@@ -104,7 +104,7 @@ La tabla se puede extender con los registros de propósito general que faltan, y
 
 ![Registro rax](https://i.stack.imgur.com/fFSF3.png)
 
-El gráfico aplica para todos los registros del procesador.
+El gráfico aplica para todos los registros del procesador. [↑](#contenidos)
 
 ## Registros de banderas
 
@@ -273,7 +273,7 @@ Ejemplo:
     jle notNewMax
 ```
 
-Tome en cuenta la tabla no incluye todos los casos. [↑](#contenidos)
+Tome en cuenta que la tabla no incluye todos los casos. [↑](#contenidos)
 
 ## Iteraciones
 
