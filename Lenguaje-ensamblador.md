@@ -15,10 +15,10 @@
   * [Instrucciones aritméticas](#instrucciones-aritméticas)
   * [Instrucciones lógicas](#instrucciones-lógicas)
   * [Instrucciones de control](#instrucciones-de-control)
-  * Etiquetas
-  * Saltos sin condición
-  * Saltos con condición
-  * Iteraciones
+  * [Etiquetas](#etiquetas)
+  * [Saltos sin condición](#saltos-sin-condición)
+  * [Saltos con condición](#saltos-con-condición)
+  * [Iteraciones](#iteraciones)
 * ## [Ejemplos](#ejemplos-1)
 
 # Formato de un código ensamblador
@@ -80,6 +80,8 @@ section .text
 _start
 ```
 
+Tenga en cuenta que esto solo se cumple cuando el enlazador es `ld`, en caso se emplee otro enlazador, el código requerido cambiará. [↑](#contenidos) 
+
 # Registros
 
 La memoria de un ordenador es esencialmente un arreglo de bytes que el software emplea para instrucciones y datos. Los registros son un tipo especial de memoria que permiten al CPU accesar a datos de forma muy rápida. Los CPUs x86-64 tienen 16 registros de propósito general de 64 bits y 16 registros especiales para datos en coma flotante. Esto último pueden ser de 128 a 256 bits dependiendo del modelo del CPU y permiten operar múltiples valores enteros o en coma flotante.
@@ -116,9 +118,11 @@ La lista de banderas que se pueden emplear es la siguiente:
 |    AF   |                Adjust Flag (Bandera de ajuste)                |
 |    IF   | Interrupt Enable Flag (Bandera para habilitar interrupciones) |
 
+Por lo general, el registro de banderas no es modificado directamente por el programador [↑](#contenidos).
+
 # Modos de direccionamiento
 
-Por su naturaleza CISC, los procesadores x86-64 admiten una variedad de modos de direccionamiento. Un modo de direccionamiento es una expresión que calcula una dirección en la memoria para leer o escribir. Estas expresiones se utilizan como origen o destino para una instrucción `mov` y otras instrucciones que acceden a la memoria. El siguiente código demuestra como escribir el valor inmediato `1` en varias ubicaciones de memoria en un ejemplo para cada uno de los modos de direccionamiento disponible:
+Por su naturaleza CISC, los procesadores x86-64 admiten una variedad de modos de direccionamiento. Un modo de direccionamiento es una expresión que calcula una dirección en la memoria para leer o escribir. Estas expresiones se utilizan como origen o destino para una instrucción `mov` y otras instrucciones que acceden a la memoria. El siguiente código demuestra como escribir el valor inmediato `1` en varias ubicaciones de memoria en un ejemplo para cada uno de los modos de direccionamiento disponible. [↑](#contenidos)
 
 ```asm
     mov 0x604892,      1 ; modo directo (la dirección es un valor constante)
@@ -150,7 +154,7 @@ Los parámetros de las llamadas al sistema se indican en registros específicos,
 
 Dependiendo de la llamada al sistema que se está realizando la cantidad de parámetros variará; sin embargo, se debe tener en cuenta que el ID de la llamada al sistema siempre se deberá indicar.
 
-Luego de que los parámetros estén fijos, se deberá ejecutar la instrucción `syscall`. Esta instrucción pondrá el programa en pausa, y le dará el control al sistema operativo, el cual ejecutará la llamada indicada en el registro `rax`.
+Luego de que los parámetros estén fijos, se deberá ejecutar la instrucción `syscall`. Esta instrucción pondrá el programa en pausa, y le dará el control al sistema operativo, el cual ejecutará la llamada indicada en el registro `rax`. [↑](#contenidos)
 
 # Conjunto de instrucciones
 
@@ -164,10 +168,84 @@ Las instrucciones serán presentadas por funcionalidad y en el siguiente orden:
 
 ## Instrucciones para mover datos
 
+Mover datos es una tarea fundamental en el lenguaje ensamblador. El comando básico para mover datos de/hacia un registro es `mov`. Con esta instrucción se pueden mover constantes, direcciones y contenidos de posiciones de memoria a registros, mover datos de un registro a otro y mover datos de un registro a una posición de memoria. 
+
+```asm
+    mov rax, 100 ; rax <- 100
+    mov rax, a   ; rax <- a
+    mov rax, [a] ; rax <- el contenido de la dirección a
+    mov [a], rax ; el valor de rax se escribe en el contenido de la dirección a 
+    mov rax, rbx ; rax <- rbx
+```
+
+Cuando realizamos un acceso a memoria, la mayoría de veces el tamaño del operando es obvio. Por ejemplo, la siguiente instrucción:
+
+```asm
+    mov eax, [rbx]
+```
+
+Mueve una palabra doble (32 bits); sin embargo, en algunos casos puede haber confusión sobre el tamaño del operando. Por ejemplo:
+
+```asm
+    inc [rbx]
+```
+
+Debido a que el tamaño del operando no está claro, se recomienda emplear un **calificador de tamaño** para que quede claro el tamaño del operando. Los calificadores pueden ser: byte, word, dword y qword. Con esta aclaración, el ejemplo anterior queda de la siguiente manera:
+
+```asm
+    inc byte [rbx]
+```
+
+De esta forma, ahora el ensamblador sabe que solo debe incrementar un byte. [↑](#contenidos)
+
 ## Instrucciones aritméticas
+
+Estas instrucciones permiten ejecutar operaciones de suma, resta, multiplicación y división sobre valores enteros.
+
+```asm
+    inc rax      ; rax <- rax + 1
+    add rax, rbx ; rax <- rax + rbx
+    dec rax      ; rax <- rax - 1
+    sub rax, rbx ; rax <- rax - rbx
+```
+
+Cuando se usan estas instrucciones, se recomienda que los operandos sean del mismo tamaño. [↑](#contenidos)
 
 ## Instrucciones lógicas
 
+Estas instrucciones permiten ejecutar operaciones del álgebra de Boole, bit a bit entre los operandos.
+
+```asm
+    neg rax      ; rax <- ! rax
+    and rax, rbx ; rax <- rax && rbx
+    or  rax, rbx ; rax <- rax || rbx
+    xor rax, rbx ; rax <- rax xor rbx
+```
+
+Cuando se usan estas instrucciones, se recomienda que los operandos sean del mismo tamaño. [↑](#contenidos)
+
 ## Instrucciones de control
+
+Para la implementación de estructuras condicionales e iterativas, y se emplean en conjunto instrucciones de comparación e instrucciones de salto. Los saltos pueden ser con condición o sin condición. [↑](#contenidos)
+
+## Etiquetas
+
+Una etiqueta es una ubicación en un programa, la cual será empleada por una instrucción de control. Por lo general, los nombres de las etiquetas están compuestos solo por letras, pero pueden contener números y algunos caracteres especiales; sin embargo, el uso de estos últimos no es recomendado. Luego de definir una etiqueta se deben usar los dos puntos (`:`). [↑](#contenidos)
+
+## Saltos sin condición
+
+Permite un salto a una etiqueta específica del programa. Para esto se emplea la instrucción `jmp`.
+
+```asm
+    jmp loopStart ; saltar a la etiqueta loopStart
+    jmp ifDone    ; saltar a la etiqueta ifDone
+    jmp end       ; saltar a la etiqueta end
+```
+
+La etiqueta puede estar en cualquier lugar del segmento `.text`. [↑](#contenidos)
+
+## Saltos con condición
+
+## Iteraciones
 
 # Ejemplos
