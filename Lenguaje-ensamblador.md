@@ -8,13 +8,13 @@
   * [Sección .text](#sección-text)
 * ## [Registros](#registros)
   * [Registro de banderas](#registros-de-banderas)
-* ## [Modos de direccionamiento](#modos-de-direccionamiento)
+* ## [Modos de direccionamiento](#modos-de-direccionamiento-1)
 * ## [Llamadas al Sistema](#llamadas-al-sistema-1)
 * ## [Conjunto de Instrucciones](#conjunto-de-instrucciones-1)
-  * Instrucciones para mover datos
-  * Instrucciones aritméticas
-  * Instrucciones lógicas
-  * Instrucciones de control
+  * [Instrucciones para mover datos](#instrucciones-para-mover-datos)
+  * [Instrucciones aritméticas](#instrucciones-aritméticas)
+  * [Instrucciones lógicas](#instrucciones-lógicas)
+  * [Instrucciones de control](#instrucciones-de-control)
   * Etiquetas
   * Saltos sin condición
   * Saltos con condición
@@ -116,8 +116,58 @@ La lista de banderas que se pueden emplear es la siguiente:
 |    AF   |                Adjust Flag (Bandera de ajuste)                |
 |    IF   | Interrupt Enable Flag (Bandera para habilitar interrupciones) |
 
-
 # Modos de direccionamiento
+
+Por su naturaleza CISC, los procesadores x86-64 admiten una variedad de modos de direccionamiento. Un modo de direccionamiento es una expresión que calcula una dirección en la memoria para leer o escribir. Estas expresiones se utilizan como origen o destino para una instrucción `mov` y otras instrucciones que acceden a la memoria. El siguiente código demuestra como escribir el valor inmediato `1` en varias ubicaciones de memoria en un ejemplo para cada uno de los modos de direccionamiento disponible:
+
+```asm
+    mov 0x604892,      1 ; modo directo (la dirección es un valor constante)
+    mov [rax],         1 ; modo indirecto (la dirección está en un registro)
+    mov [rbp-24],      1 ; modo indirecto con desplazamiento
+    mov [rsp+8+4*rdi], 1 ; modo indirecto con desplazamiento y escalamiento
+    mov [rsp+4*rdi],   1 ; modo indirecto con desplazamiento 0
+    mov [8+4*rdi],     1 ; modo indirecto con base 8
+    mov [rsp+8+rdi],   1 ; modo indirecto con escalamiento 1 
+```
+
 # Llamadas al sistema
+
+Cuando un proceso corre en alguno de los sistemas operativos Linux, por lo general, se ejecuta en modo usuario, esto significa que el proceso está limitado a ejecutar solo un cierto grupo de instrucciones. El proceso puede mover datos entre registros dentro del programa, realizar operaciones aritmética, comparaciones, saltos, etc. pero, por ejemplo, operaciones de lectura y escritura no están permitidas.
+
+Cuando un programa necesita hacer una operación de este tipo, se realiza una llamada al sistema. Una llamada al sistema es una llamada a función que cambia el CPU a modo _kernel_ y ejecuta una función que es parte del _kernel_. En este modo el CPU ya puede ejecutar instrucciones de lectura/escritura y entrada/salida. 
+
+Los parámetros de las llamadas al sistema se indican en registros específicos, y estos varían dependiendo de la cantidad de bits y del _kernel_ del sistema operativo que se emplea. La siguiente tabla muestra los argumentos, y el registro asociado a cada uno:
+
+| Registro |             Uso             |
+|:--------:|:---------------------------:|
+|    rax   | ID de la llamada al sistema |
+|    rdi   |       Primer argumento      |
+|    rsi   |      Segundo argumento      |
+|    rdx   |       Tercer argumento      |
+|    r10   |       Cuarto argumento      |
+|    r8    |       Quinto argumento      |
+|    r9    |       Sexto argumento       |
+
+Dependiendo de la llamada al sistema que se está realizando la cantidad de parámetros variará; sin embargo, se debe tener en cuenta que el ID de la llamada al sistema siempre se deberá indicar.
+
+Luego de que los parámetros estén fijos, se deberá ejecutar la instrucción `syscall`. Esta instrucción pondrá el programa en pausa, y le dará el control al sistema operativo, el cual ejecutará la llamada indicada en el registro `rax`.
+
 # Conjunto de instrucciones
+
+En esta sección se hará una presentación general y breve de las instrucciones que se emplearán para las sesiones de laboratorio.
+Las instrucciones serán presentadas por funcionalidad y en el siguiente orden:
+
+* Instrucciones para mover datos
+* Instrucciones aritméticas
+* Instrucciones lógicas
+* Instrucciones de control
+
+## Instrucciones para mover datos
+
+## Instrucciones aritméticas
+
+## Instrucciones lógicas
+
+## Instrucciones de control
+
 # Ejemplos
