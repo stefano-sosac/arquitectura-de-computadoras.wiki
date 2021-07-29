@@ -6,7 +6,7 @@
   * [Sección .data](#sección-data)
   * [Sección .bss](#sección-bss)
   * [Sección .text](#sección-text)
-* ## [Registros](#registros)
+* ## [Registros](#registros-1)
   * [Registro de banderas](#registros-de-banderas)
 * ## [Modos de direccionamiento](#modos-de-direccionamiento-1)
 * ## [Llamadas al Sistema](#llamadas-al-sistema-1)
@@ -100,7 +100,11 @@ La lista de registros que se pueden emplear es la siguiente:
 |   rsp   |   esp   |    sp   |   spl  |   Stack Pointer   |
 |    r8   |   r8d   |   r8w   |   r8b  | Propósito General |
 
-La tabla se puede extender con los registros de propósito general que faltan, y van desde r9 hasta r15 que tienen las mismas características que r8.
+La tabla se puede extender con los registros de propósito general que faltan, y van desde r9 hasta r15 que tienen las mismas características que r8. Otra observación que se debe hacer es que `rax`, `eax`, `ax` y `al` son porciones de un mismo registro. La imagen, a continuación, ilustra la relación entre estos:
+
+![Registro rax](https://i.stack.imgur.com/fFSF3.png)
+
+El gráfico aplica para todos los registros del procesador.
 
 ## Registros de banderas
 
