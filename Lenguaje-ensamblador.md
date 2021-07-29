@@ -246,6 +246,31 @@ La etiqueta puede estar en cualquier lugar del segmento `.text`. [↑](#contenid
 
 ## Saltos con condición
 
+Un salto condicional permite implementar una estructura selectiva básica (IF-ELSE). Se requieren dos pasos: una operación aritmética y un salto especial. El salto especial se ejecutará dependiendo del resultado de la operación de comparación, el cual será almacenado en el registro de banderas. 
+
+A continuación se presenta una tabla con algunos de los posibles saltos especiales que se pueden realizar junto con una operación de comparación (instrucción `cmp`):
+
+| Instrucción | Resultado de cmp a, b |
+|:-----------:|:---------------------:|
+|      je     |         a == b        |
+|     jne     |         a != b        |
+|     jg      |         a > b         |
+|     jge     |         a >= b        |
+|      jl     |         a <= b        |
+|      jz     |         a == 0        |
+|     jnz     |         a != 0        |
+
+Ejemplo:
+
+```asm
+    ; si rax es menor o igual que rbx
+    ; saltar a la etiqueta notNewMax
+    cmp rax, rbx
+    jle notNewMax
+```
+
+Tome en cuenta la tabla no incluye todos los casos. [↑](#contenidos)
+
 ## Iteraciones
 
 # Ejemplos
