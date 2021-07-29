@@ -273,4 +273,47 @@ Tome en cuenta la tabla no incluye todos los casos. [↑](#contenidos)
 
 ## Iteraciones
 
+Las instrucciones básicas de control descritas proporcionan un mecanismo para crear lazos iterativos. Se puede implementar un bucle básico que consiste en un contador que se verifica en la parte inferior o superior de un bucle con un salto de comparación y condicional.
+
+Por ejemplo, asuma que la siguiente porción de código está dentro de un programa:
+
+```asm
+    cant    dq  15      ; cantidad de iteraciones
+    suma    dq  0       ; suma
+```
+
+Esta otra porción de código acumulará los enteros impares del 1 al 30:
+
+```asm
+    mov     rcx,    qword [cant]    ; contador de iteraciones
+    mov     rax,    1               ; registro de impares
+sumLoop:
+    add     qword [suma], rax       ; acumulando
+    add     rax,    2               ; siguiente impar
+    dec     rcx
+    cmp     rcx,    0               ; 
+    jne     sumLoop
+```
+
+Existe una instrucción especial que emplea el registro rcx e instrucciones de comparación para iterar: `loop`. Su formato general de uso es el siguiente:
+
+```asm
+    loop    <etiqueta>
+```
+
+La instrucción decrementará el registro `rcx`, lo comparará con 0 y saltará a la etiqueta indicada en caso `rcx` sea distinto de cero. La etiqueta debería estar definida solo una vez y el registro `rcx` no debería ser reescrito durante su uso.
+
+Por ejemplo, el código anterior se puede reescribir de la siguiente manera:
+
+```asm
+    mov     rcx,    qword [cant]    ; contador de iteraciones
+    mov     rax,    1               ; registro de impares
+sumLoop:
+    add     qword [suma], rax       ; acumulando
+    add     rax,    2               ; siguiente impar
+    loop     sumLoop
+```
+
+La instrucción `loop` está limitada al registro `rcx` y no es recomendada para lazos anidados. [↑](#contenidos)
+
 # Ejemplos
