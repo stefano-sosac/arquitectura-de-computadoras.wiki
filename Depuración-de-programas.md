@@ -5,6 +5,7 @@
     * [Primeros comandos con GDB](#primeros-comandos-con-gdb)
     * [Comandos para seguimiento de registros](#comandos-para-seguimiento-de-registros)
     * [Comandos para seguimiento de memoria](#comandos-para-seguimiento-de-memoria)
+    * []()
 * ## [Programas con funciones](#programas-con-funciones-1)
 * ## [Scripts](#scripts-1)
 
@@ -281,7 +282,17 @@ Por ejemplo:
 x/s &e
 ```
 
-Como ejercicio examine e imprima otras variables del programa con los otros formatos y tamaños disponibles. [↑](#contenido)
+Como ejercicio se le pide que examine e imprima otras variables del programa con los otros formatos y tamaños disponibles. [↑](#contenido)
+
+## Ganchos y comandos personalizados
+
+La herramienta gdb le permitirá crear ganchos o _hooks_, es así como le llaman a una secuencia de comandos que estarán enganchados al comando que se indica al momento de su definición. Los _hook_ pueden ser previos y posteriores al comando de interés.
+
+Por ejemplo, para definir un _hook_ previo al comando `echo`:
+
+```shell
+define hook-echo
+```
 
 # Programas con funciones
 
