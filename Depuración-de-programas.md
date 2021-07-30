@@ -539,9 +539,9 @@ Como esta función emplea _doubles_ nos podemos quedar solo con los valores en t
 p $xmm0.v2_double
 ```
 
-Si volvemos a ejecutar `netxi` terminará la función (porque la siguiente instrucción es `ret`) y volverá a la función `genvector`.
+Si vuelve a ejecutar `netxi` terminará la función (porque la siguiente instrucción es `ret`) y volverá a la función `genvector`.
 
-Como ejercicio se deja al lector que depure todo el programa y veo los valores de la variable `i` y del vector `v` para cada `i`. Cuando la función `genvector` haya concluido su ejecución vea los valores de todo el arreglo con el comando `p *v@size`. [↑](#contenido)
+Como ejercicio, se deja al lector, que depure todo el programa y vea los valores de la variable `i` y del vector `v` para cada `i`. Cuando la función `genvector` haya concluido su ejecución vea los valores de todo el arreglo con el comando `p *v@size`. [↑](#contenido)
 
 # Scripts
 
