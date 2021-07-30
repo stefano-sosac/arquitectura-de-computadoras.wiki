@@ -3,6 +3,8 @@
 * ## [Algunos comandos de GDB](#algunos-comandos-de-gdb)
     * [Programa de ejemplo](#programa-de-ejemplo)
     * [Primeros pasos con GDB](#primeros-pasos-con-gdb)
+    * [Comandos para seguimiento de registros](#comandos-para-seguimiento-de-registros)
+    * [Comandos para seguimiento de memoria](#comandos-para-seguimiento-de-memoria)
 * ## [Programas con funciones](#programas-con-funciones-1)
 * ## [Scripts](#scripts-1)
 
@@ -101,7 +103,7 @@ Reading symbols from ejemplo_gdb...done.
 (gdb) 
 ```
 
-Con GDB en ejecución ya puede empezar a ejecutar comandos para la depuración.
+Dentro de GDB ya puede empezar a ejecutar comandos para la depuración.
 
 * Para hacer seguimiento de los comandos ejecutados:
 
@@ -174,11 +176,7 @@ set disassembly-flavor intel
 disassemble
 ```
 
-También puede usar la forma corta:
-
-```shell
-disass
-```
+También puede usar la forma corta `disass`.
 
 Este comando muestra el código ensamblado y su lugar en la memoria de cada instrucción. La flecha en la parte izquierda indica la instrucción en la que se encuentra y **aún no ha ejecutado**.
 
@@ -200,11 +198,90 @@ x/i $pc
 nexti
 ```
 
-También puede usar su forma corta:
+También puede usar su forma corta `ni`.[↑](#contenido)
+
+## Comandos para seguimiento de registros
+
+* Para mostrar la información de los registros de propósito general:
 
 ```shell
-ni
+info registers
 ```
+
+También tiene una forma corta:
+
+```shell
+i r
+```
+
+* Para mostrar la información de un registro específico:
+
+```shell
+i r rax
+```
+
+También puede indicar una lista de registros:
+
+```shell
+i r rax rbx rcx
+```
+
+* Para mostrar la información de todos los registros:
+
+```shell
+i all-registers
+```
+
+* Para mostrar la información de los registros de la unidad SIMD:
+
+```shell
+p $xmm0
+```
+
+El mismo comando se puede usar para todos los registros de la unidad, desde `xmm0` hasta `xmm15`. Este comando será más útil cuando emplee operaciones en coma flotante.[↑](#contenido)
+
+## Comandos para seguimiento de memoria
+
+* Comando `print`:
+
+El formato para el comando `print` es `print expression` o `print/format expression` donde _format_ es una letra que define el formato de las datos que se van a mostrar. Los formatos a elegir pueden ser algunos de los siguientes:
+
+| Letra |     Formato    |
+|:-----:|:--------------:|
+|   d   |     decimal    |
+|   x   |   hexadecimal  |
+|   t   |     binario    |
+|   u   |    sin signo   |
+|   f   | punto flotante |
+|   i   |   instrucción  |
+|   c   |      char      |
+|   s   |     string     |
+|   a   |     address    |
+
+Cuando emplea el comando `print` sobre una variable es recomendable indicar el tipo de dato adecuado para mostrar el resultado correcto. Por ejemplo:
+
+```shell
+print (char) a
+```
+
+* Comando `x`: 
+
+El formato para el comando `x` es `x/CantFormTam direccion`  donde **Cant** es el número de elementos a examinar, **Form** es el formato, y **Tam** es el tamaño de cada posición de memoria. Los tamaños a elegir pueden ser algunos de los siguientes:
+
+| Letra |  Tamaño  | Bytes |
+|:-----:|:--------:|:-----:|
+|   b   |   byte   |   1   |
+|   h   | halfword |   2   |
+|   w   |   word   |   4   |
+|   g   |   giant  |   8   |
+
+Por ejemplo:
+
+```shell
+x/s &e
+```
+
+Como ejercicio examine e imprima otras variables del programa con los otros formatos y tamaños disponibles. [↑](#contenido)
 
 # Programas con funciones
 
