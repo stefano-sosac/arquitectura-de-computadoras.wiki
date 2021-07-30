@@ -5,7 +5,8 @@
     * [Primeros comandos con GDB](#primeros-comandos-con-gdb)
     * [Comandos para seguimiento de registros](#comandos-para-seguimiento-de-registros)
     * [Comandos para seguimiento de memoria](#comandos-para-seguimiento-de-memoria)
-    * [Ganchos y comandos personalizados](#ganchos-y-comandos-personalizados)
+    * [Ganchos](#ganchos)
+    * [Comandos personalizados](#comandos-personalizados)
 * ## [Programas con funciones](#programas-con-funciones-1)
 * ## [Scripts](#scripts-1)
 
@@ -284,7 +285,7 @@ x/s &e
 
 Como ejercicio se le pide que examine e imprima otras variables del programa con los otros formatos y tamaños disponibles. [↑](#contenido)
 
-## Ganchos y comandos personalizados
+## Ganchos
 
 La herramienta gdb le permitirá crear ganchos o _hooks_, es así como le llaman a una secuencia de comandos que estarán enganchados al comando que se indica al momento de su definición. Los _hook_ pueden ser previos y posteriores al comando de interés.
 
@@ -292,6 +293,108 @@ Por ejemplo, para definir un _hook_ previo al comando `echo`:
 
 ```shell
 define hook-echo
+```
+
+Debería observar una salida **similar** a la siguiente:
+
+```shell
+Type commands for definition of "hook-echo".
+End with a line saying just "end".
+>
+```
+
+Para el ejemplo vamos a incluir lo siguiente:
+
+```shell
+>echo <<<--- 
+```
+
+Y para terminar el _hook_:
+
+```shell
+>end
+```
+
+Para definir un _hook_ posterior al comando `echo`:
+
+```shell
+define hookpost-echo
+```
+
+Debería observar una salida **similar** a la siguiente:
+
+```shell
+Type commands for definition of "hookpost-echo".
+End with a line saying just "end".
+>
+```
+
+Para el ejemplo vamos a incluir lo siguiente:
+
+```shell
+>echo --->>>\n 
+```
+
+Y para terminar el _hook_:
+
+```shell
+>end
+```
+
+Para probar el gancho implementado:
+
+```shell
+echo Hola mundo
+```
+
+Debería observar el siguiente resultado:
+
+```shell
+<<<---Hola mundo--->>>
+```
+
+Queda como ejercicio para el lector hacer otros ejercicios similares. [↑](#contenido)
+
+## Comandos personalizados
+
+La herramienta también le permite crear comando personalizados. Por ejemplo, para crear un comando llamado `saludar` se emplea la palabra reservada `define`.
+
+Desde GDB ejecute el siguiente comando:
+
+```shell
+define saludar
+```
+
+Debería observar una salida **similar** a la siguiente:
+
+```shell
+Type commands for definition of "saludar".
+End with a line saying just "end".
+>
+```
+
+Nuestro comando se limitará a decir `Hola`:
+
+```shell
+>printf "Hola\n"
+```
+
+Para terminar:
+
+```shell
+>end
+```
+
+Ahora ya puede ejecutar el siguiente comando:
+
+```shell
+saludar
+```
+
+Y observar la siguiente salida:
+
+```shell
+Hola
 ```
 
 # Programas con funciones
