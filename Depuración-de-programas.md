@@ -596,7 +596,7 @@ file helloworld
 # para fijar un breakpoint en main
 b main
 
-# para fijar un breakpoint en la linea 16
+# para fijar un breakpoint en la linea 20
 b 20
 
 # hook previo para echo
