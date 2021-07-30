@@ -397,6 +397,260 @@ Y observar la siguiente salida:
 Hola
 ```
 
+Se recomienda, como ejercicio, crear sus propios comandos al lector. [↑](#contenido)
+
 # Programas con funciones
 
+Se presentarán unos cuantos comandos útiles para el análisis de códigos que contienen funciones. Como ejemplo se emplearán códigos sencillos que realizan llamadas a funciones.
+
+El código en ensamblador se encargará de incrementar en una unidad a un número _double_.
+
+```asm
+; funcion que incrementa en una unidad un double
+	global incdouble
+	section .data
+uno	dq	1.0
+	section .text
+incdouble:
+	addsd	xmm0,	[rel uno]
+	ret
+```
+El código C incrementará los elementos de un vector de _doubles_ en una unidad llamando a ese código en ensamblador.
+
+```c
+// la funcion main llama a genvector
+// la funcion genvector llama a incdouble
+
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+extern double incdouble(double d);
+
+void genvector(double *v, int size){
+	for(int i = 0; i < size; i++){
+                v[i] = 0.0;
+		v[i] = incdouble(v[i]);
+	}
+}
+
+
+int main(int argc, char** argv){
+
+	int size = 0;
+	if (argc != 2) {
+		printf("usage: ./funcs <numero_entero>\n");
+	}
+	else {
+		size = atoi(argv[1]);
+	}	
+
+	double *v;
+	v = (double *)malloc(sizeof(double)*size);
+
+	genvector(v,size);	
+
+	return 0;
+}
+```
+
+Para crear el ejecutable:
+
+```shell
+nasm -g -f elf64 incdouble.asm -o incdouble.o
+gcc -g incdouble.o funcs.c -o funcs -lm
+```
+
+Luego de crear el ejecutable, ingrese a GDB y cargue el ejecutable:
+
+```shell
+file funcs
+```
+
+Una vez cargado el archivo, se deben fijar las condiciones necesarias para empezar a analizar el código paso a paso. Primero, se fijará el _disassembly_ a la sintaxis de intel:
+
+```shell
+set disassembly-flavor intel
+```
+
+Para que imprima bonito:
+
+```shell
+set print pretty
+```
+
+Para pasar los argumentos del programa, que en este caso es el tamaño del vector:
+
+```shell
+set args 4
+```
+
+Luego, fije puntos de quiebre. En este caso, el nombre de cada función será un punto de quiebre:
+
+```shell
+b main
+```
+```shell
+b genvector
+```
+```shell
+b incdouble
+```
+
+Empiece a ejecutar el programa con `r`. Si gusta, antes de empezar con la ejecución, puede validar sus puntos de quiebre con `ìnfo b`.
+
+Una vez ejecute el comando `run` o `r`, el programa se detendrá en `main`. Para que el programa siga su ejecución hasta el siguiente punto de quiebre use el comando `continue` o `c`, y el programa avanzará hasta la función `genvector`. Vuelva a ejecutar `c` para que avance hasta la función `incdouble`.
+
+Una vez en este punto, usted puede ver cual será la siguiente instrucción en ejecutarse:
+
+```shell
+x/i $pc
+```
+
+Luego debería observar una salida **similar** a la siguiente:
+
+```shell
+=> 0x5555555546d0 <incdouble>:  addsd  xmm0,QWORD PTR [rip+0x200938]        # 0x555555755010 <uno>
+```
+
+Usted puede observar los valores del registro `xmm0`:
+
+```shell
+p $xmm0
+```
+
+Con un resultado parecido a esto:
+
+```shell
+$1 = {
+  v4_float = {0, 0, 0, 0}, 
+  v2_double = {0, 0}, 
+  v16_int8 = {0 <repeats 16 times>}, 
+  v8_int16 = {0, 0, 0, 0, 0, 0, 0, 0}, 
+  v4_int32 = {0, 0, 0, 0}, 
+  v2_int64 = {0, 0}, 
+  uint128 = 0
+}
+```
+
+Como esta función emplea _doubles_ nos podemos quedar solo con los valores en tipo _double_:
+
+```shell
+p $xmm0.v2_double
+```
+
+Si volvemos a ejecutar `netxi` terminará la función (porque la siguiente instrucción es `ret`) y volverá a la función `genvector`.
+
+Como ejercicio se deja al lector que depure todo el programa y veo los valores de la variable `i` y del vector `v` para cada `i`. Cuando la función `genvector` haya concluido su ejecución vea los valores de todo el arreglo con el comando `p *v@size`. [↑](#contenido)
+
 # Scripts
+
+Para concluir, realizar de forma automática los procesos indicados en esta guía, se puede conseguir mediante _scripts_ basados en sentencias de gdb. Como ejemplo, se implementará un \textit{script} para un código que imprime `hello world` la cantidad de veces que indica el argumento que se pase al programa, en caso no se pase argumentos se imprimirá la cadena solo dos veces.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(int argc, char** argv){
+
+	int cont = 0;
+
+	if (argc == 1) {
+		cont = 2;
+	}
+	else {
+		cont = atoi(argv[1]);
+	}
+
+	while (cont > 0) {
+		printf("hello world\n");
+		cont--;
+	}
+
+	return 0;
+}
+```
+
+Para depurar el código se empleará el siguiente script, arriba de cada sentencia se incluirán comentarios del propósito de cada sentencia:
+
+```shell
+# con esta sentencia se indica el archivo de salida 
+# para poder ver los resultados
+set logging file output.txt
+
+# para que las salidas de print se vean bien
+set print pretty on
+
+# para que las salidas de los comandos se registren
+set logging on
+
+# para evitar que gdb haga preguntas y\n
+set pagination off
+
+# para fijar el argumento del programa que se va a depurar
+set args 10
+
+# para indicar el archivo que se va a depurar
+file helloworld
+
+# para fijar un breakpoint en main
+b main
+
+# para fijar un breakpoint en la linea 16
+b 16
+
+# hook previo para echo
+define hook-echo
+echo <<<---
+end
+
+# hook posterior para echo
+define hookpost-echo
+echo --->>>\n
+end
+
+# definimos un comando de nombre log 
+# que muestra el valor de su primer argumento
+define log
+	printf "counter value is %d\n", $arg0
+end
+
+# aqui empieza el programa
+echo INICIO
+
+# para empezar a correr el programa
+r
+
+# para que continue porque hay breakpoints
+c
+
+# aqui empieza el bucle
+echo BUCLE
+
+# para que repita log y continue
+# mientras que la variable cont del programa 
+# es mayor que uno
+while(cont > 1)
+	log cont
+	c
+end
+
+# aqui termina
+echo FIN 
+
+# gracias
+```
+
+Para crear el ejecutable:
+
+```shell
+gcc -g helloworld.c -o helloworld
+```
+
+Para que gdb ejecute el script:
+
+```shell
+gdb -x test.gdb
+```
+
+Finalmente, se le deja a usted como ejercicio ejecutar el _script_ y observar los resultados. [↑](#contenido)
