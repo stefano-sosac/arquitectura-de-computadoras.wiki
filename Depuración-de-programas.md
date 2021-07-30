@@ -198,7 +198,7 @@ x/i $pc
 nexti
 ```
 
-También puede usar su forma corta `ni`.[↑](#contenido)
+También puede usar su forma corta `ni`. [↑](#contenido)
 
 ## Comandos para seguimiento de registros
 
@@ -238,7 +238,7 @@ i all-registers
 p $xmm0
 ```
 
-El mismo comando se puede usar para todos los registros de la unidad, desde `xmm0` hasta `xmm15`. Este comando será más útil cuando emplee operaciones en coma flotante.[↑](#contenido)
+El mismo comando se puede usar para todos los registros de la unidad, desde `xmm0` hasta `xmm15`. Este comando será más útil cuando emplee operaciones en coma flotante. [↑](#contenido)
 
 ## Comandos para seguimiento de memoria
 
