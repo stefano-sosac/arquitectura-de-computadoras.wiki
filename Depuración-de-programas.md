@@ -597,7 +597,7 @@ file helloworld
 b main
 
 # para fijar un breakpoint en la linea 16
-b 16
+b 20
 
 # hook previo para echo
 define hook-echo
