@@ -545,7 +545,7 @@ Como ejercicio se deja al lector que depure todo el programa y veo los valores d
 
 # Scripts
 
-Para concluir, realizar de forma automática los procesos indicados en esta guía, se puede conseguir mediante _scripts_ basados en sentencias de gdb. Como ejemplo, se implementará un \textit{script} para un código que imprime `hello world` la cantidad de veces que indica el argumento que se pase al programa, en caso no se pase argumentos se imprimirá la cadena solo dos veces.
+Para concluir, realizar de forma automática los procesos indicados en esta guía, se puede conseguir mediante _scripts_ basados en sentencias de gdb. Como ejemplo, se implementará un _script_ para un código que imprime `hello world` la cantidad de veces que indica el argumento que se pase al programa, en caso no se pase argumentos se imprimirá la cadena solo dos veces.
 
 ```c
 #include <stdio.h>
