@@ -1,8 +1,8 @@
 # Contenido
 * ## [El depurador de GNU](#el-depurador-de-gnu-1)
-* ## [Algunos comandos de GDB](#algunos-comandos-de-gdb)
+* ## [Primeros pasos con GDB](#primeros-pasos-con-gdb-1)
     * [Programa de ejemplo](#programa-de-ejemplo)
-    * [Primeros pasos con GDB](#primeros-pasos-con-gdb)
+    * [Primeros comandos con GDB](#primeros-comandos-con-gdb)
     * [Comandos para seguimiento de registros](#comandos-para-seguimiento-de-registros)
     * [Comandos para seguimiento de memoria](#comandos-para-seguimiento-de-memoria)
 * ## [Programas con funciones](#programas-con-funciones-1)
@@ -28,7 +28,7 @@ sudo apt install gdb
 
 Se empleará GDB para realizar seguimiento de las variables locales, registros, y posiciones de memoria de interés de un programa en lenguaje ensamblador y C. [↑](#contenido)
 
-# Algunos comandos de GDB
+# Primeros pasos con GDB
 
 ## Programa de ejemplo
 
@@ -67,7 +67,7 @@ _start:
         syscall
 ```
 
-## Primeros pasos con GDB
+## Primeros comandos con GDB
 
 Antes de ejecutar el depurador, debe estar seguro de que ha colocado la bandera `-g` en el momento de la compilación. A pesar de que se menciona en los comentarios del archivo, se le recuerda que debe ser de la siguiente manera:
 
