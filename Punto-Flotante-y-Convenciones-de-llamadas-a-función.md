@@ -173,3 +173,143 @@ extern void my_function(char a, short b, float c, double *d, double e)
 ```
 
 # Ejemplos
+
+## Producto interno
+
+Código en ensamblador para calcular el producto interno de dos vectores.
+
+```asm
+	global asmFloatInnerProd
+	section .text
+
+asmFloatInnerProd:
+	xorpd	xmm0,	xmm0
+	xorpd	xmm1,	xmm1
+	xorpd	xmm2,	xmm2
+	cmp	rdx,	0
+	je	done
+next:
+	movss	xmm0,	[rdi]
+	movss	xmm1,	[rsi]
+	mulss	xmm0,	xmm1
+	addss	xmm2,	xmm0
+	add	rdi,	4
+	add	rsi,	4
+	sub	rdx,	1
+	jnz	next	
+done:
+	movss	[rcx],	xmm2
+	ret
+```
+
+Código en C que calcula el producto interno de dos vectores con una función propia. El programa llama a la función hecha en ensamblador, a la función hecha en C y luego imprime los resultados de ambos códigos.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+extern void asmFloatInnerProd(float *v1, float *v2, int N, float *ip);
+void cFloatInnerProd(float *v1, float *v2, int N, float *ip);
+
+int main() {
+
+	float *v1, *v2, ipC, ipAsm;
+	int N = 1024;
+
+	v1 = malloc(N * sizeof(float));
+
+	v2 = malloc(N * sizeof(float));
+
+	int i = 0;
+
+	for(i = 0; i < N; i++){
+		v1[i] = (float)i;
+		v2[i] = (float)i;
+	}
+
+	cFloatInnerProd(v1, v2, N, &ipC);
+	
+	asmFloatInnerProd(v1, v2, N, &ipAsm);
+
+	printf("%f\n%f\n",ipC,ipAsm);
+
+	return 0;
+};
+
+void cFloatInnerProd(float *v1, float *v2, int N, float *ip) {
+	int i = 0;
+	float sum = 0;
+	for(i = 0; i < N; i++) {
+		sum += v1[i] * v2[i];
+	}
+	ip[0] = sum;
+}
+```
+
+## Norma-2
+
+Código en ensamblador que calcula norma-2 de un vector de _floats_.
+
+```asm
+	global asmFloatNormTwo
+	section .text
+
+asmFloatNormTwo:
+	xorpd	xmm0,	xmm0
+	xorpd	xmm1,	xmm1
+	cmp	rdx,	0
+	je	done
+next:
+	movss	xmm0,	[rdi]
+	mulss	xmm0,	xmm0
+	addss	xmm1,	xmm0
+	add	rdi,	4
+	sub	rsi,	1
+	jnz	next	
+done:
+	sqrtss	xmm1,	xmm1
+	movss	[rdx],	xmm1
+	ret
+```
+
+Código en C para realizar las comparaciones necesarias.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+
+extern void asmFloatNormTwo(float *v1, int N, float *n2);
+void cFloatNormTwo(float *v1, int N, float *n2);
+
+int main() {
+
+	float *v1, n2C, n2Asm;
+	int N = 1024;
+
+	v1 = malloc(N * sizeof(float));
+
+	int i = 0;
+
+	for(i = 0; i < N; i++){
+		v1[i] = (float)i;
+	}
+
+	cFloatNormTwo(v1, N, &n2C);
+	
+	asmFloatNormTwo(v1, N, &n2Asm);
+
+	printf("%f\n%f\n",n2C,n2Asm);
+
+	return 0;
+};
+
+void cFloatNormTwo(float *v1, int N, float *n2) {
+	int i = 0;
+	float sum = 0;
+	for(i = 0; i < N; i++) {
+		sum += v1[i] * v1[i];
+	}
+	n2[0] = sqrtl(sum);
+}
+```
