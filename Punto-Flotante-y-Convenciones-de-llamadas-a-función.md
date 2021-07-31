@@ -246,6 +246,19 @@ void cFloatInnerProd(float *v1, float *v2, int N, float *ip) {
 }
 ```
 
+Para crear el ejecutable:
+
+```shell
+nasm -f elf64 asmFloatInnerProd.asm -o asmFloatInnerProd.o
+gcc asmFloatInnerProd.o floatInnerProd.c -o floatInnerProd
+```
+
+Para probar el programa:
+
+```shell
+./floatInnerProd
+```
+
 ## Norma-2
 
 Código en ensamblador que calcula norma-2 de un vector de _floats_.
@@ -313,3 +326,5 @@ void cFloatNormTwo(float *v1, int N, float *n2) {
 	n2[0] = sqrtl(sum);
 }
 ```
+
+El ejecutable se puede crear con comandos similares a los del ejemplo anterior, solo tendría que usar los nombres correspondientes a los archivos del ejemplo.
