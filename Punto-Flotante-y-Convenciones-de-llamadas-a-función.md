@@ -48,7 +48,7 @@ Para una lista completa de las instrucciones se puede revisar el siguiente [enla
 
 ## Instruciones de Transferencia de Datos Escalares
 
-Estas instrucciones permiten transferir datos de una posición de memoria a un registro, y de un registro a una posición de memoria y de un registro a otro registro. Hay dos instrucciones para mover escalares en punto flotante: `movss` para mover valores de 32 bits (`float`) y `movsd` para mover valores de 64 bits (`double`).
+Estas instrucciones permiten transferir datos de una posición de memoria a un registro, y de un registro a una posición de memoria y de un registro a otro registro. Hay dos instrucciones para mover escalares en punto flotante: `movss` para mover valores de 32 bits (`float`) y `movsd` para mover valores de 64 bits (`double`). [↑](#contenidos)
 
 ```asm
     movss xmm0, [a]     ; mover el valor en a al registro xmm0
