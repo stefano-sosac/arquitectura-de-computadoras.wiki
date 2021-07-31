@@ -71,7 +71,7 @@ Hay dos instrucciones para convertir operandos escalares en punto flotante: `cvt
 
 ### Conversión de/a Punto Flotante de/a Entero
 
-Cuando el método para convertir números en punto flotante a enteros es por redondeo hay dos intrucciones: `cvtss2si` para convertir un `float` a entero y `cvtsd2si` para convertir un `double` a entero. Cuando el método de conversión es por truncamiento hay otras dos instrucciones: `cvttss2si` y `cvttsd2si`. Asimismo, para convertir números enteros a punto flotante hay dos instrucciones: `cvtsi2ss` y `cvtsi2sd`.
+Cuando el método para convertir números en punto flotante a enteros es por redondeo hay dos intrucciones: `cvtss2si` para convertir un `float` a entero y `cvtsd2si` para convertir un `double` a entero. Cuando el método de conversión es por truncamiento hay otras dos instrucciones: `cvttss2si` y `cvttsd2si`. Asimismo, para convertir números enteros a punto flotante hay dos instrucciones: `cvtsi2ss` y `cvtsi2sd`. [↑](#contenidos)
 
 ```asm
     cvtss2si eax, xmm0  ; float en xmm0 a int en eax
@@ -106,7 +106,7 @@ Estas intrucciones permiten ejecutar operaciones de suma, resta, multiplicación
     sqrtsd  xmm0, xmm1  ;   xmm0 <- (xmm1)^0.5 (double)
 ```
 
-Notar que el operando de destino siempre es un registro.
+Notar que el operando de destino siempre es un registro. [↑](#contenidos)
 
 ## Instruciones de Control de Punto Flotante
 
@@ -134,7 +134,7 @@ En los siguientes ejemplos se pueden apreciar algunas de las operaciones de salt
     jae label   ;   jump above or equal si op1  >=  op2
 ```
 
-Se debe tener en cuenta que las últimas cuatro instrucciones operarán como si fueran números sin signo.
+Se debe tener en cuenta que las últimas cuatro instrucciones operarán como si fueran números sin signo. [↑](#contenidos)
 
 # Convenciones de llamada a función
 
@@ -165,12 +165,13 @@ En la tabla se puede apreciar los registros que se corresponden con los argument
 |         Séptimo        |        |   xmm6   |
 |         Octavo         |        |   xmm7   |
 
-En caso la función tenga más de seis parámetros enteros y de 8 parámetros flotantes, los parámetros adicionales serán pasados a la función por de la pila. En el siguiente ejemplo se muestra una función llamada `myfunction` y sus argumentos. En el comentario se indica en que registro va cada parámetro de la función.
+En el siguiente ejemplo se muestra una función llamada `myfunction` y sus argumentos. En el comentario se indica en que registro va cada parámetro de la función. 
 
 ```c
 extern void my_function(char a, short b, float c, double *d, double e)
 // a en rdi, b en rsi, c en xmm0, d en rdx, e en xmm1
 ```
+En caso la función tenga más de seis parámetros enteros y de 8 parámetros flotantes, los parámetros adicionales serán pasados a la función por de la pila. [↑](#contenidos)
 
 # Ejemplos
 
@@ -202,7 +203,7 @@ done:
 	ret
 ```
 
-Código en C que calcula el producto interno de dos vectores con una función propia. El programa llama a la función hecha en ensamblador, a la función hecha en C y luego imprime los resultados de ambos códigos.
+Código en C que calcula el producto interno de dos vectores con una función propia. El programa llama a la función hecha en ensamblador, a la función hecha en C y luego imprime los resultados de ambos códigos. 
 
 ```c
 #include <stdio.h>
@@ -327,4 +328,4 @@ void cFloatNormTwo(float *v1, int N, float *n2) {
 }
 ```
 
-El ejecutable se puede crear con comandos similares a los del ejemplo anterior, solo tendría que usar los nombres correspondientes a los archivos del ejemplo.
+El ejecutable se puede crear con comandos similares a los del ejemplo anterior, solo tendría que usar los nombres correspondientes a los archivos del ejemplo. [↑](#contenidos)
