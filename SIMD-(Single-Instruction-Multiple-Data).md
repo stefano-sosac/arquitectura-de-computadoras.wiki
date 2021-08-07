@@ -14,7 +14,16 @@ En [otra](Punto-Flotante-y-Convenciones-de-llamadas-a-función) guía se hizo un
 
 # Registros SIMD
 
-Como ya se mencionó, hay un conjunto dedicado de registros, referidos como registros **XMM**, empleados para dar soporte a las instrucciones en punto flotante. Estos mismos registros dan soporte a las instrucciones en vectoriales y dependiendo del tipo de dato podrán almacenar una cantidad diferente de elementos. Por ejemplo, el registro **xmm0** por ser de 128 bits puede contener **4 floats**, o **2 doubles**.
+Como ya se mencionó, hay un conjunto dedicado de registros, referidos como registros **XMM**, empleados para dar soporte a las instrucciones en punto flotante. Estos mismos registros dan soporte a las instrucciones en vectoriales y dependiendo del tipo de dato podrán almacenar una cantidad diferente de elementos. Por ejemplo, el registro **xmm0** por ser de 128 bits puede contener **4 floats**, o **2 doubles**. [↑](#contenidos)
 
 # Instrucciones SIMD
+
+La presentación de las instrucciones para operaciones vectoriales será breve. Solo serán cubiertas las más básicas y serán presentadas en el siguiente orden:
+
+* Instrucciones de transferencia para vectores de elementos en punto flotante.
+* Instrucciones aritméticas para vectores de elementos en punto flotante.
+* Intrucciones de comparación para vectores de elementos en Punto flotante.
+* Intrucciones para chocolatear vectores de elementos en punto flotante.
+* Intrucciones lógicas para vectores de elementos en punto flotante.
+
 # Ejemplo
