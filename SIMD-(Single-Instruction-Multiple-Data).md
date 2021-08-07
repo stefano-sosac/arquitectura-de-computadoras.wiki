@@ -204,7 +204,7 @@ int main(){
 	asmVecSum(v,u,wasm,N);
 	
 	for(j = 0; j < N; j++){
-		printf("%f\t%f\t%f\n",wc[j],wasm[j]);
+		printf("%f\t%f\n",wc[j],wasm[j]);
 	}	
 
 	return 0;
