@@ -7,7 +7,7 @@
     * [Intrucciones de comparación para vectores de elementos en Punto flotante](#intrucciones-de-comparación-para-vectores-de-elementos-en-punto-flotante)
     * [Intrucciones para chocolatear vectores de elementos en punto flotante](#intrucciones-para-chocolatear-vectores-de-elementos-en-punto-flotante)
     * [Intrucciones lógicas para vectores de elementos en punto flotante](#intrucciones-lógicas-para-vectores-de-elementos-en-punto-flotante)
-* ## Ejemplo
+* ## [Ejemplo](#ejemplo-1)
 
 # Unidad SIMD
 
@@ -27,11 +27,11 @@ La presentación de las instrucciones para operaciones vectoriales será breve. 
 * Intrucciones para chocolatear vectores de elementos en punto flotante.
 * Intrucciones lógicas para vectores de elementos en punto flotante.
 
-Para una lista completa de las instrucciones se puede revisar el siguiente [enlace](https://www.felixcloutier.com/x86/index.html). Como observación se menciona que para hacer uso de estas instrucciones se recomienda que los datos en memoria tengan un alineamiento de 16 bits.
+Para una lista completa de las instrucciones se puede revisar el siguiente [enlace](https://www.felixcloutier.com/x86/index.html). Como observación se menciona que para hacer uso de estas instrucciones se recomienda que los datos en memoria tengan un alineamiento de 16 bits. [↑](#contenidos)
 
 ## Instrucciones de transferencia para vectores de elementos en punto flotante
 
-Estas instrucciones permiten transferir múltiples datos de una posición de memoria a un registro, y de un registro a una posición de memoria y de un registro a otro registro. La cantidad de datos que se transfieren dependen del tipo de dato.
+Estas instrucciones permiten transferir múltiples datos de una posición de memoria a un registro, y de un registro a una posición de memoria y de un registro a otro registro. La cantidad de datos que se transfieren dependen del tipo de dato. [↑](#contenidos)
 
 ```asm
     movaps xmm0, [a]    ; mover 4 floats desde a al registro xmm0
@@ -41,7 +41,7 @@ Estas instrucciones permiten transferir múltiples datos de una posición de mem
 
 ## Instrucciones aritméticas para vectores de elementos en punto flotante
 
-Estas instrucciones permiten realizar las operaciones aritméticas básicas sobre múltiples datos.
+Estas instrucciones permiten realizar las operaciones aritméticas básicas sobre múltiples datos. [↑](#contenidos)
 
 ```asm
     movapd xmm0, [a]    ; mover 2 doubles desde a al registro xmm0
@@ -64,7 +64,7 @@ Se pueden realizar ejemplos análogos para las siguientes instrucciones:
 
 ## Intrucciones de comparación para vectores de elementos en punto flotante
 
-Se realizan comparaciones elemento a elemento.
+Se realizan comparaciones elemento a elemento. [↑](#contenidos)
 
 ```asm
     ; cmpps : compara vectores de floats elemento a elemento.
@@ -73,7 +73,7 @@ Se realizan comparaciones elemento a elemento.
 
 ## Intrucciones para chocolatear vectores de elementos en punto flotante
 
-Son instrucciones que permiten reordenar los elementos del primer y segundo operando de acuerdo a los valores de un tercer operando que es llamado máscara.
+Son instrucciones que permiten reordenar los elementos del primer y segundo operando de acuerdo a los valores de un tercer operando que es llamado máscara. [↑](#contenidos)
 
 ```asm
     ; shufps : para vectores de floats
@@ -124,8 +124,8 @@ Ejemplos:
 
 ## Intrucciones Lógicas para vectores de elementos en punto flotante
 
-Son instrucciones que permiten ejecutar operaciones booleanas bit a bit en vectores de elementos en punto flotante.
-
+Son instrucciones que permiten ejecutar operaciones booleanas bit a bit en vectores de elementos en punto flotante. [↑](#contenidos)
+ 
 ```asm
     ; andps : AND bit a bit para vectores de floats
     ; andpd : AND bit a bit para vectores de doubles
@@ -136,3 +136,100 @@ Son instrucciones que permiten ejecutar operaciones booleanas bit a bit en vecto
 ```
 
 # Ejemplo
+
+Código en ensamblador que suma de vectores usando SIMD.
+
+```asm
+	global asmVecSum
+	section .text
+asmVecSum:
+	xorpd	xmm0, xmm0
+	xorpd	xmm1, xmm1
+	cmp	rcx, 0
+	je 	done
+next:
+	movaps	xmm0, [rdi]
+	movaps	xmm1, [rsi]
+	addps	xmm0, xmm1
+	movaps  [rdx], xmm0
+	add	rdi, 16
+	add	rsi, 16
+	add	rdx, 16
+	sub	rcx, 4
+	jnz 	next
+done:
+	ret
+```
+
+Para ensamblar:
+
+```shell
+nasm -f elf64 asmVecSum.asm -o asmVecSum.o
+```
+
+Código principal en C que llama a la función en ensamblador:
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <time.h>
+
+void genVectors(float *v, int TAM);
+void cVecSum(float *v, float *u, float *w, int TAM);
+extern void asmVecSum(float *v, float *u, float *w, int TAM);
+void cAsmVecSum(float *v, float *u, float *w, int TAM);
+
+int main(){
+
+	srand(time(NULL));
+	float *v, *u, *wc, *wasm;
+	int N = 16;
+	int REPS = 20, j = 0;
+
+	posix_memalign((void **)&v, 16, N * sizeof(float));
+
+	posix_memalign((void **)&u, 16, N * sizeof(float));
+
+	posix_memalign((void **)&wc, 16, N * sizeof(float));
+
+	posix_memalign((void **)&wasm, 16, N * sizeof(float));
+
+	genVectors(v, N);
+	
+	genVectors(u, N);
+
+	cVecSum(v,u,wc,N);	
+
+	asmVecSum(v,u,wasm,N);
+	
+	for(j = 0; j < N; j++){
+		printf("%f\t%f\t%f\n",wc[j],wasm[j]);
+	}	
+
+	return 0;
+}
+
+void genVectors(float *v, int TAM){
+	int i = 0;
+	float ele = 0.0;
+	for(i = 0; i < TAM; i++){
+		ele = (float)(rand()%100);
+		ele = (sinf(ele) + cosf(ele)) / 1.4142;
+		v[i] = ele;
+	}
+}
+
+void cVecSum(float *v, float *u, float *w, int TAM) {
+	int i = 0;
+	for(i = 0; i < TAM; i++){
+		w[i] = v[i] + u[i];
+	}
+}
+```
+
+Para generar el ejecutable:
+
+```shell
+gcc asmVecsum.o partialAsmVecSum.o example.c -o example -lm
+```
