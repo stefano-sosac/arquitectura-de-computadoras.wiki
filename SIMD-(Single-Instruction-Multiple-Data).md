@@ -137,7 +137,7 @@ Son instrucciones que permiten ejecutar operaciones booleanas bit a bit en vecto
 
 # Ejemplo
 
-Código en ensamblador que suma de vectores usando SIMD.
+Código en ensamblador que suma vectores de _floats_ usando SIMD.
 
 ```asm
 	global asmVecSum
