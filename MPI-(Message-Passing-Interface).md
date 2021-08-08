@@ -116,7 +116,7 @@ int MPI_Recv(void *buf, int count, MPI_Datatype datatype, int source, int tag, M
 
 # Ejemplo
 
-Para compilar y ejecutar los ejemplos deberá tener instalado `mpicc` y `mpirun`. Si no los tiene, los puede instalar con el siguiente comando:
+Los siguientes ejemplos fueron compilados y ejecutados en una máquina virtual que tiene 4 _cores_, con memoria _RAM_ de 4GB y sistema operativo Ubuntu-18.04 (para conocer sus datos en Ubuntu puede usar los comandos `cat /proc/cpuinfo` y `cat /proc/meminfo` en el terminal). Para compilar y ejecutar los ejemplos deberá tener instalado `mpicc` y `mpirun`. Si no los tiene, los puede instalar con el siguiente comando:
 
 ```shell
 sudo apt update
@@ -150,7 +150,7 @@ int main(int argc, char **argv)
     MPI_Get_processor_name(processor_name, &name_len);
 
     // Imprimir hola mundo
-    printf("Hola mundo desde el procesador %s, rank %d de %d procesadores\n", processor_name, world_rank, world_size);
+    printf("Hola mundo desde el procesador %s, rank %d de %d procesos\n", processor_name, world_rank, world_size);
 
     // Finalizar el entorno MPI
     MPI_Finalize();
@@ -172,3 +172,136 @@ mpirun -np 4 ./mpihelloworld
 La norma-2 de la diferencia de dos vectores de tamaño N se calcula de la siguiente manera:
 
 ![norma2](http://www.sciweavers.org/upload/Tex2Img_1628373258/render.png)
+
+La solución puede ser esquematizada de la siguiente manera:
+
+* Asumir que los vectores son de longitud `m=Nk` se encuentran inicialmente en el proceso con _rank_ `0`, y que este separa a los vectores en _chunks_.
+* El proceso de _rank_ `0` envía cada par de _chunks_ a un proceso específico, excepto por el de _rank_ 0.
+* Cada proceso ejecuta la función `quad_diff`.
+* Luego de realizar la operación anterior, cada proceso devuelve su resultado parcial al proceso de _rank_ `0`, y este último acumulará esos resultados parciales.
+* Por último, el proceso de _rank_ `0` realiza la raíz cuadrada de los resultados parciales acumulados, que es lo buscado.
+
+Es importante mencionar que se introdujo 2 tomas de tiempo en el proceso de _rank_ `0` debido a que este tiene el resultado correcto al final de realizada la operación.
+
+```c
+#include <mpi.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <time.h>
+
+void array_init(float *arr, int numel, float var, float media)
+{
+    int i, k;
+    float temp, desv;
+
+    desv = (float)sqrt((double)var);
+
+    srand(time(NULL));
+
+    for (i = 0; i < numel; i++)
+    {
+        temp = 0;
+        for (k = 0; k < 100; k++)
+        {
+            temp += (float)rand() / RAND_MAX;
+        }
+        arr[i] = desv * (float)(sqrt((double)3 / 5) * (temp - (float)50) + media);
+    }
+}
+
+float quad_diff(float *a, float *b, int numel)
+{
+    int i;
+    float temp = 0.0;
+
+    for (i = 0; i < numel; i++)
+    {
+        temp += (a[i] - b[i]) * (a[i] - b[i]);
+    }
+    return temp;
+}
+
+int main(int argc, char **argv)
+{
+    MPI_Init(NULL, NULL);
+
+    float *a, *b;
+
+    int n = 1000000, i, world_size;
+
+    float d = 0, dp = 0;
+
+    int world_rank;
+
+    MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
+    MPI_Comm_size(MPI_COMM_WORLD, &world_size);
+
+    clock_t begin, end;
+
+    a = (float *)malloc(sizeof(float) * n);
+    b = (float *)malloc(sizeof(float) * n);
+
+    if (world_rank == 0)
+    {
+        array_init(a, n, 1.0, 0.0);
+        for (i = 0; i < n; i++)
+        {
+            b[i] = a[n - i - 1];
+        }
+    }
+
+    int chunk = n / world_size;
+
+    if (world_rank == 0)
+    {
+        begin = clock();
+
+        for (i = 1; i < world_size; i++)
+        {
+            MPI_Send((float *)(a + chunk * i), chunk, MPI_FLOAT, i, 0, MPI_COMM_WORLD);
+            MPI_Send((float *)(b + chunk * i), chunk, MPI_FLOAT, i, 0, MPI_COMM_WORLD);
+        }
+    }
+    else
+    {
+        MPI_Recv(a, chunk, MPI_FLOAT, 0, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+        MPI_Recv(b, chunk, MPI_FLOAT, 0, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+    }
+
+    dp = quad_diff(a, b, chunk);
+
+    if (world_rank == 0)
+    {
+        d = dp;
+        for (i = 1; i < world_size; i++)
+        {
+            MPI_Recv(&dp, 1, MPI_FLOAT, i, 2, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+            d = d + dp;
+        }
+    }
+    else
+    {
+        MPI_Send(&dp, 1, MPI_FLOAT, 0, 2, MPI_COMM_WORLD);
+    }
+
+    d = sqrt(d);
+
+    if (world_rank == 0)
+    {
+        end = clock();
+        double elapsed_secs = (double)(end - begin) / CLOCKS_PER_SEC;
+        printf("Demora %f segundos con resultado %f\n", elapsed_secs, d);
+    }
+
+    MPI_Finalize();
+}
+```
+Para compilar:
+```shell
+mpicc mpi_norm2.c -o mpi_norm2 -lm
+```
+Para ejecutar:
+```shell
+mpirun -np 4 ./mpi_norm2
+```
