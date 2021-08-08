@@ -30,7 +30,7 @@ Los ultimos 2 datos de la tabla no tiene un equivalente exacto an C.
 
 # Funciones básicas de MPI
 
-El modelo de programacion MPI utiliza funciones propias para poder ralizar la configuración de threads y la comunicación entre ellos. A continuación se listan algunas de las funciones basicas de MPI.
+El modelo de programacion MPI utiliza [funciones propias](https://www.mpich.org/static/docs/v3.3/www3/) para poder ralizar la configuración de threads y la comunicación entre ellos. A continuación se listan algunas de las funciones basicas de MPI.
 
 ## Inicialización y finalización
 
