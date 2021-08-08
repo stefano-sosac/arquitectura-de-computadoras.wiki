@@ -12,7 +12,7 @@ común a todos. En este modelo, cada procesador se comunica uno con otro de form
 
 # Tipos de dato de MPI
 
-Los **datatype** son tipos de datos predefinidos de MPI que corresponden a tipos de datos ya definidos en C. En la tabla siguiente, se presentan algunos de estos. [↑](#contenidos)
+Los **datatype** son tipos de datos predefinidos de MPI que corresponden a tipos de datos ya definidos en C. En la tabla siguiente, se presentan algunos de estos.
 
 |   Tipo de dato en MPI  |         Tipo de dato en C        |
 |:----------------------:|:--------------------------------:|
