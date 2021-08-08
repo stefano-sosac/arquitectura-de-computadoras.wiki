@@ -178,7 +178,6 @@ Código principal en C que llama a la función en ensamblador:
 void genVectors(float *v, int TAM);
 void cVecSum(float *v, float *u, float *w, int TAM);
 extern void asmVecSum(float *v, float *u, float *w, int TAM);
-void cAsmVecSum(float *v, float *u, float *w, int TAM);
 
 int main(){
 
