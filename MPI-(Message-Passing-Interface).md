@@ -116,6 +116,59 @@ int MPI_Recv(void *buf, int count, MPI_Datatype datatype, int source, int tag, M
 
 # Ejemplo
 
+Para compilar y ejecutar los ejemplos deberá tener instalado `mpicc` y `mpirun`. Si no los tiene, los puede instalar con el siguiente comando:
+
+```shell
+sudo apt update
+sudo apt install mpich
+```
+
+## Hola Mundo
+
+El siguiente código se ejecutará en la cantidad de procesos que se indiquen:
+
+```c
+#include <mpi.h>
+#include <stdio.h>
+
+int main(int argc, char **argv)
+{
+    // Inicializar el entorno MPI
+    MPI_Init(NULL, NULL);
+
+    // Obtener el número de procesos
+    int world_size;
+    MPI_Comm_size(MPI_COMM_WORLD, &world_size);
+
+    // Obtener el rank del proceso
+    int world_rank;
+    MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);
+
+    // Obtener el nombre del procesador
+    char processor_name[MPI_MAX_PROCESSOR_NAME];
+    int name_len;
+    MPI_Get_processor_name(processor_name, &name_len);
+
+    // Imprimir hola mundo
+    printf("Hola mundo desde el procesador %s, rank %d de %d procesadores\n", processor_name, world_rank, world_size);
+
+    // Finalizar el entorno MPI
+    MPI_Finalize();
+}
+```
+
+Para compilar:
+
+```shell
+mpicc mpihelloworld.c -o mpihelloworld
+```
+Para ejecutar en 4 procesos:
+```shell
+mpirun -np 4 ./mpihelloworld
+```
+
+## Norma-2
+
 La norma-2 de la diferencia de dos vectores de tamaño N se calcula de la siguiente manera:
 
 ![norma2](http://www.sciweavers.org/upload/Tex2Img_1628373258/render.png)
