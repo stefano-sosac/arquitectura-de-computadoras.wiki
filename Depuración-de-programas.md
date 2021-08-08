@@ -591,16 +591,16 @@ set logging on
 # para evitar que gdb haga preguntas y\n
 set pagination off
 
-# para fijar el argumento del programa que se va a depurar
+# fijar el argumento del programa
 set args 10
 
-# para indicar el archivo que se va a depurar
+# indicar el archivo que se va a depurar
 file helloworld
 
-# para fijar un breakpoint en main
+# fijar un breakpoint en main
 b main
 
-# para fijar un breakpoint en la linea 20
+# fijar un breakpoint donde se imprime la cadena de texto
 b 20
 
 # hook previo para echo
@@ -622,7 +622,7 @@ end
 # aqui empieza el programa
 echo INICIO
 
-# para empezar a correr el programa
+# empezar a correr el programa
 r
 
 # para que continue porque hay breakpoints
