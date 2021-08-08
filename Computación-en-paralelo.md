@@ -3,6 +3,31 @@
 El modelo de programacion MPI es una abstracción de un sistema con mútiples unidades de procesamiento que no comparten un espacio de memoria con irecciones
 común a todos. En este modelo, cada procesador se comunica uno con otro de forma independiente y cuentan con una memoria independiente que solo ellos pueden accesar. 
 
+# Tipos de dato de MPI
+
+Los **datatype** son tipos de datos predefinidos de MPI que corresponden a tipos de datos ya definidos en C. Estos se muestran en la tabla siguiente:
+
+|   Tipo de dato en MPI  |         Tipo de dato en C        |
+|:----------------------:|:--------------------------------:|
+|        MPI_CHAR        |            signed char           |
+|        MPI_SHORT       |         signed short int         |
+|         MPI_INT        |            signed int            |
+|        MPI_LONG        |          signed long int         |
+|    MPI_LONG_LONG_INT   |           long long int          |
+|    MPI_UNSIGNED_CHAR   |           unsigned char          |
+|   MPI_UNSIGNED_SHORT   |        unsigned short int        |
+|      MPI_UNSIGNED      |           unsigned int           |
+|    MPI_UNSIGNED_LONG   |         unsigned long int        |
+| MPI_UNSIGNED_LONG_LONG |      unsigned long long int      |
+|        MPI_FLOAT       |               float              |
+|       MPI_DOUBLE       |              double              |
+|     MPI_LONG_DOUBLE    |            long double           |
+|        MPI_WCHAR       |             wide char            |
+|       MPI_PACKED       |       tipo de dato especial      |
+|        MPI_BYTE        | tipo de dato de tamaño de 1 byte |
+
+Los ultimos 2 datos de la tabla no tiene un equivalente exacto an C. 
+
 # Funciones básicas de MPI
 
 El modelo de programacion MPI utiliza funciones propias para poder ralizar la configuración de threads y la comunicación entre ellos. A continuación se listan algunas de las funciones basicas de MPI.
