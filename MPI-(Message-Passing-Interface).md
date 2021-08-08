@@ -1,9 +1,18 @@
+# Contenidos
+* ## [Tipos de dato de MPI](#tipos-de-dato-de-mpi-1)
+* ## [Funciones básicas de MPI](#funciones-básicas-de-mpi-1)
+    * [Inicialización y finalización](#inicialización-y-finalización)
+    * [Comunicación punto a punto](#comunicación-punto-a-punto)
+* ## [Ejemplos](#ejemplos-1)
+    * [Hola mundo](#hola-mundo)
+    * [Norma-2](#norma-2)
+
 El modelo de programacion MPI es una abstracción de un sistema con mútiples unidades de procesamiento que no comparten un espacio de memoria con irecciones
 común a todos. En este modelo, cada procesador se comunica uno con otro de forma independiente y cuentan con una memoria independiente que solo ellos pueden accesar. 
 
 # Tipos de dato de MPI
 
-Los **datatype** son tipos de datos predefinidos de MPI que corresponden a tipos de datos ya definidos en C. Estos se muestran en la tabla siguiente:
+Los **datatype** son tipos de datos predefinidos de MPI que corresponden a tipos de datos ya definidos en C. En la tabla siguiente, se presentan algunos de estos. [↑](#contenidos)
 
 |   Tipo de dato en MPI  |         Tipo de dato en C        |
 |:----------------------:|:--------------------------------:|
@@ -24,7 +33,7 @@ Los **datatype** son tipos de datos predefinidos de MPI que corresponden a tipos
 |       MPI_PACKED       |       tipo de dato especial      |
 |        MPI_BYTE        | tipo de dato de tamaño de 1 byte |
 
-Los ultimos 2 datos de la tabla no tiene un equivalente exacto an C. 
+Los ultimos 2 datos de la tabla no tiene un equivalente exacto an C. [↑](#contenidos)
 
 # Funciones básicas de MPI
 
@@ -34,7 +43,7 @@ El modelo de programacion MPI utiliza [funciones propias](https://www.mpich.org/
 
 1. `MPI_Init`
 
-Inicializa la estructura de comunicacion de MPI entre los procesos. Ninguna función de comunicación MPI funcionará sin esta instrucción al inicio del programa.
+Inicializa la estructura de comunicacion de MPI entre los procesos. Ninguna función de comunicación MPI funcionará sin esta instrucción al inicio del programa. [↑](#contenidos)
 
 ```c
 int MPI_Init(int *argc, char ***argv)
@@ -47,7 +56,7 @@ Donde:
 
 2. `MPI_Comm_size`
 
-Determina el tamano del comunicador seleccionado, es decir, el número de procesos que están actualmente asociados a este.
+Determina el tamano del comunicador seleccionado, es decir, el número de procesos que están actualmente asociados a este. [↑](#contenidos)
 
 ```c
 int MPI_Comm_size(MPI_Comm comm, int *size)
@@ -60,7 +69,7 @@ Donde:
 
 3. `MPI_Comm_rank`
 
-Determina el _rank_ (identificador) del proceso que lo llama dentro del comunicador seleccionado.
+Determina el _rank_ (identificador) del proceso que lo llama dentro del comunicador seleccionado. [↑](#contenidos)
 
 ```c
 int MPI_Comm_rank(MPI_Comm comm, int *rank)
@@ -73,7 +82,7 @@ Donde:
 
 4. `MPI_Finalize`
 
-Corta la comunicación entre los procesos y elimina los tipos de datos creados para ello.
+Corta la comunicación entre los procesos y elimina los tipos de datos creados para ello. [↑](#contenidos)
 
 ```c
 int MPI_Finalize(void)
@@ -83,7 +92,7 @@ int MPI_Finalize(void)
 
 1. `MPI_Send`
 
-Envía datos desde un nodo a otro.
+Envía datos desde un nodo a otro. [↑](#contenidos)
 
 ```c
 int MPI_Send(const void *buf, int count, MPI_Datatype datatype, int dest, int tag, MPI_Comm comm)
@@ -100,7 +109,7 @@ Donde:
 
 2. `MPI_Recv`
 
-Recibe datos desde un nodo a otro.
+Recibe datos desde un nodo a otro. [↑](#contenidos)
 
 ```c
 int MPI_Recv(void *buf, int count, MPI_Datatype datatype, int source, int tag, MPI_Comm comm, MPI_Status *status)
@@ -114,9 +123,9 @@ int MPI_Recv(void *buf, int count, MPI_Datatype datatype, int source, int tag, M
 * `comm` especifica el tipo de comunicacion usada.
 * `status` es una estructura que contiene información sobre la comunicación.
 
-# Ejemplo
+# Ejemplos
 
-Los siguientes ejemplos fueron compilados y ejecutados en una máquina virtual que tiene 4 _cores_, con memoria _RAM_ de 4GB y sistema operativo Ubuntu-18.04 (para conocer sus datos en Ubuntu puede usar los comandos `cat /proc/cpuinfo` y `cat /proc/meminfo` en el terminal). Para compilar y ejecutar los ejemplos deberá tener instalado `mpicc` y `mpirun`. Si no los tiene, los puede instalar con el siguiente comando:
+Los siguientes ejemplos fueron compilados y ejecutados en una máquina virtual que tiene 4 _cores_, con memoria _RAM_ de 4GB y sistema operativo Ubuntu-18.04 (para conocer sus datos en Ubuntu puede usar los comandos `cat /proc/cpuinfo` y `cat /proc/meminfo` en el terminal). Para compilar y ejecutar los ejemplos deberá tener instalado `mpicc` y `mpirun`. Si no los tiene, los puede instalar. [↑](#contenidos)
 
 ```shell
 sudo apt update
@@ -181,7 +190,7 @@ La solución puede ser esquematizada de la siguiente manera:
 * Luego de realizar la operación anterior, cada proceso devuelve su resultado parcial al proceso de _rank_ `0`, y este último acumulará esos resultados parciales.
 * Por último, el proceso de _rank_ `0` realiza la raíz cuadrada de los resultados parciales acumulados, que es lo buscado.
 
-Es importante mencionar que se introdujo 2 tomas de tiempo en el proceso de _rank_ `0` debido a que este tiene el resultado correcto al final de realizada la operación.
+Es importante mencionar que se introdujo 2 tomas de tiempo en el proceso de _rank_ `0` debido a que este tiene el resultado correcto al final de realizada la operación. 
 
 ```c
 #include <mpi.h>
