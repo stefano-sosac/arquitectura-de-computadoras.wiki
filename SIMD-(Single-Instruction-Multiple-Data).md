@@ -231,5 +231,5 @@ void cVecSum(float *v, float *u, float *w, int TAM) {
 Para generar el ejecutable:
 
 ```shell
-gcc asmVecsum.o partialAsmVecSum.o example.c -o example -lm
+gcc asmVecsum.o example.c -o example -lm
 ```
