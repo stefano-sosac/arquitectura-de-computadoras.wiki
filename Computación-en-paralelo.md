@@ -75,6 +75,22 @@ Donde:
 * `tag` es un mensaje que permite distinguir los distintos mensajes posibles de un mismo origen.
 * `comm` especifica el tipo de comunicacion usada.
 
+2. `MPI_Recv`
+
+Recibe datos desde un nodo a otro.
+
+```c
+int MPI_Recv(void *buf, int count, MPI_Datatype datatype, int source, int tag, MPI_Comm comm, MPI_Status *status)
+```
+
+* `buf` es un buffer que contiene los datos a recibir.
+* `count` es la cantidad de datos que se espera recibir.
+* `datatype` es el tipo de dato a recibir.
+* `dest` es el rank o identificador del proceso que envió los datos.
+* `tag` es un mensaje que permite distinguir los distintos mensajes posibles de un mismo origen.
+* `comm` especifica el tipo de comunicacion usada.
+* `status` es una estructura que contiene información sobre la comunicación.
+
 # Ejemplo
 
 La norma-2 de la diferencia de dos vectores de tamaño N se calcula de la siguiente manera:
