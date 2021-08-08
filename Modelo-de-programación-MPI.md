@@ -1,5 +1,3 @@
-# Modelo de programación MPI
-
 El modelo de programacion MPI es una abstracción de un sistema con mútiples unidades de procesamiento que no comparten un espacio de memoria con irecciones
 común a todos. En este modelo, cada procesador se comunica uno con otro de forma independiente y cuentan con una memoria independiente que solo ellos pueden accesar. 
 
