@@ -183,7 +183,7 @@ La norma-2 de la diferencia de dos vectores de tamaño N se calcula de la siguie
 
 La solución puede ser esquematizada de la siguiente manera:
 
-* Asumir que los vectores son de longitud `m=Nk` se encuentran inicialmente en el proceso con _rank_ `0`, y que este separa a los vectores en _chunks_.
+* Asumir que los vectores son de longitud que se puede dividir entre la cantidad de procesos se encuentran inicialmente en el proceso con _rank_ `0`, y que este separa a los vectores en _chunks_.
 * El proceso de _rank_ `0` envía cada par de _chunks_ a un proceso específico, excepto por el de _rank_ 0.
 * Cada proceso ejecuta la función `quad_diff`.
 * Luego de realizar la operación anterior, cada proceso devuelve su resultado parcial al proceso de _rank_ `0`, y este último acumulará esos resultados parciales.
