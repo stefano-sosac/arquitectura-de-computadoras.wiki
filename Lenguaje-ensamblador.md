@@ -45,7 +45,7 @@ El valor de una definición no puede variar durante la ejecución del programa. 
 
 ## Sección .data
 
-En esta sección se ubican las variables y constantes. Los nombres deben empezar con letras, y al momento de ser declaradas se debe indicar su nombre, tipo de dato y valor inicial. [↑](#contenidos)
+En esta sección se ubican las variables y constantes que pueden ser leídas por todo el código (globales). Los nombres deben empezar con letras, y al momento de ser declaradas se debe indicar su nombre, tipo de dato y valor inicial. [↑](#contenidos)
 
 Los tipos de datos que soporta _nasm_ son los siguientes:
 
