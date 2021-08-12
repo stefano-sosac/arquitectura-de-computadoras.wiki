@@ -17,3 +17,150 @@ En estas arquitecturas hay una cantidad de _threads_ por procesador y eso permit
 
 El API y su uso puede variar según el sistema operativo que se use. Para los ejemplos que se van a presentar se hará uso del API para sistemas operativos basados en Linux, en específico, para Ubuntu 18.04, por medio de la librería `pthread.h`. El modelo de programacion con _pthreads_ utiliza [funciones propias](https://pubs.opengroup.org/onlinepubs/7908799/xsh/pthread.h.html) para poder ralizar la configuración de threads y la comunicación entre ellos. 
 
+
+1. `pthread_create` 
+
+Se emplea para crear un _thread_, en caso este sea creado de forma exitosa devolverá `0`. Imagine que su programa consta de dos funciones que tienen que ejecutar algo de forma permanente. 
+
+```c
+#include <stdio.h>
+#include <unistd.h>
+
+void fun1()
+{
+    int i = 0;
+    while (1)
+    {
+        sleep(1);
+        printf("fun1-iter%d\n", i);
+        i++;
+    }
+}
+
+void fun2()
+{
+    int i = 0;
+    while (1)
+    {
+        sleep(1);
+        printf("fun2-iter%d\n", i);
+        i++;
+    }
+}
+
+int main()
+{
+    fun1();
+    fun2();
+    return 0;
+}
+```
+
+Si usted compila el programa y lo ejecuta, notará que la función `fun2` nunca se ejecuta, pues el programa es puramente secuencial y `fun1` nunca termina de ejecutarse. Para poder usar las dos funciones en simultáneo se requiere de por lo menos un _thread_ que corra en simultáneo que la función principal, y para esto se hará uso de la función `pthread_create`.
+
+```c
+int pthread_create(pthread_t *thread, const pthread_attr_t *attr, void *(*start_routine)(void*), void *arg)
+```
+Donde:
+
+* `thread` es un puntero a una variable `pthread_t`.
+* `attr` son los atributos del _thread_ dentro del proceso, en caso sea `NULL`, se emplearán los atributos por defecto.
+* `start_routine` es un puntero a una función que devuelve un `void*` y su argumento es un `void*`.
+* `arg` es un `void*` y se emplea para pasar argumentos a `start_routine`.
+
+El ejemplo quedaría de la siguiente forma:
+
+```c
+#include <stdio.h>
+#include <unistd.h>
+#include <pthread.h>
+
+void *fun1(void *arg)
+{
+    int i = 0;
+    while (1)
+    {
+        sleep(1);
+        printf("fun1-iter%d\n", i);
+        i++;
+    }
+
+    return NULL;
+}
+
+void fun2()
+{
+    int i = 0;
+    while (1)
+    {
+        sleep(2);
+        printf("fun2-iter%d\n", i);
+        i++;
+    }
+}
+
+int main()
+{
+    pthread_t pth;
+
+    pthread_create(&pth, NULL, fun1, NULL);
+
+    fun2();
+    return 0;
+}
+```
+Note que se ha agregado la cabecera `pthread.h` y que `fun1` ha sido modificada para que se ajuste al prototipo de `pthread_create`. Para crear el ejecutable deberá pasar la opción `pthread` al momento de la compilación, de la siguiente forma:
+
+```shell
+gcc ejemplo_pthread.c -pthread -o ejemplo_pthread
+```
+
+2. `pthread_self` 
+
+Devuelve el `ID` del _thread_. Por lo general, se emplea dentro de la función que se pasa al _thread_ durante su creación. Al modificar el ejemplo para que `fun1` indique el `ID` del _thread_ en cada iteración queda de la siguiente manera:
+
+```c
+#include <stdio.h>
+#include <unistd.h>
+#include <pthread.h>
+
+void *fun1(void *arg)
+{
+    int i = 0;
+    while (1)
+    {
+        sleep(1);
+        printf("Saludos del pthread %lu en su iteración %d\n", pthread_self(), i);
+        i++;
+    }
+
+    return NULL;
+}
+
+void fun2()
+{
+    int i = 0;
+    while (1)
+    {
+        sleep(2);
+        printf("fun2-iter%d\n", i);
+        i++;
+    }
+}
+
+int main()
+{
+    pthread_t pth;
+
+    pthread_create(&pth, NULL, fun1, NULL);
+
+    fun2();
+    return 0;
+}
+```
+Las reglas de compilación para crear el ejecutable no cambian.
+
+
+
+
+
