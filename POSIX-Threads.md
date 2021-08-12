@@ -14,3 +14,5 @@ Alojar memoria y recursos para crear un proceso es costoso. Como los _threads_ c
 En estas arquitecturas hay una cantidad de _threads_ por procesador y eso permite aumentar el paralelismo de la aplicación.
 
 # Funciones básicas del API
+
+El modelo de programacion con _pthreads_ utiliza [funciones propias](https://pubs.opengroup.org/onlinepubs/7908799/xsh/pthread.h.html) para poder ralizar la configuración de threads y la comunicación entre ellos. A continuación se listan algunas de las funciones basicas.
