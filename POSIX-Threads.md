@@ -270,7 +270,7 @@ int main()
     return 0;
 }
 ```
-Las reglas de compilación para crear el ejecutable son las mismas.
+Con esta ligera modificación, luego de compilar y ejecutar el programa, usted debería observar que ahora las dos tareas se ejecutan hasta el final. Las reglas de compilación para crear el ejecutable son las mismas.
 
 
 
