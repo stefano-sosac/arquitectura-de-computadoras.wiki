@@ -162,7 +162,103 @@ Las reglas de compilación para crear el ejecutable no cambian.
 
 3. `pthread_join` 
 
-Esta función hace que tengamos que esperar hasta que el _thread_ indicado termine su actividad.
+Esta función hace que tengamos que esperar hasta que el _thread_ indicado termine su actividad. El ejemplo se modificará para que las funciones se detengan cuando los contadores cumplan determinada condición, en lugar de operar de forma permanente.
+
+```c
+#include <stdio.h>
+#include <unistd.h>
+#include <pthread.h>
+
+void *fun1(void *arg)
+{
+    int i = 0;
+    while (i < 10)
+    {
+        sleep(1);
+        printf("Saludos del pthread %lu en su iteración %d\n", pthread_self(), i);
+        i++;
+    }
+
+    return NULL;
+}
+
+void fun2()
+{
+    int i = 0;
+    while (i < 2)
+    {
+        sleep(2);
+        printf("fun2 iteración %d\n", i);
+        i++;
+    }
+}
+
+int main()
+{
+    pthread_t pth;
+
+    pthread_create(&pth, NULL, fun1, NULL);
+
+    fun2();
+    return 0;
+}
+```
+
+Si usted compila y ejecuta el programa, notará que el programa termina su ejecución antes que `fun1` termine de hacer su trabajo. Esto ocurre, porque el programa principal termina luego de que `fun2` termina su trabajo. Para evitar eso se emplea la función `pthread_join`.
+
+```c
+int pthread_join(pthread_t thread, void **value_ptr)
+```
+
+Donde:
+
+* `thread` es el _thread_ que se desea esperar.
+* `value_ptr` es el valor que devuelve la función `pthread_exit` y que se usa para devolver valores desde la función que ejecuta el _thread_.
+
+El ejemplo queda de la siguiente forma:
+
+```c
+#include <stdio.h>
+#include <unistd.h>
+#include <pthread.h>
+
+void *fun1(void *arg)
+{
+    int i = 0;
+    while (i < 10)
+    {
+        sleep(1);
+        printf("Saludos del pthread %lu en su iteración %d\n", pthread_self(), i);
+        i++;
+    }
+
+    return NULL;
+}
+
+void fun2()
+{
+    int i = 0;
+    while (i < 2)
+    {
+        sleep(2);
+        printf("fun2 iteración %d\n", i);
+        i++;
+    }
+}
+
+int main()
+{
+    pthread_t pth;
+
+    pthread_create(&pth, NULL, fun1, NULL);
+
+    fun2();
+
+    pthread_join(pth, NULL);
+
+    return 0;
+}
+```
 
 
 
