@@ -160,9 +160,20 @@ int main()
 ```
 Las reglas de compilación para crear el ejecutable no cambian.
 
-3. `pthread_join` 
+3. `pthread_exit`
 
-Esta función hace que tengamos que esperar hasta que el _thread_ indicado termine su actividad. El ejemplo se modificará para que las funciones se detengan cuando los contadores cumplan determinada condición, en lugar de operar de forma permanente.
+Esta función se emplea para terminar la ejecución de la función asociada a determinado _thread_. Su argumento está relacionado con el función `pthread_join`.
+
+```c
+void pthread_exit(void *value_ptr)
+```
+Donde:
+
+* `value_ptr` es el un puntero asociado al valor que se espera devuelva la función que ejecuta el _thread_.
+
+4. `pthread_join` 
+
+Esta función hace que tengamos que esperar hasta que el _thread_ indicado termine su actividad, en caso exitoso devuelve `0`. El ejemplo se modificará para que las funciones se detengan cuando los contadores cumplan determinada condición, en lugar de operar de forma permanente.
 
 ```c
 #include <stdio.h>
@@ -259,6 +270,7 @@ int main()
     return 0;
 }
 ```
+Las reglas de compilación para crear el ejecutable son las mismas.
 
 
 
