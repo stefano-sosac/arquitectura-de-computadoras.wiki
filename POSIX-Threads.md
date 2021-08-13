@@ -32,7 +32,7 @@ void fun1()
     while (1)
     {
         sleep(1);
-        printf("fun1-iter%d\n", i);
+        printf("fun1 iteración %d\n", i);
         i++;
     }
 }
@@ -43,7 +43,7 @@ void fun2()
     while (1)
     {
         sleep(1);
-        printf("fun2-iter%d\n", i);
+        printf("fun2 iteración %d\n", i);
         i++;
     }
 }
@@ -81,7 +81,7 @@ void *fun1(void *arg)
     while (1)
     {
         sleep(1);
-        printf("fun1-iter%d\n", i);
+        printf("fun1 iteración %d\n", i);
         i++;
     }
 
@@ -94,7 +94,7 @@ void fun2()
     while (1)
     {
         sleep(2);
-        printf("fun2-iter%d\n", i);
+        printf("fun2 iteración %d\n", i);
         i++;
     }
 }
@@ -143,7 +143,7 @@ void fun2()
     while (1)
     {
         sleep(2);
-        printf("fun2-iter%d\n", i);
+        printf("fun2 iteración %d\n", i);
         i++;
     }
 }
@@ -160,7 +160,9 @@ int main()
 ```
 Las reglas de compilación para crear el ejecutable no cambian.
 
+3. `pthread_join` 
 
+Esta función hace que tengamos que esperar hasta que el _thread_ indicado termine su actividad.
 
 
 
