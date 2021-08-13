@@ -224,7 +224,7 @@ int pthread_join(pthread_t thread, void **value_ptr)
 Donde:
 
 * `thread` es el _thread_ que se desea esperar.
-* `value_ptr` es el valor que devuelve la función `pthread_exit` y que se usa para devolver valores desde la función que ejecuta el _thread_.
+* `value_ptr` es el valor que se pasó por referencia a la función `pthread_exit` y que se usa para devolver valores desde la función que ejecuta el _thread_.
 
 El ejemplo queda de la siguiente forma:
 
