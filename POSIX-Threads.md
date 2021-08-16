@@ -591,7 +591,7 @@ int main()
 
     unsigned int seed = (unsigned int)time(NULL);
     srand(seed);
-    printf("Using random seed = %u\n", seed);
+    printf("Semilla aleatoria = %u\n", seed);
 
     matrix_t *a = create_random_matrix(1000, 1000);
     matrix_t *b = matrix_t_copy(a);
