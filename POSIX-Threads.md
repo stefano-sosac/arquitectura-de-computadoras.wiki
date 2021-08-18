@@ -274,6 +274,8 @@ Con esta ligera modificación, luego de compilar y ejecutar el programa, usted d
 
 # Ejemplo
 
+## Suma de vectores
+
 Suma de vectores con n _threads_.
 
 ```c
@@ -397,3 +399,136 @@ Para compilar:
 gcc sumavectpth.c -o sumavectpth -pthread 
 ```
 Se recomienda al lector hacer varias pruebas para varios tamaños y cantidad de _threads_, y observar como cambia el tiempo de ejecución según la cantidad de _threads_ y el tamaño de los vectores.
+
+## Producto punto
+
+Producto punto con n _threads_.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <pthread.h>
+#include <sys/time.h>
+
+typedef struct th_info
+{
+    pthread_t thread;
+    int size;
+    int id;
+    double *v1;
+    double *v2;
+    double pint;
+} th_info;
+
+void *pth_func(void *args)
+{
+    double pint = 0.0;
+    th_info *th_info_args = (th_info *)args;
+    struct timeval ti, tf;
+    gettimeofday(&ti, NULL);
+    for (int i = 0; i < th_info_args->size; i++)
+    {
+        pint += th_info_args->v1[i] * th_info_args->v2[i];
+    }
+    th_info_args->pint = pint;
+    gettimeofday(&tf, NULL);
+    double tiempo = (tf.tv_sec - ti.tv_sec) + (tf.tv_usec - ti.tv_usec) / 1000000.0;
+    printf("pth_func-%d: %lf segundos\n", th_info_args->id, tiempo);
+    return NULL;
+}
+
+float parallel_prod_int(double *v1, double *v2, int tam, int ths)
+{
+    int size = (tam / ths);
+
+    th_info threads[ths];
+
+    for (int i = 0; i < ths; i++)
+    {
+        threads[i].size = size;
+        threads[i].id = i;
+        threads[i].v1 = v1 + i * size;
+        threads[i].v2 = v2 + i * size;
+    }
+
+    pth_func((void *)&threads[0]);
+
+    if (ths > 1)
+    {
+        for (int i = 1; i < ths; ++i)
+        {
+            pthread_create(&threads[i].thread, NULL, pth_func, (void *)&threads[i]);
+        }
+
+        for (int i = 1; i < ths; ++i)
+        {
+            pthread_join(threads[i].thread, NULL);
+        }
+    }
+
+    float pint = 0.0;
+
+    for (int i = 0; i < ths; i++)
+    {
+        pint += threads[i].pint;
+    }
+
+    return pint;
+}
+
+void print_vector(double *v, int size)
+{
+    printf("\n");
+    for (int i = 0; i < size; i++)
+    {
+        printf("%lf\n", v[i]);
+    }
+    printf("\n");
+}
+
+void init_vector(double *v, int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        v[i] = (double)i;
+    }
+}
+
+int main(int argc, char **argv)
+{
+    if (argc != 3)
+    {
+        printf("Usage: %s <tam> <ths>\n", argv[0]);
+        exit(-1);
+    }
+
+    struct timeval ti, tf;
+
+    int tam = atoi(argv[1]);
+
+    int ths = atoi(argv[2]);
+
+    double *v1 = (double *)malloc(tam * sizeof(double));
+    double *v2 = (double *)malloc(tam * sizeof(double));
+
+    // init vectores
+    init_vector(v1, tam);
+    init_vector(v2, tam);
+
+    double pint = 0.0;
+
+    gettimeofday(&ti, NULL);
+    pint = parallel_prod_int(v1, v2, tam, ths);
+    gettimeofday(&tf, NULL);
+
+    double tiempo = (tf.tv_sec - ti.tv_sec) + (tf.tv_usec - ti.tv_usec) / 1000000.0;
+    printf("Result: %g\n", pint);
+    printf("Main: %lf segundos\n", tiempo);
+
+    free(v1);
+    free(v2);
+
+    return 0;
+}
+```
+Las reglas de compilación son las mismas que para el ejemplo anterior. También se sugiere realizar el mismo análisis.
