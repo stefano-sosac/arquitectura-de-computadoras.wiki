@@ -1,6 +1,13 @@
+# Contenidos
+* [Introducción](#introducción)
+     * [Beneficios](#beneficios)
+* [Funciones básicas del API](#funciones-básicas-del-api)
+* [Ejemplos](#ejemplos)
+    * [Suma de vectores](#suma-de-vectores)
+    * [Producto interno](#producto-punto)
 # Introducción
 
-**POSIX threads**, por lo general llamados **pthreads**, es un modelo de ejecución en paralelo, que permite que un programa pueda controlar múltiples flujos de trabajo (_threads_) en simultáneo. Un _thread_ se compone de un _ID_, un _program counter_, un conjunto de registros, y una pila o _stack_. Los _threads_ comparten el segmento de código (**.text**), el segmento de datos (**.data**), y otros recursos del sistema operativo como archivos abiertos y señales, con otros _threads_ que estén **dentro del mismo proceso**. Por lo general, un proceso solo dispone de un _thread_, pero si despliega múltiples _threads_, podrá realizar más de una tarea en simultáneo.
+**POSIX threads**, por lo general llamados **pthreads**, es un modelo de ejecución en paralelo, que permite que un programa pueda controlar múltiples flujos de trabajo (_threads_) en simultáneo. Un _thread_ se compone de un _ID_, un _program counter_, un conjunto de registros, y una pila o _stack_. Los _threads_ comparten el segmento de código (**.text**), el segmento de datos (**.data**), y otros recursos del sistema operativo como archivos abiertos y señales, con otros _threads_ que estén **dentro del mismo proceso**. Por lo general, un proceso solo dispone de un _thread_, pero si despliega múltiples _threads_, podrá realizar más de una tarea en simultáneo. [↑](#contenidos)
 
 ## Beneficios
 
@@ -11,11 +18,11 @@ Por defecto, los _threads_ comparten memoria y otros recursos del proceso al que
 * Economía:
 Alojar memoria y recursos para crear un proceso es costoso. Como los _threads_ comparten recursos es menos costoso desplegar _threads_ y commutar entre estos.
 * Uso de arquitecturas de varios procesadores:
-En estas arquitecturas hay una cantidad de _threads_ por procesador y eso permite aumentar el paralelismo de la aplicación.
+En estas arquitecturas hay una cantidad de _threads_ por procesador y eso permite aumentar el paralelismo de la aplicación. 
 
 # Funciones básicas del API
 
-El API y su uso puede variar según el sistema operativo que se use. Para los ejemplos que se van a presentar se hará uso del API para sistemas operativos basados en Linux, en específico, para Ubuntu 18.04, por medio de la librería `pthread.h`. El modelo de programacion con _pthreads_ utiliza [funciones propias](https://pubs.opengroup.org/onlinepubs/7908799/xsh/pthread.h.html) para poder ralizar la configuración de threads y la comunicación entre ellos. 
+El API y su uso puede variar según el sistema operativo que se use. Para los ejemplos que se van a presentar se hará uso del API para sistemas operativos basados en Linux, en específico, para Ubuntu 18.04, por medio de la librería `pthread.h`. El modelo de programacion con _pthreads_ utiliza [funciones propias](https://pubs.opengroup.org/onlinepubs/7908799/xsh/pthread.h.html) para poder ralizar la configuración de threads y la comunicación entre ellos.
 
 
 1. `pthread_create` 
@@ -56,7 +63,7 @@ int main()
 }
 ```
 
-Si usted compila el programa y lo ejecuta, notará que la función `fun2` nunca se ejecuta, pues el programa es puramente secuencial y `fun1` nunca termina de ejecutarse. Para poder usar las dos funciones en simultáneo se requiere de por lo menos un _thread_ que corra en simultáneo que la función principal, y para esto se hará uso de la función `pthread_create`.
+Si usted compila el programa y lo ejecuta, notará que la función `fun2` nunca se ejecuta, pues el programa es puramente secuencial y `fun1` nunca termina de ejecutarse. Para poder usar las dos funciones en simultáneo se requiere de por lo menos un _thread_ que corra en simultáneo que la función principal, y para esto se hará uso de la función `pthread_create`. [↑](#contenidos)
 
 ```c
 int pthread_create(pthread_t *thread, const pthread_attr_t *attr, void *(*start_routine)(void*), void *arg)
@@ -109,7 +116,7 @@ int main()
     return 0;
 }
 ```
-Note que se ha agregado la cabecera `pthread.h` y que `fun1` ha sido modificada para que se ajuste al prototipo de `pthread_create`. Para crear el ejecutable deberá pasar la opción `pthread` al momento de la compilación, de la siguiente forma:
+Note que se ha agregado la cabecera `pthread.h` y que `fun1` ha sido modificada para que se ajuste al prototipo de `pthread_create`. Para crear el ejecutable deberá pasar la opción `pthread` al momento de la compilación, de la siguiente forma: 
 
 ```shell
 gcc ejemplo_pthread.c -pthread -o ejemplo_pthread
@@ -158,11 +165,11 @@ int main()
     return 0;
 }
 ```
-Las reglas de compilación para crear el ejecutable no cambian.
+Las reglas de compilación para crear el ejecutable no cambian. [↑](#contenidos)
 
 3. `pthread_exit`
 
-Esta función se emplea para terminar la ejecución de la función asociada a determinado _thread_. Su argumento está relacionado con el función `pthread_join`.
+Esta función se emplea para terminar la ejecución de la función asociada a determinado _thread_. Su argumento está relacionado con el función `pthread_join`. 
 
 ```c
 void pthread_exit(void *value_ptr)
@@ -215,7 +222,7 @@ int main()
 }
 ```
 
-Si usted compila y ejecuta el programa, notará que el programa termina su ejecución antes que `fun1` termine de hacer su trabajo. Esto ocurre, porque el programa principal termina luego de que `fun2` termina su trabajo. Para evitar eso se emplea la función `pthread_join`.
+Si usted compila y ejecuta el programa, notará que el programa termina su ejecución antes que `fun1` termine de hacer su trabajo. Esto ocurre, porque el programa principal termina luego de que `fun2` termina su trabajo. Para evitar eso se emplea la función `pthread_join`.[↑](#contenidos)
 
 ```c
 int pthread_join(pthread_t thread, void **value_ptr)
@@ -270,9 +277,9 @@ int main()
     return 0;
 }
 ```
-Con esta ligera modificación, luego de compilar y ejecutar el programa, usted debería observar que ahora las dos tareas se ejecutan hasta el final. Las reglas de compilación para crear el ejecutable son las mismas.
+Con esta ligera modificación, luego de compilar y ejecutar el programa, usted debería observar que ahora las dos tareas se ejecutan hasta el final. Las reglas de compilación para crear el ejecutable son las mismas. [↑](#contenidos)
 
-# Ejemplo
+# Ejemplos
 
 ## Suma de vectores
 
@@ -398,7 +405,7 @@ Para compilar:
 ```shell
 gcc sumavectpth.c -o sumavectpth -pthread 
 ```
-Se recomienda al lector hacer varias pruebas para varios tamaños y cantidad de _threads_, y observar como cambia el tiempo de ejecución según la cantidad de _threads_ y el tamaño de los vectores.
+Se recomienda al lector hacer varias pruebas para varios tamaños y cantidad de _threads_, y observar como cambia el tiempo de ejecución según la cantidad de _threads_ y el tamaño de los vectores. [↑](#contenidos)
 
 ## Producto punto
 
@@ -531,4 +538,4 @@ int main(int argc, char **argv)
     return 0;
 }
 ```
-Las reglas de compilación son las mismas que para el ejemplo anterior. También se sugiere realizar el mismo análisis.
+Las reglas de compilación son las mismas que para el ejemplo anterior. También se sugiere realizar el mismo análisis. [↑](#contenidos)
