@@ -396,4 +396,4 @@ Para compilar:
 ```shell
 gcc sumavectpth.c -o sumavectpth -pthread 
 ```
-
+Se recomienda al lector hacer varias pruebas para varios tamaños y cantidad de _threads_, y observar como cambia el tiempo de ejecución según la cantidad de _threads_ y el tamaño de los vectores.
