@@ -437,7 +437,7 @@ void *pth_func(void *args)
     return NULL;
 }
 
-float parallel_prod_int(double *v1, double *v2, int tam, int ths)
+double parallel_prod_int(double *v1, double *v2, int tam, int ths)
 {
     int size = (tam / ths);
 
