@@ -291,6 +291,29 @@ Suma de vectores con n _threads_.
 #include <pthread.h>
 #include <sys/time.h>
 
+void print_vector(float *v, int size)
+{
+    printf("\n");
+    for (int i = 0; i < size; i++)
+    {
+        printf("%f\n", v[i]);
+    }
+    printf("\n");
+}
+
+void init_vector(float *v, int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        v[i] = (float)i;
+    }
+}
+
+double calcularsegundos(struct timeval ti, struct timeval tf)
+{
+    return (tf.tv_sec - ti.tv_sec) + (tf.tv_usec - ti.tv_usec) / 1000000.0;
+}
+
 typedef struct th_info
 {
     pthread_t thread;
@@ -311,8 +334,8 @@ void *pth_func(void *args)
         th_info_args->v3[i] = th_info_args->v1[i] + th_info_args->v2[i];
     }
     gettimeofday(&tf, NULL);
-    double tiempo = (tf.tv_sec - ti.tv_sec) + (tf.tv_usec - ti.tv_usec) / 1000000.0;
-    printf("pth_func-%d: %lf segundos\n", th_info_args->id, tiempo);
+    double segundos = calcularsegundos(ti, tf);
+    printf("pth_func-%d: %lf segundos\n", th_info_args->id, segundos);
     return NULL;
 }
 
@@ -345,29 +368,6 @@ void parallel_vector_sum(float *v1, float *v2, float *v3, int tam, int ths)
             pthread_join(threads[i].thread, NULL);
         }
     }
-}
-
-void print_vector(float *v, int size)
-{
-    printf("\n");
-    for (int i = 0; i < size; i++)
-    {
-        printf("%f\n", v[i]);
-    }
-    printf("\n");
-}
-
-void init_vector(float *v, int size)
-{
-    for (int i = 0; i < size; i++)
-    {
-        v[i] = (float)i;
-    }
-}
-
-double calcularsegundos(struct timeval ti, struct timeval tf)
-{
-    return (tf.tv_sec - ti.tv_sec) + (tf.tv_usec - ti.tv_usec) / 1000000.0;
 }
 
 int main(int argc, char **argv)
@@ -422,6 +422,29 @@ Producto punto con n _threads_.
 #include <pthread.h>
 #include <sys/time.h>
 
+void print_vector(double *v, int size)
+{
+    printf("\n");
+    for (int i = 0; i < size; i++)
+    {
+        printf("%lf\n", v[i]);
+    }
+    printf("\n");
+}
+
+void init_vector(double *v, int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        v[i] = (double)i;
+    }
+}
+
+double calcularsegundos(struct timeval ti, struct timeval tf)
+{
+    return (tf.tv_sec - ti.tv_sec) + (tf.tv_usec - ti.tv_usec) / 1000000.0;
+}
+
 typedef struct th_info
 {
     pthread_t thread;
@@ -444,8 +467,8 @@ void *pth_func(void *args)
     }
     th_info_args->pint = pint;
     gettimeofday(&tf, NULL);
-    double tiempo = (tf.tv_sec - ti.tv_sec) + (tf.tv_usec - ti.tv_usec) / 1000000.0;
-    printf("pth_func-%d: %lf segundos\n", th_info_args->id, tiempo);
+    double segundos = calcularsegundos(ti,tf);
+    printf("pth_func-%d: %lf segundos\n", th_info_args->id, segundos);
     return NULL;
 }
 
@@ -486,29 +509,6 @@ double parallel_prod_int(double *v1, double *v2, int tam, int ths)
     }
 
     return pint;
-}
-
-void print_vector(double *v, int size)
-{
-    printf("\n");
-    for (int i = 0; i < size; i++)
-    {
-        printf("%lf\n", v[i]);
-    }
-    printf("\n");
-}
-
-void init_vector(double *v, int size)
-{
-    for (int i = 0; i < size; i++)
-    {
-        v[i] = (double)i;
-    }
-}
-
-double calcularsegundos(struct timeval ti, struct timeval tf)
-{
-    return (tf.tv_sec - ti.tv_sec) + (tf.tv_usec - ti.tv_usec) / 1000000.0;
 }
 
 int main(int argc, char **argv)
