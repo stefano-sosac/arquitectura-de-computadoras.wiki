@@ -102,7 +102,7 @@ Se verifica que el número de columnas de la matriz `A` es igual al número de f
 
 ## Matriz transpuesta
 
-\noindent Sea `A` una matriz de tamaño `n x m`, la transpuesta será una matriz de tamaño `m x n` y se obtiene mediante el cambio de filas por columnas (o viceversa). Cada elemento será calculado de la siguiente manera:
+Sea `A` una matriz de tamaño `n x m`, la transpuesta será una matriz de tamaño `m x n` y se obtiene mediante el cambio de filas por columnas (o viceversa). Cada elemento será calculado de la siguiente manera:
 
 ![transposeop](http://www.sciweavers.org/upload/Tex2Img_1628362102/render.png)
 
