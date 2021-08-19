@@ -365,6 +365,11 @@ void init_vector(float *v, int size)
     }
 }
 
+double calcularsegundos(struct timeval ti, struct timeval tf)
+{
+    return (tf.tv_sec - ti.tv_sec) + (tf.tv_usec - ti.tv_usec) / 1000000.0;
+}
+
 int main(int argc, char **argv)
 {
     if (argc != 3)
@@ -391,8 +396,8 @@ int main(int argc, char **argv)
     parallel_vector_sum(v1, v2, v3, tam, ths);
     gettimeofday(&tf, NULL);
 
-    double tiempo = (tf.tv_sec - ti.tv_sec) + (tf.tv_usec - ti.tv_usec) / 1000000.0;
-    printf("Main: %lf segundos\n", tiempo);
+    double segundos = calcularsegundos(ti, tf);
+    printf("Main: %lf segundos\n", segundos);
 
     free(v1);
     free(v2);
@@ -501,6 +506,11 @@ void init_vector(double *v, int size)
     }
 }
 
+double calcularsegundos(struct timeval ti, struct timeval tf)
+{
+    return (tf.tv_sec - ti.tv_sec) + (tf.tv_usec - ti.tv_usec) / 1000000.0;
+}
+
 int main(int argc, char **argv)
 {
     if (argc != 3)
@@ -528,9 +538,9 @@ int main(int argc, char **argv)
     pint = parallel_prod_int(v1, v2, tam, ths);
     gettimeofday(&tf, NULL);
 
-    double tiempo = (tf.tv_sec - ti.tv_sec) + (tf.tv_usec - ti.tv_usec) / 1000000.0;
+    double segundos = calcularsegundos(ti, tf);
     printf("Result: %g\n", pint);
-    printf("Main: %lf segundos\n", tiempo);
+    printf("Main: %lf segundos\n", segundos);
 
     free(v1);
     free(v2);
