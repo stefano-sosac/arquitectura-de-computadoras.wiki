@@ -1,8 +1,8 @@
 # Contenidos
-* [Introducción](#introducción)
+* ## [Introducción](#introducción)
      * [Beneficios](#beneficios)
-* [Funciones básicas del API](#funciones-básicas-del-api)
-* [Ejemplos](#ejemplos)
+* ## [Funciones básicas del API](#funciones-básicas-del-api)
+* ## [Ejemplos](#ejemplos)
     * [Suma de vectores](#suma-de-vectores)
     * [Producto interno](#producto-punto)
 # Introducción
