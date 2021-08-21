@@ -88,7 +88,7 @@ _Blocking_ es una técnica que **aprovecha la localidad temporal y espacial** me
 
 ## Multiplicación de Matrices
 
-Sea `A` una matriz de `n` filas y `m` columnas (`n x m`), y `B` una matriz de `m` filas y `p` columnas (`m x p`), entonces el producto de ambas matrices, `C = A.B`, es una matriz de `n` filas y `p` columnas (`n x p`). Cada elemento se calcula de la siguiente manera:
+Sea `A` una matriz de `n` filas y `m` columnas (`n x m`), y `B` una matriz de `m` filas y `p` columnas (`m x p`), entonces el producto de ambas matrices, `C = A*B`, es una matriz de `n` filas y `p` columnas (`n x p`). Cada elemento se calcula de la siguiente manera:
 
 ![matrixmult](http://www.sciweavers.org/upload/Tex2Img_1628361103/render.png)
 
