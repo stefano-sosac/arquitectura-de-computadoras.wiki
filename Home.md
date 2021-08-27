@@ -22,19 +22,19 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 # Sesiones de laboratorio (semestre 2021-2)
 > Por confirmar!
 
-| Sesión N° | Tema                          | Guía                                                        |
-|:---------:|:-----------------------------:|:-----------------------------------------------------------:|
-| 0         | Herramientas de SW para OAC   |                                                             |
-| 1         | Lenguaje ensamblador 32 bits  | [Link](Lenguaje-ensamblador)                                |
-| 2         | Lenguaje ensamblador 64 bits  | [Link](Lenguaje-ensamblador)                                |
-| 3         | Operaciones en punto flotante | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función) |
-| 4         | Calling conventions           | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función) |
-| 5         | Manejo de memoria             | [Link](Memoria)                                             |
-| 6         | SIMD                          | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
-| 7         | POSIX Threads                 | [Link](POSIX-Threads)                                       |
-| 8         | Message Passing Interface     | [Link](MPI-(Message-Passing-Interface))                     |
-| 9         | Métricas de paralelismo       |                                                             |
-| 10        | Manejo de archivos            | [Link](Operaciones-de-Entrada-Salida-y-archivos)            |
+| Sesión N° | Tema                          | Fecha  | Guía                                                        |
+|:---------:|:-----------------------------:|:------:|:-----------------------------------------------------------:|
+| 0         | Herramientas de SW para OAC   | 01-Set |                                                             |
+| 1         | Lenguaje ensamblador 32 bits  | 08-Set | [Link](Lenguaje-ensamblador)                                |
+| 2         | Lenguaje ensamblador 64 bits  | 15-Set | [Link](Lenguaje-ensamblador)                                |
+| 3         | Operaciones en punto flotante | 22-Set | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función) |
+| 4         | Calling conventions           | 29-Set | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función) |
+| 5         | Manejo de memoria             | 06-Oct | [Link](Memoria)                                             |
+| 6         | SIMD                          | 03-Nov | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
+| 7         | POSIX Threads                 | 10-Nov | [Link](POSIX-Threads)                                       |
+| 8         | Message Passing Interface     | 17-Nov | [Link](MPI-(Message-Passing-Interface))                     |
+| 9         | Métricas de paralelismo       | 24-Nov |                                                             |
+| 10        | Manejo de archivos            | 01-Dic | [Link](Operaciones-de-Entrada-Salida-y-archivos)            |
 
 # Jefes de laboratorio
 
