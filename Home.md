@@ -30,10 +30,10 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 | 3         | Operaciones en punto flotante | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función) |
 | 4         | Calling conventions           | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función) |
 | 5         | Manejo de memoria             | [Link](Memoria)                                             |
-| 6         | Métricas de paralelismo       |                                                             |
-| 7         | SIMD                          | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
-| 8         | POSIX Threads                 | [Link](POSIX-Threads)                                       |
-| 9         | Message Passing Interface     | [Link](MPI-(Message-Passing-Interface))                     |
+| 6         | SIMD                          | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
+| 7         | POSIX Threads                 | [Link](POSIX-Threads)                                       |
+| 8         | Message Passing Interface     | [Link](MPI-(Message-Passing-Interface))                     |
+| 9         | Métricas de paralelismo       |                                                             |
 | 10        | Manejo de archivos            | [Link](Operaciones-de-Entrada-Salida-y-archivos)            |
 
 # Jefes de laboratorio
