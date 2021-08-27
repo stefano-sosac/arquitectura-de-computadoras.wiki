@@ -21,6 +21,7 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 
 # Sesiones de laboratorio (semestre 2021-2)
 > Por confirmar!
+
 | Sesión N° | Tema                          | Guía                                                        |
 |:---------:|:-----------------------------:|:-----------------------------------------------------------:|
 | 0         | Herramientas de SW OAC        |                                                             |
