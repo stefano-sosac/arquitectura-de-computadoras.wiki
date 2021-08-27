@@ -8,8 +8,8 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 
 # Material de estudio recomendado
 
-* A Book on C: Programming in C. Ira Pohl
-* David Patterson & John Hennessy. Computer organization and design MIPS edition. The Hardware/Software interface. 
+* Ira Pohl, *A Book on C: Programming in C.*
+* David Patterson & John Hennessy, *Computer organization and design MIPS edition. The Hardware/Software interface.* 
 
 # Configuración de HW
 
