@@ -24,7 +24,7 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 
 | Sesión N° | Tema                          | Guía                                                        |
 |:---------:|:-----------------------------:|:-----------------------------------------------------------:|
-| 0         | Herramientas de SW OAC        |                                                             |
+| 0         | Herramientas de SW para OAC   |                                                             |
 | 1         | Lenguaje ensamblador 32 bits  | [Link](Lenguaje-ensamblador)                                |
 | 2         | Languaje ensamblador 64 bits  | [Link](Lenguaje-ensamblador)                                |
 | 3         | Operaciones en punto flotante | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función) |
