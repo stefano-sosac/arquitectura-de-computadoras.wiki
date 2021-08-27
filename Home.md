@@ -34,6 +34,10 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 | Carlos Leon           | cleons@pucp.pe                |
 | Jose Pajuelo          | jpajuelo@pucp.pe              |
 
+# Políticas antiplagio
+> Presentar las ideas de otra persona como propias, ya sea textualmente o reformuladas con sus propias palabras, es una **falta académica grave con graves consecuencias**. Familiarícese con la discusión sobre plagio en las políticas de nuestro campus.
 
+* [Cómo encontrar y utilizar información: recursos y tips](https://guiastematicas.biblioteca.pucp.edu.pe/formacion/plagio)
+* [¿Por qué y cómo debemos combatir el plagio?](https://www.pucp.edu.pe/documento/por-que-y-como-debemos-combatir-el-plagio/)
 
 
