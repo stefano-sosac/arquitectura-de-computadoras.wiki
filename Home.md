@@ -11,13 +11,29 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 * Ira Pohl, *A Book on C: Programming in C.*
 * David Patterson & John Hennessy, *Computer organization and design MIPS edition. The Hardware/Software interface.* 5ta (o 6ta) edición. 
 
-# Configuración de HW
+# Configuración de HW (semestre 2021-2)
 
 * [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
 * [Ubuntu 18.04 LTS](https://releases.ubuntu.com/18.04.5/)
 * Número de núcleos: 4 de preferencia, 2 mínimo. 
 * Capacidad de memoria RAM: 2GB mínimo. 
 * [Tutorial de instalación](https://www.toptechskills.com/linux-tutorials-courses/how-to-install-ubuntu-1804-bionic-virtualbox/)
+
+# Sesiones de laboratorio (semestre 2021-2)
+> Por confirmar!
+| Sesión N° | Tema                          | Guía                                                        |
+|:---------:|:-----------------------------:|:-----------------------------------------------------------:|
+| 0         | Herramientas de SW OAC        |                                                             |
+| 1         | Lenguaje ensamblador 32 bits  | [Link](Lenguaje-ensamblador)                                |
+| 2         | Languaje ensamblador 64 bits  | [Link](Lenguaje-ensamblador)                                |
+| 3         | Operaciones en punto flotante | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función) |
+| 4         | Calling conventions           | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función) |
+| 5         | Manejo de memoria             | [Link](Memoria)                                             |
+| 6         | Métricas de paralelismo       |                                                             |
+| 7         | SIMD                          | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
+| 8         | POSIX Threads                 | [Link](POSIX-Threads)                                       |
+| 9         | Message Passing Interface     | [Link](MPI-(Message-Passing-Interface))                     |
+| 10        | Manejo de archivos            | [Link](Operaciones-de-Entrada-Salida-y-archivos)            |
 
 # Jefes de laboratorio
 
