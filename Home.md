@@ -21,18 +21,18 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 
 # Jefes de laboratorio
 
-|           JP          |           e-mail          |
-|:---------------------:|:-------------------------:|
-| Sebastian Herrera     |                           |
-| Jeremi Cardenas       |                           |
-| Stefano Sosa          |                           |
-| Victor Vergara        |                           |
-| Daniel Gonzalez       |                           |
-| Rogelio Alfaro        |                           |
-| Juan de Dios Segura   |                           |
-| Franccesco Jaimes     |                           |
-| Carlos Leon           |                           |
-| Jose Pajuelo          |                           |
+|           JP          |              e-mail           |
+|:---------------------:|:-----------------------------:|
+| Sebastian Herrera     | s.herrera@pucp.edu.pe         |
+| Jeremi Cardenas       | jeremi.cardenas@pucp.edu.pe   |
+| Stefano Sosa          | stefano.sosac@pucp.edu.pe     |
+| Victor Vergara        | victor.vergarah@pucp.pe       |
+| Daniel Gonzalez       | daniel.gonzalez@pucp.pe       |
+| Rogelio Alfaro        | rogelio.alfaro@pucp.edu.pe    |
+| Juan de Dios Segura   | juand.segura@pucp.edu.pe      |
+| Franccesco Jaimes     | fjaimes@pucp.edu.pe           |
+| Carlos Leon           | cleons@pucp.pe                |
+| Jose Pajuelo          | jpajuelo@pucp.pe              |
 
 
 
