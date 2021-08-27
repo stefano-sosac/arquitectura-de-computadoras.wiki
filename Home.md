@@ -1,1 +1,38 @@
-Welcome to the iee240-learning-material wiki!
+# Organización y Arquitectura de Computadoras
+
+Bienvenidos al curso IEE240, curso dictado a la especialidad de Ing. Informática en la Pontificia Universidad Católica del Perú. El material desarrollado en esta Wiki debe estudiarse previo a las sesiones de laboratorio programadas en el semestre académico. Se recomienda revisar constantemente el contenido ya que las páginas presentadas se encuentran en constante revisión, actualización y mejora. 
+
+Cualquier comentario respecto al material presentado, enviar correo a:
+* Gabriel Jiménez Garay (alexandro.jimenezg@pucp.edu.pe)
+* Stefano Sosa Cordova (stefano.sosac@pucp.edu.pe)
+
+# Material de estudio recomendado
+
+* A Book on C: Programming in C. Ira Pohl
+* David Patterson & John Hennessy. Computer organization and design MIPS edition. The Hardware/Software interface. 
+
+# Configuración de HW
+
+* [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
+* [Ubuntu 18.04 LTS](https://releases.ubuntu.com/18.04.5/)
+* Número de núcleos: 4 de preferencia, 2 mínimo. 
+* Capacidad de memoria RAM: 2GB mínimo. 
+
+# Jefes de laboratorio
+
+|           JP          |           e-mail          |
+|:---------------------:|:-------------------------:|
+| Sebastian Herrera     |                           |
+| Jeremi Cardenas       |                           |
+| Stefano Sosa          |                           |
+| Victor Vergara        |                           |
+| Daniel Gonzalez       |                           |
+| Rogelio Alfaro        |                           |
+| Juan de Dios Segura   |                           |
+| Franccesco Jaimes     |                           |
+| Carlos Leon           |                           |
+| Jose Pajuelo          |                           |
+
+
+
+
