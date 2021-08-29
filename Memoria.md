@@ -114,11 +114,14 @@ Se verifica que esta operación realiza un giro de la matriz y considera como ej
 
 El objetivo principal de trabajar por bloques es mejorar el tiempo de procesamiento debido a la existencia de localidad temporal y espacial. Por ejemplo, si se tuviesen dos matrices cuadradas de igual tamaño que deseamos multiplicar, estas se pueden dividir en submatrices y luego explotar el hecho matemático de que estas submatrices pueden manipularse como escalares. Supongamos que queremos calcular `C = AB`, donde `A`, `B` y `C` son cada una matrices de 8 x 8. Podemos dividir cada matriz en cuatro submatrices de 4 x 4 de la siguiente forma:
 
-![matrixblockmult](http://www.sciweavers.org/upload/Tex2Img_1628362746/render.png)
+![matrixblockmult](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/matrix-mult-block.png)
 
 Luego:
 
-![matrixblockmultres](http://www.sciweavers.org/upload/Tex2Img_1628362798/render.png)
+![matrixblockmultres1](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/matrix-mult-block-1.png)
+![matrixblockmultres2](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/matrix-mult-block-2.png)
+![matrixblockmultres3](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/matrix-mult-block-3.png)
+![matrixblockmultres4](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/matrix-mult-block-4.png)
 
 Note que se definió un tamaño de bloque igual a la mitad de la matriz; sin embargo, no siempre tiene que ser así; es recomendable usar tamaños de bloques de tal manera que todos los datos puedan ser localizados dentro de la memoria caché. Si el bloque es muy grande, ciertos datos se perderán y serán guardados fuera de la caché (al siguiente nivel de la jerarquía de memoria). 
 
@@ -136,7 +139,7 @@ En la siguiente figura se muestra una explicación gráfica de lo señalado ante
 
 De igual forma que en el algoritmo anterior, obtendremos la transpuesta de una matriz mediante la técnica _blocking_. La idea principal se puede observar en la siguiente ecuación:
 
-![matrixtranspblock](http://www.sciweavers.org/upload/Tex2Img_1628363788/render.png)
+![matrixtranspblock](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/mat-transpose-block.png)
 
 Cada matriz es un bloque que pertenece a la matriz principal `A`. De forma análoga a la multiplicación por bloques, aprovecharemos la buena localidad espacial y temporal así como también los aciertos a la memoria caché, los cuales se traducen a una ejecución del algoritmo en menor tiempo. [↑](#contenidos)
 
