@@ -118,10 +118,10 @@ El objetivo principal de trabajar por bloques es mejorar el tiempo de procesamie
 
 Luego:
 
-![matrixblockmultres1](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/matrix-mult-block-1.png)
-![matrixblockmultres2](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/matrix-mult-block-2.png)
-![matrixblockmultres3](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/matrix-mult-block-3.png)
-![matrixblockmultres4](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/matrix-mult-block-4.png)
+![matrixblockmultres1](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/matrix-mult-block-1.png)<br/><br/>
+![matrixblockmultres2](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/matrix-mult-block-2.png)<br/><br/>
+![matrixblockmultres3](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/matrix-mult-block-3.png)<br/><br/>
+![matrixblockmultres4](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/matrix-mult-block-4.png)<br/><br/>
 
 Note que se definió un tamaño de bloque igual a la mitad de la matriz; sin embargo, no siempre tiene que ser así; es recomendable usar tamaños de bloques de tal manera que todos los datos puedan ser localizados dentro de la memoria caché. Si el bloque es muy grande, ciertos datos se perderán y serán guardados fuera de la caché (al siguiente nivel de la jerarquía de memoria). 
 
