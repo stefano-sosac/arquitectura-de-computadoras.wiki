@@ -135,6 +135,8 @@ Una forma de resolver la multiplicación `C = AB` usando _blocking_ es de la sig
 
 En la siguiente figura se muestra una explicación gráfica de lo señalado anteriormente, donde `n` es el tamaño de las matrices cuadradas. Para el presente laboratorio se considera a `bsize` como un divisor exacto de `n`. [↑](#contenidos)
 
+![matmultblockalg](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/mat-transpose-block-alg.png)
+
 ## Matriz transpuesta usando bloques
 
 De igual forma que en el algoritmo anterior, obtendremos la transpuesta de una matriz mediante la técnica _blocking_. La idea principal se puede observar en la siguiente ecuación:
