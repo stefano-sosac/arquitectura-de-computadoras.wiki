@@ -14,7 +14,7 @@ Se define como jerarquía de memorias, en arquitectura de computadoras, a la rel
 
 En la Fig.1 se muestra una organización triangular de la jerarquía de memoria. Las memorias más cercanas al vértice superior tienden a ser de menor tamaño; sin embargo, tienen un mejor rendimiento y un costo más alto por bit que las memorias más cercanas a la base. En el nivel L0 hay registros a los que el CPU puede acceder en un ciclo de reloj. Luego, hay una o más memorias caché basadas en **SRAM** a las que se pueden acceder en unos cuantos ciclos de reloj del CPU. Estos son seguidos por una memoria principal basada en **DRAM** a la que se accede de decenas a cientos de ciclos de reloj de CPU. Seguido están discos locales lentos, pero de gran capacidad. Finalmente, algunos sistemas incluyen un nivel adicional de discos en servidores remotos a los que se puede acceder de una red. Como regla general deducimos que cuanto más rápida es la memoria, mayor es el costo de almacenamiento por bit. 
 
-![jerarquia](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/jerarquia.jpg)
+![jerarquia](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/jerarquia.png)
 
 Hoy en día, las computadoras incluyen una pequeña cantidad de memoria de muy alta velocidad denominada **caché**, donde los datos de las ubicaciones de uso frecuente pueden almacenarse temporalmente. El presente material pretende mostrar como la caché mejora la velocidad de acceso efectiva de la memoria. [↑](#contenidos)
 
@@ -90,13 +90,11 @@ _Blocking_ es una técnica que **aprovecha la localidad temporal y espacial** me
 
 Sea `A` una matriz de `n` filas y `m` columnas (`n x m`), y `B` una matriz de `m` filas y `p` columnas (`m x p`), entonces el producto de ambas matrices, `C = A*B`, es una matriz de `n` filas y `p` columnas (`n x p`). Cada elemento se calcula de la siguiente manera:
 
-![matrixmult](http://www.sciweavers.org/upload/Tex2Img_1628361103/render.png)
-
-![matrixmultform](http://www.sciweavers.org/upload/Tex2Img_1628361390/render.png)
+![matrixmult](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/matrix-mult.png)
 
 Ejemplo:
 
-![matrixmultej](http://www.sciweavers.org/upload/Tex2Img_1628361713/render.png)
+![matrixmultej](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/matrix-mult-ejemplo.png)
 
 Se verifica que el número de columnas de la matriz `A` es igual al número de filas de la matriz `B` y que el producto, denotado como matriz `C`, tiene la cantidad de filas de la matriz `A` y la cantidad de columnas de la matriz `B`. [↑](#contenidos)
 
