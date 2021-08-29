@@ -260,7 +260,7 @@ A continuación se presenta una tabla con algunos de los posibles saltos especia
 |     jne     |         a != b        |
 |     jg      |         a > b         |
 |     jge     |         a >= b        |
-|      jl     |         a <= b        |
+|      jl     |         a < b         |
 |      jz     |         a == 0        |
 |     jnz     |         a != 0        |
 
