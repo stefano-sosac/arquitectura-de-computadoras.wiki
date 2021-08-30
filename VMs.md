@@ -11,7 +11,7 @@
 
 > **IMPORTANTE:** 
 >
-> Estos apuntes están dirigidos a usuarios de Windows10. Las máquinas virtuales disponibles están configuradas para disponer de 2 cores y 2 GB de memoria RAM, pero usted puede cambiar esta configuración desde VirtualBox.
+> **Estos apuntes están dirigidos a usuarios de Windows10. Las máquinas virtuales disponibles están configuradas para disponer de 2 cores y 2 GB de memoria RAM, pero usted puede cambiar esta configuración desde VirtualBox.**
 
 * Debe tener por lo menos 20 GB de espacio libre en su disco duro.
 * Instalar el [paquete](https://drive.google.com/file/d/14INu8uW38vVVi1LEN8iZlwWvrf0QWgmz/view?usp=sharing) de extensiones de VirtualBox.
@@ -110,7 +110,7 @@ Note que se está usando "ubuntu18" como ejemplo.
 
 > **NOTA:**
 >
-> ¡Ejecutar esto en el Terminal de Ubuntu una vez realizada la conexión SSH. No ejecutar en el shell de Windows! [↑](#contenidos)
+> **¡Ejecutar esto en el Terminal de Ubuntu una vez realizada la conexión SSH. No ejecutar en el shell de Windows! [↑](#contenidos)**
 
 ```shell
 sudo shutdown -P now
