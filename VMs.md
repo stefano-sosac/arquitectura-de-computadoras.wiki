@@ -24,7 +24,7 @@
  
 No tienen nada de lo que se va a usar en el curso instalado y se sugiere su uso para aprender a instalar paquetes desde línea de comandos, matar procesos y, en general, para familiarizarse con Ubuntu.
 
-[comment]: # (* [Ubuntu-18.04](https://drive.google.com/file/d/17eUGPDmPD8C9plIF1EdrqPL8qmOOJ9tw/view?usp=sharing))
+<!--- (* [Ubuntu-18.04](https://drive.google.com/file/d/17eUGPDmPD8C9plIF1EdrqPL8qmOOJ9tw/view?usp=sharing)) --->
 
   * [Ubuntu-20.04](https://drive.google.com/file/d/1m_NJOja1VXeqs6pnyCVahivZhBzPhw9D/view?usp=sharing)
 
@@ -32,7 +32,7 @@ No tienen nada de lo que se va a usar en el curso instalado y se sugiere su uso 
 
 Los paquetes principales que se usarán en el curso ya están instalados.
 
-  * [Ubuntu-18.04](https://drive.google.com/file/d/1lQXXdfGuLRHf5ktGbrCcM_zRyaTSoOsS/view?usp=sharing)
+<!---  * [Ubuntu-18.04](https://drive.google.com/file/d/1lQXXdfGuLRHf5ktGbrCcM_zRyaTSoOsS/view?usp=sharing) --->
   * [Ubuntu-20.04](https://drive.google.com/file/d/1JZSAU2ndzrxba75M1qq1KP1MB4PROga5/view?usp=sharing)
 
 Las claves de las VMs son su respectivo nombre. [↑](#contenidos)
