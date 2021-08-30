@@ -1,11 +1,11 @@
 # Contenidos
-* ## [Antes de empezar](#antes-de-empezar)
-* ## [Imágenes disponibles](#imágenes-disponibles)
-* ## [Importar VM](#importar-vm)
-* ## [Modificar el archivo `config`](#modificar-el-archivo-config)
-* ## [Comandos para iniciar la VM](#comandos-para-iniciar-la-vm)
-* ## [Establecer conexión SSH con la VM](#establecer-conexión-ssh-con-la-vm)
-* ## [Cerrar la conexión SSH](#cerrar-la-conexión-ssh)
+* ## [Antes de empezar](#antes-de-empezar-1)
+* ## [Imágenes disponibles](#imágenes-disponibles-1)
+* ## [Importar VM](#importar-vm-1)
+* ## [Modificar el archivo `config`](#modificar-el-archivo-config-1)
+* ## [Comandos para iniciar la VM](#comandos-para-iniciar-la-vm-1)
+* ## [Establecer conexión SSH con la VM](#establecer-conexión-ssh-con-la-vm-1)
+* ## [Cerrar la conexión SSH](#cerrar-la-conexión-ssh-1)
 
 # Antes de empezar
 
