@@ -324,7 +324,7 @@ void cFloatNormTwo(float *v1, int N, float *n2) {
 	for(i = 0; i < N; i++) {
 		sum += v1[i] * v1[i];
 	}
-	n2[0] = sqrtl(sum);
+	n2[0] = sqrtf(sum);
 }
 ```
 
