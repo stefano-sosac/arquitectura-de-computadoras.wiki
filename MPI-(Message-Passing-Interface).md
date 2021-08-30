@@ -179,7 +179,7 @@ mpirun -np 4 ./mpihelloworld
 
 La norma-2 de la diferencia de dos vectores de tamaño N se calcula de la siguiente manera:
 
-![norma2](http://www.sciweavers.org/upload/Tex2Img_1628373258/render.png)
+![norma2diff](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/mpi/norma-2-vec-diff.png)
 
 La solución puede ser esquematizada de la siguiente manera:
 
