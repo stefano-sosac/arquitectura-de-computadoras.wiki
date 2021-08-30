@@ -102,10 +102,10 @@ VBoxManage.exe list vms
 * Para poner en funcionamiento una máquina virtual sin GUI:
 
 ```shell
-VBoxManage.exe startvm "ubuntu18" --type headless
+VBoxManage.exe startvm "ubuntu20" --type headless
 ```
 
-Note que se está usando "ubuntu18" como ejemplo.
+Note que se está usando "ubuntu20" como ejemplo.
 
 * Para apagar la máquina virtual 
 
