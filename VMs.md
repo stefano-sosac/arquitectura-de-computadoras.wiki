@@ -140,7 +140,7 @@ Haga click en la VM que encendió
 
 Le saldrá una pantalla parecida a la siguiente, deberá ingresar la clave de la VM.
 
-![ingresarclave](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/imgs/vscode-clave.png)
+![ingresarclave](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-clave.png)
 
 Luego, debería observar en la esquina inferior izquierda que dice "SSH:" seguido del nombre de la VM a la que está conectado
 
