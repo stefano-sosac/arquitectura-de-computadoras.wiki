@@ -36,7 +36,7 @@ Los ultimos 2 datos de la tabla no tiene un equivalente exacto an C. [↑](#cont
 
 # Funciones básicas de MPI
 
-El modelo de programacion MPI utiliza [funciones propias](https://www.mpich.org/static/docs/v3.3/www3/) para poder ralizar la configuración de threads y la comunicación entre ellos. A continuación se listan algunas de las funciones basicas de MPI.
+El modelo de programacion MPI utiliza [funciones propias](https://www.mpich.org/static/docs/v3.3/www3/) para poder realizar la configuración de threads y la comunicación entre ellos. A continuación se listan algunas de las funciones basicas de MPI.
 
 ## Inicialización y finalización
 
@@ -55,7 +55,7 @@ Donde:
 
 2. `MPI_Comm_size`
 
-Determina el tamano del comunicador seleccionado, es decir, el número de procesos que están actualmente asociados a este. [↑](#contenidos)
+Determina el tamaño del comunicador seleccionado, es decir, el número de procesos que están actualmente asociados a este. [↑](#contenidos)
 
 ```c
 int MPI_Comm_size(MPI_Comm comm, int *size)
