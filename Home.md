@@ -13,9 +13,7 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 
 # Configuración de HW (semestre 2021-2)
 
-> **NOTA:**
->
-> Se recomienda leer la página de esta wiki respecto a [VMs](vms)
+> **NOTA: Se recomienda leer la página de esta wiki respecto a [VMs](vms)**
 
 * [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
 * [Ubuntu 18.04 LTS](https://releases.ubuntu.com/18.04.5/)
@@ -24,7 +22,6 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 * [Tutorial de instalación](https://www.toptechskills.com/linux-tutorials-courses/how-to-install-ubuntu-1804-bionic-virtualbox/)
 
 # Sesiones de laboratorio (semestre 2021-2)
-> Por confirmar!
 
 | Sesión N° | Tema                          | Fecha  | Guía                                                        |
 |:---------:|:-----------------------------:|:------:|:-----------------------------------------------------------:|
