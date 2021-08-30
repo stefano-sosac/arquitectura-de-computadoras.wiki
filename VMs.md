@@ -24,7 +24,8 @@
  
 No tienen nada de lo que se va a usar en el curso instalado y se sugiere su uso para aprender a instalar paquetes desde línea de comandos, matar procesos y, en general, para familiarizarse con Ubuntu.
 
-  * [Ubuntu-18.04](https://drive.google.com/file/d/17eUGPDmPD8C9plIF1EdrqPL8qmOOJ9tw/view?usp=sharing)
+[comment]: # (* [Ubuntu-18.04](https://drive.google.com/file/d/17eUGPDmPD8C9plIF1EdrqPL8qmOOJ9tw/view?usp=sharing))
+
   * [Ubuntu-20.04](https://drive.google.com/file/d/1m_NJOja1VXeqs6pnyCVahivZhBzPhw9D/view?usp=sharing)
 
 2. Preparadas:

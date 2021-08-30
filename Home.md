@@ -16,7 +16,7 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 > **NOTA: Se recomienda leer la página de esta wiki respecto a [VMs](vms)**
 
 * [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
-* [Ubuntu 18.04 LTS](https://releases.ubuntu.com/18.04.5/)
+* Ubuntu 20.04 LTS.
 * Número de núcleos: 4 de preferencia, 2 mínimo. 
 * Capacidad de memoria RAM: 2GB mínimo. 
 * [Tutorial de instalación](https://www.toptechskills.com/linux-tutorials-courses/how-to-install-ubuntu-1804-bionic-virtualbox/)
