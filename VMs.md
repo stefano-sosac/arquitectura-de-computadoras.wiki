@@ -1,4 +1,4 @@
-# Contenidos
+# Contenido
 * ## [Antes de empezar](#antes-de-empezar-1)
 * ## [Imágenes disponibles](#imágenes-disponibles-1)
 * ## [Importar VM](#importar-vm-1)
