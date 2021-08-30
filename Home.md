@@ -14,7 +14,6 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 # Configuración de HW (semestre 2021-2)
 
 > **NOTA:**
-> 
 > Se recomienda leer la página de esta wiki respecto a [VMs](vms)
 
 * [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
