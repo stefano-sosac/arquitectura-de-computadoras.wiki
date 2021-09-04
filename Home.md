@@ -30,7 +30,7 @@ Las instrucciones de uso las puede encontrar en el siguiente [repositorio](https
 
 # Sesiones de laboratorio (semestre 2021-2)
 
-> **NOTA: en todos los laboratorios se utilizará la depuración utilizando [GDB](Depuración-de-programas)**
+> **NOTA: en todos los laboratorios se utilizará la depuración utilizando [GDB](Depuración-de-programas).**
 
 | Sesión N° | Tema                          | Fecha  | Guía                                                        |
 |:---------:|:-----------------------------:|:------:|:-----------------------------------------------------------:|
