@@ -20,7 +20,7 @@ Las instrucciones de uso las puede encontrar en el siguiente [repositorio](https
 
 # Configuración de HW (semestre 2021-2)
 
-> **NOTA: Se recomienda leer la página de esta wiki respecto a [VMs](vms)**
+> **NOTA: Leer la página de esta wiki respecto a [VMs](vms)**
 
 * [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
 * Ubuntu 20.04 LTS.
