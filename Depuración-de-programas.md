@@ -71,7 +71,7 @@ _start:
 
 ## Primeros comandos con GDB
 
-Antes de ejecutar el depurador, debe estar seguro de que ha colocado la bandera `-g` en el momento de la compilación. A pesar de que se menciona en los comentarios del archivo, se le recuerda que debe ser de la siguiente manera:
+Antes de ejecutar el depurador, debe estar seguro de que ha colocado la bandera `-g` en el momento de generar el ejecutable. A pesar de que se menciona en los comentarios del archivo, se le recuerda que debe ser de la siguiente manera:
 
 ```shell
 nasm -f elf64 -g ejemplo_gdb.asm -o ejemplo_gdb.o
