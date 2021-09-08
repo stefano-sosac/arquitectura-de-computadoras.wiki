@@ -108,7 +108,7 @@ El gráfico aplica para todos los registros del procesador. [↑](#contenidos)
 
 ## Registros de banderas
 
-El registro de banderas se llama `rflags` y es de 64 bits, pero solo se emplean 32 bits, por lo que para referirse a este registro es suficiente con `eflags`. Adicionalmente, el registro de banderas no es usado directamente, sino que se emplean instrucciones condicionales las cuales internamente acceden al registro de banderas y emplean una o más estas.
+El registro de banderas se llama `rflags` y es de 64 bits, pero solo se emplean 32 bits, por lo que para referirse a este registro es suficiente con `eflags`. Adicionalmente, el registro de banderas no es usado directamente, sino que se emplean instrucciones condicionales las cuales internamente acceden al registro de banderas y emplean una o más de estas.
 
 La lista de banderas que se pueden emplear es la siguiente:
 
