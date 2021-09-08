@@ -37,8 +37,8 @@ Las instrucciones de uso las puede encontrar en el siguiente [repositorio](https
 | 0         | Herramientas de SW para OAC   | 01-Set |                                                             |
 | 1         | Lenguaje ensamblador 32 bits  | 08-Set | [Link](Lenguaje-ensamblador)                                |
 | 2         | Lenguaje ensamblador 64 bits  | 15-Set | [Link](Lenguaje-ensamblador)                                |
-| 3         | Operaciones en punto flotante | 22-Set | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-funcion) |
-| 4         | Calling conventions           | 29-Set | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-funcion) |
+| 3         | Operaciones en punto flotante | 22-Set | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
+| 4         | Calling conventions           | 29-Set | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
 | 5         | Manejo de memoria             | 06-Oct | [Link](Memoria)                                             |
 | 6         | SIMD                          | 03-Nov | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
 | 7         | POSIX Threads                 | 10-Nov | [Link](POSIX-Threads)                                       |
