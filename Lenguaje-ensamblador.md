@@ -162,7 +162,7 @@ Luego de que los parámetros estén fijos, se deberá ejecutar la instrucción `
 
 # Conjunto de instrucciones
 
-En esta sección se hará una presentación general y breve de las instrucciones que se emplearán para las sesiones de laboratorio.
+En esta sección se hará una presentación general y breve de las instrucciones; sin embargo, si usted desea puede dirigire al siguiente [enlace](https://www.felixcloutier.com/x86/) para ver una descripción más detallada.
 Las instrucciones serán presentadas por funcionalidad y en el siguiente orden:
 
 * Instrucciones para mover datos

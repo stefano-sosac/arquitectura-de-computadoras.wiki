@@ -71,7 +71,7 @@ _start:
 
 ## Primeros comandos con GDB
 
-Antes de ejecutar el depurador, debe estar seguro de que ha colocado la bandera `-g` en el momento de la compilación. A pesar de que se menciona en los comentarios del archivo, se le recuerda que debe ser de la siguiente manera:
+Antes de ejecutar el depurador, debe estar seguro de que ha colocado la bandera `-g` en el momento de generar el ejecutable. A pesar de que se menciona en los comentarios del archivo, se le recuerda que debe ser de la siguiente manera:
 
 ```shell
 nasm -f elf64 -g ejemplo_gdb.asm -o ejemplo_gdb.o
@@ -407,12 +407,13 @@ El código en ensamblador se encargará de incrementar en una unidad a un númer
 
 ```asm
 ; funcion que incrementa en una unidad un double
+; la palabra reservada rel indica que la lectura de esta variable será relativa a las direcciones del object file generado
 	global incdouble
 	section .data
 uno	dq	1.0
 	section .text
 incdouble:
-	addsd	xmm0,	[rel uno]
+	addsd	xmm0,	[rel uno] 
 	ret
 ```
 El código C incrementará los elementos de un vector de _doubles_ en una unidad llamando a ese código en ensamblador.
