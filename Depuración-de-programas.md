@@ -240,14 +240,14 @@ i all-registers
 p $xmm0
 ```
 
-El mismo comando se puede usar para todos los registros de la unidad, desde `xmm0` hasta `xmm15`. Este comando será más útil cuando emplee operaciones en coma flotante. [↑](#contenido)
+El mismo comando se puede usar para todos los registros de la unidad, desde `xmm0` hasta `xmm15`. Este comando será más útil cuando emplee operaciones en coma flotante. 
 
 * Para definir un símbolo con un valor:
 
 ```shell
 set $raxval=$rax
 ```
-En este caso se ha definido un símbolo `$raxval` que tiene el valor del registro `rax` en el momento que se definió el símbolo. Debe tener en cuenta que si el valor de `rax` cambia el valor del símbolo no cambiará, y si usted desea que cambie con el nuevo valor, deberá actualizar el símbolo ejecutando otra vez el comando `set`.
+En este caso se ha definido un símbolo `$raxval` que tiene el valor del registro `rax` en el momento que se definió el símbolo. Debe tener en cuenta que si el valor de `rax` cambia el valor del símbolo no cambiará, y si usted desea que cambie con el nuevo valor, deberá actualizar el símbolo ejecutando otra vez el comando `set`. [↑](#contenido)
 
 ## Comandos para seguimiento de memoria
 
