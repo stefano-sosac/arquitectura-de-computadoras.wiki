@@ -200,7 +200,20 @@ x/i $pc
 nexti
 ```
 
-También puede usar su forma corta `ni`. [↑](#contenido)
+También puede usar su forma corta `ni`.
+
+* Para definir un símbolo con un valor:
+
+```shell
+set $raxval=$rax
+```
+En este caso se ha definido un símbolo `$raxval` que tiene el valor del registro `rax` en el momento que se definió el símbolo. Debe tener en cuenta que si el valor de `rax` cambia el valor del símbolo no cambiará, y si usted desea que cambie con el nuevo valor, deberá actualizar el símbolo ejecutando otra vez el comando `set`. Este comando también se pudo haber realizado con variables definidas en el segmento de datos, por ejemplo:
+
+```shell
+set $aval=(int)a
+```
+
+Por último, mencionar que también lo pudo haber efectuado con un valor constante. [↑](#contenido)
 
 ## Comandos para seguimiento de registros
 
@@ -240,7 +253,7 @@ i all-registers
 p $xmm0
 ```
 
-El mismo comando se puede usar para todos los registros de la unidad, desde `xmm0` hasta `xmm15`. Este comando será más útil cuando emplee operaciones en coma flotante. [↑](#contenido)
+El mismo comando se puede usar para todos los registros de la unidad, desde `xmm0` hasta `xmm15`. Este comando será más útil cuando emplee operaciones en coma flotante. 
 
 ## Comandos para seguimiento de memoria
 
