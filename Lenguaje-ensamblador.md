@@ -200,7 +200,7 @@ Debido a que el tamaño del operando no está claro, se recomienda emplear un **
     inc byte [rbx]
 ```
 
-De esta forma, ahora el ensamblador sabe que solo debe incrementar un byte. [↑](#contenidos)
+De esta forma, el ensamblador sabe que solo debe incrementar un byte. [↑](#contenidos)
 
 ## Instrucciones aritméticas
 
