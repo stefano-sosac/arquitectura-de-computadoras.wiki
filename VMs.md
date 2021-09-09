@@ -22,7 +22,7 @@
 
 1. Nuevas:
  
-No tienen nada de lo que se va a usar en el curso instalado y se sugiere su uso para aprender a instalar paquetes desde línea de comandos, matar procesos y, en general, para familiarizarse con Ubuntu.
+No tienen nada de lo que se va a usar en el curso instalado y su uso es sugerido solo si desea aprender a instalar paquetes desde línea de comandos, matar procesos y, en general, familiarizarse con Ubuntu.
 
 <!--- (* [Ubuntu-18.04](https://drive.google.com/file/d/17eUGPDmPD8C9plIF1EdrqPL8qmOOJ9tw/view?usp=sharing)) --->
 
