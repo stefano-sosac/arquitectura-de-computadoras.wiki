@@ -420,7 +420,8 @@ El código en ensamblador se encargará de incrementar en una unidad a un númer
 
 ```asm
 ; funcion que incrementa en una unidad un double
-; la palabra reservada rel indica que la lectura de esta variable será relativa a las direcciones del object file generado
+; la palabra reservada rel indica que la lectura de esta variable 
+; es relativa a las direcciones del object file generado
 	global incdouble
 	section .data
 uno	dq	1.0
