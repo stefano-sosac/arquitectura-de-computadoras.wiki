@@ -46,6 +46,16 @@ Las instrucciones de uso las puede encontrar en el siguiente [repositorio](https
 | 9         | Métricas de paralelismo       | 24-Nov |                                                             |
 | 10        | Manejo de archivos            | 01-Dic | [Link](Operaciones-de-Entrada-Salida-y-archivos)            |
 
+# Estructura del laboratorio
+
+- 8:00pm - 8:05pm: ingreso a zoom, y se habilita el link de GitHub Classroom en PAIDEIA.
+- 8:05pm - 8:10pm: indicaciones generales.
+- 8:10pm - 9:30pm: desarrollo de laboratorio, y asesoría de JPs.
+- 9:30pm - 9:45pm: _push_ de la solución al repositorio del alumno.
+- 9:45pm - 10:00pm: prueba de salida. **NO se aceptarán entregas luego de las 10:00pm**
+
+> **NOTA: prohibido todo medio de comunicación entre alumnos.**
+
 # Jefes de laboratorio
 
 |           JP          |              e-mail           |
