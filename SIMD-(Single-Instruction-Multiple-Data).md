@@ -11,7 +11,7 @@
 
 # Unidad SIMD
 
-En [otra](Punto-Flotante-y-Convenciones-de-llamadas-a-función) guía se hizo una presentación breve de la unidad **SIMD** y del uso de los registros **XMM** para operaciones con números en punto flotante. En esta guía se presentará una extensión del conjunto de instrucciones SSE para operaciones vectoriales con números en punto flotante. [↑](#contenidos)
+En [otra](Punto-Flotante-y-Convenciones-de-llamadas-a-función) guía se hizo un comentario breve de la unidad **SIMD** y del uso de los registros **XMM** para operaciones con números en punto flotante. En esta guía se presentará una extensión del conjunto de instrucciones SSE para operaciones vectoriales con números en punto flotante. [↑](#contenidos)
 
 # Registros SIMD
 
