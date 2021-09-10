@@ -16,7 +16,7 @@ La lectura de los siguientes apuntes servirá como material auxiliar para aprend
 * [python-ctypes](https://nbviewer.jupyter.org/github/stefano-andre/sobre-python/blob/main/python-ctypes.ipynb)
 * [python-timing](https://nbviewer.jupyter.org/github/stefano-andre/sobre-python/blob/main/python-timing.ipynb)
 
-Las instrucciones de uso las puede encontrar en el siguiente [repositorio](https://github.com/stefano-andre/sobre-python). En caso de duda comunicarse con Stefano Sosa (stefano.sosac@pucp.edu.pe).
+Las instrucciones de uso las puede encontrar en [este repositorio](https://github.com/stefano-andre/sobre-python). En caso de duda comunicarse con Stefano Sosa (stefano.sosac@pucp.edu.pe).
 
 # Configuración de HW (semestre 2021-2)
 
