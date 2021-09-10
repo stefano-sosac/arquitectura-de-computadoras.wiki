@@ -20,7 +20,7 @@
 
 # Imágenes disponibles
 
-1. Nuevas:
+1. Nueva:
  
 No tienen nada de lo que se va a usar en el curso instalado y su uso es sugerido solo si desea aprender a instalar paquetes desde línea de comandos, matar procesos y, en general, familiarizarse con Ubuntu.
 
@@ -28,7 +28,7 @@ No tienen nada de lo que se va a usar en el curso instalado y su uso es sugerido
 
   * [Ubuntu-20.04](https://drive.google.com/file/d/1m_NJOja1VXeqs6pnyCVahivZhBzPhw9D/view?usp=sharing)
 
-2. Preparadas:
+2. Preparada:
 
 Los paquetes principales que se usarán en el curso ya están instalados.
 
