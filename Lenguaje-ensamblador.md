@@ -100,7 +100,7 @@ La lista de registros que se pueden emplear es la siguiente:
 |   rsp   |   esp   |    sp   |   spl  |   Stack Pointer   |
 |    r8   |   r8d   |   r8w   |   r8b  | Propósito General |
 
-La tabla se puede extender con los registros de propósito general que faltan, y van desde r9 hasta r15 que tienen las mismas características que r8. Otra observación que se debe hacer es que `rax`, `eax`, `ax` y `al` son porciones de un mismo registro. La imagen, a continuación, ilustra la relación entre estos:
+La tabla se puede extender con los registros de propósito general que fueron añadidos al procesor cuando se extendió a 64 _bits_, y van desde r8 hasta r15 que tienen las mismas características que r8 en la tabla. Otra observación que se debe hacer es que `rax`, `eax`, `ax` y `al` son porciones de un mismo registro. La imagen, a continuación, ilustra la relación entre estos:
 
 ![Registro rax](https://i.stack.imgur.com/fFSF3.png)
 
