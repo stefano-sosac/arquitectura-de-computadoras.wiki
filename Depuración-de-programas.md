@@ -297,7 +297,7 @@ También lo puede imprimir como caracter:
 print/c (char) a
 ```
 
-Note que si uso el formato **decimal** probablemente saldrá identico al primer caso mostrado:
+Note que si usa el formato **decimal** probablemente saldrá identico al primer caso mostrado:
 
 * Comando `x`: 
 
