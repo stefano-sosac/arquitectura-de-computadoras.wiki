@@ -273,11 +273,25 @@ El formato para el comando `print` es `print expression` o `print/format express
 |   s   |     string     |
 |   a   |     address    |
 
-Cuando emplea el comando `print` sobre una variable es recomendable indicar el tipo de dato adecuado para mostrar el resultado correcto. Por ejemplo:
+Cuando emplea el comando `print` sobre una variable es recomendable indicar el tipo de dato adecuado para mostrar el resultado correcto. Por ejemplo, para imprimir la variable `a`:
 
 ```shell
 print (char) a
 ```
+
+Pero si usted desea imprimir la misma variable en formato **hexadecimal**, puede ejecutar:
+
+```shell
+print/x (char) a
+```
+
+O en formato **binario**:
+
+```shell
+print/t (char) a
+```
+
+Note que si uso el formato **decimal** probablemente saldrá identico al primer caso mostrado:
 
 * Comando `x`: 
 
