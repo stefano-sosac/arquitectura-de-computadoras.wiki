@@ -301,7 +301,7 @@ Note que si usa el formato **decimal** probablemente saldrá identico al primer 
 
 * Comando `x`: 
 
-El formato para el comando `x` es `x/CantFormTam direccion`  donde **Cant** es el número de elementos a examinar, **Form** es el formato, y **Tam** es el tamaño de cada posición de memoria. Los tamaños a elegir pueden ser algunos de los siguientes:
+El formato para el comando `x` es `x/CantFormTam direccion`  donde **Cant** es el número de elementos a examinar, **Form** es el formato, y **Tam** es el tamaño de cada posición de memoria. Los formatos son los mismos que para el comando `print` y los tamaños a elegir pueden ser algunos de los siguientes:
 
 | Letra |  Tamaño  | Bytes |
 |:-----:|:--------:|:-----:|
@@ -310,7 +310,13 @@ El formato para el comando `x` es `x/CantFormTam direccion`  donde **Cant** es e
 |   w   |   word   |   4   |
 |   g   |   giant  |   8   |
 
-Por ejemplo:
+Por ejemplo, para ver 4 _bytes_ en formato hexadecimal de la variable `e`:
+
+```shell
+x/4xb &e
+```
+
+Para ver la cadena en `e` en formato _string_:
 
 ```shell
 x/s &e
