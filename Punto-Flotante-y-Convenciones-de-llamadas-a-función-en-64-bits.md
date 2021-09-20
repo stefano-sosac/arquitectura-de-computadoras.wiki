@@ -328,4 +328,4 @@ void cFloatNormTwo(float *v1, int N, float *n2) {
 }
 ```
 
-El ejecutable se puede crear con comandos similares a los del ejemplo anterior, solo tendría que usar los nombres correspondientes a los archivos del ejemplo. [↑](#contenidos)
+El ejecutable se puede crear con comandos similares a los del ejemplo anterior, solo tendría que usar los nombres correspondientes a los archivos del ejemplo y llamar a la librería `math` al momento de compilar. Esto se logra con la opción `lm` al momento de compilar. [↑](#contenidos)
