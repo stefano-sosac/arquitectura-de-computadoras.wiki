@@ -297,7 +297,13 @@ También lo puede imprimir como caracter:
 print/c (char) a
 ```
 
-Note que si usa el formato **decimal** probablemente saldrá identico al primer caso mostrado. Adicionalmente, observe que con el comando `print` es necesario indicar el tipo de dato de la variable entre paréntesis.
+En el caso de otras variables como `b`, solo es cuestión de indicar el tipo de dato y el formato adecuado:
+
+```shell
+p/f (float) b
+```
+
+Observe que con el comando `print` es necesario indicar el tipo de dato de la variable entre paréntesis.
 
 * Comando `x`: 
 
@@ -320,6 +326,12 @@ Para ver la cadena en `e` en formato _string_:
 
 ```shell
 x/s &e
+```
+
+Para examinar la varible `b`:
+
+```shell
+x/f &b
 ```
 
 Como ejercicio se le pide que examine e imprima otras variables del programa con los otros formatos y tamaños disponibles. [↑](#contenido)
