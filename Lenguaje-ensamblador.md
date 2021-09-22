@@ -156,7 +156,7 @@ Los parámetros de las llamadas al sistema se indican en registros específicos,
 |    r8    |       Quinto argumento      |
 |    r9    |       Sexto argumento       |
 
-Dependiendo de la llamada al sistema que se está realizando la cantidad de parámetros variará; sin embargo, se debe tener en cuenta que el ID de la llamada al sistema siempre se deberá indicar.
+Dependiendo de la llamada al sistema que se está realizando la cantidad de parámetros variará; sin embargo, se debe tener en cuenta que el ID de la llamada al sistema siempre se deberá indicar. Las llamadas al sistema en x64 salvan el registro que apunta a la instrucción `rip` en `rcx` y luego salvan el registro de banderas en el registro `r11`, no modifican nada en la pila, ni alteran el valor de `rsp`. Tenga en cuenta esto al usar `syscall`, porque estos registros volverán con valores modificados.
 
 Luego de que los parámetros estén fijos, se deberá ejecutar la instrucción `syscall`. Esta instrucción pondrá el programa en pausa, y le dará el control al sistema operativo, el cual ejecutará la llamada indicada en el registro `rax`. [↑](#contenidos)
 
