@@ -10,6 +10,7 @@
 * ## [Convenciones de llamada a función](#convenciones-de-llamada-a-función-1)
     * [Transmisión de argumentos](#transmisión-de-argumentos)
     * [Paso de parámetros](#paso-de-parámetros)
+    * [_Caller_ y _Callee_](#caller-y-callee)
 * ## [Ejemplos](#ejemplos-1)
 
 # Punto Flotante
@@ -172,6 +173,33 @@ extern void my_function(char a, short b, float c, double *d, double e)
 // a en rdi, b en rsi, c en xmm0, d en rdx, e en xmm1
 ```
 En caso la función tenga más de seis parámetros enteros y de 8 parámetros flotantes, los parámetros adicionales serán pasados a la función por de la pila. [↑](#contenidos)
+
+## _Caller_ y _Callee_
+
+Dadas dos funciones `foo` y `bar`, una situación en que la función `foo` llama a la función `bar`, se dice que la función `foo` es el _caller_ y que la función `bar` es el _callee_. El uso de los registros no estará limitado al paso de argumentos y su modificación deberá tomar en cuenta el rol de las funciones durante la ejecución del programa. Por ejemplo, los registros usados para pasar los primeros 6 argumentos enteros, y para devolver el valor son _caller-saved_, por esto el _callee_ puede disponer libremente de estos registros sin tomar precausión alguna. Si `rax` contiene un valor que el _caller_ desea preservar, el _caller_ debe copiar el valor de `rax` a un lugar seguro antes de realizar la llamada a función. En contraste, si el _callee_ desea usar algún registro que sea _callee-saved_ deberá preservar su valor en algún lugar seguro y restaurarlo antes de salir de la llamada a función.
+
+En la siguiente table se muestran los usos convencionales para cada registro según el rol de la función:
+
+| Registro | Uso convencional |
+|:--------:|:----------------:|
+|    rax   |   caller-saved   |
+|    rdi   |   caller-saved   |
+|    rsi   |   caller-saved   |
+|    rdx   |   caller-saved   |
+|    rcx   |   caller-saved   |
+|    r8    |   caller-saved   |
+|    r9    |   caller-saved   |
+|    r10   |   caller-saved   |
+|    r11   |   caller-saved   |
+|    rsp   |   callee-saved   |
+|    rbx   |   callee-saved   |
+|    rbp   |   callee-saved   |
+|    r12   |   callee-saved   |
+|    r13   |   callee-saved   |
+|    r14   |   callee-saved   |
+|    r15   |   callee-saved   |
+
+Tenga presenta que la función `main` también puede asumir el rol de _caller_. [↑](#contenidos)
 
 # Ejemplos
 
