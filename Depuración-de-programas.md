@@ -649,7 +649,7 @@ set pagination off
 # para indicar el ejecutable
 file ejemplo_gdb
 
-# este comando valida si una variable entera es positiva
+# este comando imprime una variable entera en caso sea positiva
 define intispos
 
 if (unsigned int)$arg0 > 0
