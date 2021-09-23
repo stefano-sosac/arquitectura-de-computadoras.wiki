@@ -323,7 +323,7 @@ Para probar el programa:
 
 ## Norma-2
 
-Código en ensamblador que calcula norma-2 de un vector de _floats_.
+Código en ensamblador que calcula norma-2 de un vector de _floats_. A esta operación, a veces, le llaman "valor absoluto de un vector", y se suele usar como operación previa para calcular el error relativo entre dos vectores.
 
 ```asm
 	global asmFloatNormTwo
