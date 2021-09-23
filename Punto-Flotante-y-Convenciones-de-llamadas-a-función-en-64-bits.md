@@ -12,6 +12,8 @@
     * [Paso de parámetros](#paso-de-parámetros)
     * [_Caller_ y _Callee_](#caller-y-callee)
 * ## [Ejemplos](#ejemplos-1)
+    * [Producto interno](#producto-interno)
+    * [Norma-2](#norma-2)
 
 # Punto Flotante
 
