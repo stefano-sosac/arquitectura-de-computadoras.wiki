@@ -10,6 +10,8 @@
     * [Comandos personalizados](#comandos-personalizados)
 * ## [Programas con funciones](#programas-con-funciones-1)
 * ## [Scripts](#scripts-1)
+    * [Primer ejemplo](#primer-ejemplo)
+    * [Segundo ejemplo](#segundo-ejemplo)
 
 # El depurador de GNU
 
@@ -630,7 +632,7 @@ Como ejercicio, se deja al lector, que depure todo el programa y vea los valores
 
 Para concluir, realizar de forma automática los procesos indicados en esta guía, se puede conseguir mediante _scripts_ basados en sentencias de gdb.
 
-* Primer ejemplo
+## Primer ejemplo
 
 Se implementará un _script_ para el código de [muestra](https://github.com/alexandrojim/iee240-learning-material/wiki/Depuraci%C3%B3n-de-programas#programa-de-ejemplo). Este incluye el uso de comandos para definir y mostrar símbolos, examinar la memoria, condicionales, bucles y definiciones de comandos personalizados.
 
@@ -709,7 +711,7 @@ gdb -x ejemplo_gdb.gdb
 
 Se le deja a usted como ejercicio ejecutar el _script_ y observar los resultados. [↑](#contenido)
 
-* Segundo ejemplo:
+## Segundo ejemplo:
 
 Se implementará un _script_ para un código que imprime `hello world` la cantidad de veces que indica el argumento que se pase al programa, en caso no se pase argumentos se imprimirá la cadena solo dos veces.
 
