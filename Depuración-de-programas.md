@@ -679,7 +679,7 @@ b _start
 # para correr el ejecutable
 r
 
-# validar si la variable a es positiva
+# imprimir la variable a si es positiva
 intispos a
 
 # imprimir los elementos de b
