@@ -278,7 +278,7 @@ void initVector(float *v, int N)
 {
     for (int i = 0; i < N; i++)
     {
-        float e = random() % 255;
+        float e = (float)(random() % 255);
         v[i] = (sinf(e) + cosf(e));
     }
 }
