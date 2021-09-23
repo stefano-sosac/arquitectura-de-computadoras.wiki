@@ -272,6 +272,8 @@ int main()
     return 0;
 };
 
+// Para dar valores aleatorios a los elementos del vector.
+// Todos se encontrarán en el rango [-(2^0.5)-,+(2^0.5)]
 void initVector(float *v, int N)
 {
     for (int i = 0; i < N; i++)
@@ -387,4 +389,4 @@ void cFloatNormTwo(float *v1, int N, float *n2) {
 }
 ```
 
-El ejecutable se puede crear con comandos similares a los del ejemplo anterior, solo tendría que usar los nombres correspondientes a los archivos del ejemplo y llamar a la librería `math` al momento de crear el ejecutable. Esto se logra con la opción `lm`. [↑](#contenidos)
+El ejecutable se puede crear con comandos similares a los del ejemplo anterior, solo tendría que usar los nombres correspondientes a los archivos del ejemplo. Como ejercicio, se le sugiere calcular el error relativo de los resultados obtenidos en C y ensamblador, y hacer que el vector inicie con valores aleatorios entre -1.0 y 1.0 aprox. [↑](#contenidos)
