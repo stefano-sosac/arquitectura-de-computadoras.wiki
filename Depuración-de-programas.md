@@ -660,7 +660,7 @@ end
 
 end
 
-# este comando imprime un arreglo
+# este comando imprime un arreglo de floats
 define parrfloat
 
 set $i=0
