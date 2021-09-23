@@ -364,7 +364,7 @@ Eso le indica que puede ingresar los comandos que desea que se ejecuten en caso 
 
 Las indicaciones son las mismas que con el comando `if`.
 
-Tenga en cuenta que las sentencias de `if` y `while` se pueden usar también con símbolos que usted haya definido. [↑](#contenido)
+Tenga en cuenta que las sentencias de `if` y `while` se pueden usar también con símbolos que usted haya definido como `$raxval` o por símbolos predefinidos como `$rax`. [↑](#contenido)
 
 ## Ganchos
 
