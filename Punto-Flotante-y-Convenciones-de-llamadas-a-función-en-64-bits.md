@@ -233,7 +233,7 @@ done:
 	ret
 ```
 
-Código en C que calcula el producto interno de dos vectores con una función propia. El programa llama a la función hecha en ensamblador, a la función hecha en C y luego imprime los resultados de ambos códigos. 
+Código en C que calcula el producto interno de dos vectores con una función propia. El programa principal llama a la función hecha en ensamblador y a la función hecha en C, y muestra el tiempo en nanosegundos que toma cada función, y también muestra el error relativo del resultado en ensamblador considerando como referencia el valor calculado en C. 
 
 ```c
 #include <stdio.h>
@@ -263,9 +263,20 @@ int main()
     initVector(v1, N);
     initVector(v2, N);
 
-    cFloatInnerProd(v1, v2, N, &ipC);
+    struct timespec ti, tf;
+    double elapsed;
 
+    clock_gettime(CLOCK_REALTIME, &ti);
+    cFloatInnerProd(v1, v2, N, &ipC);
+    clock_gettime(CLOCK_REALTIME, &tf);
+    elapsed = (tf.tv_sec - ti.tv_sec) * 1e9 + (tf.tv_nsec - ti.tv_nsec);
+    printf("el tiempo en nanosegundos que toma la función en C es %lf\n", elapsed);
+
+    clock_gettime(CLOCK_REALTIME, &ti);
     asmFloatInnerProd(v1, v2, N, &ipAsm);
+    clock_gettime(CLOCK_REALTIME, &tf);
+    elapsed = (tf.tv_sec - ti.tv_sec) * 1e9 + (tf.tv_nsec - ti.tv_nsec);
+    printf("el tiempo en nanosegundos que toma la función en ASM es %lf\n", elapsed);
 
     float relerr = calcRelErr(ipC, ipAsm);
 
@@ -274,13 +285,11 @@ int main()
     return 0;
 };
 
-// Para dar valores aleatorios a los elementos del vector.
-// Todos se encontrarán en el rango [-(2^0.5)-,+(2^0.5)]
 void initVector(float *v, int N)
 {
     for (int i = 0; i < N; i++)
     {
-        float e = (float)(random() % 255);
+        float e = random() % 255;
         v[i] = (sinf(e) + cosf(e));
     }
 }
