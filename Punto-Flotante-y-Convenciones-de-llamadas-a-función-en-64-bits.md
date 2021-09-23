@@ -310,7 +310,6 @@ void cFloatInnerProd(float *v1, float *v2, int N, float *ip)
 // calcular el valor absoluto de la diferencia de las entradas
 // calcular el valor absoluto de la referencia
 // y dividir el primer valor entre el segundo
-// y luego sacar la raíz cuadrada
 // a ese resultado se le llama el error relativo de cal respecto de ref
 // mientras menor sea el resultado, mejor
 float calcRelErr(float ref, float cal)
