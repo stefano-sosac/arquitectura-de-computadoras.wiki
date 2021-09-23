@@ -363,6 +363,8 @@ Eso le indica que puede ingresar los comandos que desea que se ejecuten en caso 
 
 Las indicaciones son las mismas que con el comando `if`.
 
+Tenga en cuenta que las sentencias de `if` y `while` se pueden usar también con símbolos que usted haya definido. [↑](#contenido)
+
 ## Ganchos
 
 La herramienta gdb le permitirá crear ganchos o _hooks_, es así como le llaman a una secuencia de comandos que estarán enganchados al comando que se indica al momento de su definición. Los _hook_ pueden ser previos y posteriores al comando de interés.
