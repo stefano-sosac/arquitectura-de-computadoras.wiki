@@ -236,42 +236,73 @@ Código en C que calcula el producto interno de dos vectores con una función pr
 ```c
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
+#include <time.h>
 
 extern void asmFloatInnerProd(float *v1, float *v2, int N, float *ip);
+void initVector(float *v, int N);
 void cFloatInnerProd(float *v1, float *v2, int N, float *ip);
+float calcRelErr(float ref, float cal);
 
-int main() {
+int main()
+{
+    // semilla para los números aleatorios
+    srandom(time(NULL));
 
-	float *v1, *v2, ipC, ipAsm;
-	int N = 1024;
+    float *v1, *v2, ipC, ipAsm;
+    int N = 1024;
 
-	v1 = malloc(N * sizeof(float));
+    v1 = malloc(N * sizeof(float));
 
-	v2 = malloc(N * sizeof(float));
+    v2 = malloc(N * sizeof(float));
 
-	int i = 0;
+    int i = 0;
 
-	for(i = 0; i < N; i++){
-		v1[i] = (float)i;
-		v2[i] = (float)i;
-	}
+    initVector(v1, N);
+    initVector(v2, N);
 
-	cFloatInnerProd(v1, v2, N, &ipC);
-	
-	asmFloatInnerProd(v1, v2, N, &ipAsm);
+    cFloatInnerProd(v1, v2, N, &ipC);
 
-	printf("%f\n%f\n",ipC,ipAsm);
+    asmFloatInnerProd(v1, v2, N, &ipAsm);
 
-	return 0;
+    float relerr = calcRelErr(ipC, ipAsm);
+
+    printf("el error relativo es %f\n", relerr);
+
+    return 0;
 };
 
-void cFloatInnerProd(float *v1, float *v2, int N, float *ip) {
-	int i = 0;
-	float sum = 0;
-	for(i = 0; i < N; i++) {
-		sum += v1[i] * v2[i];
-	}
-	ip[0] = sum;
+void initVector(float *v, int N)
+{
+    for (int i = 0; i < N; i++)
+    {
+        float e = random() % 255;
+        v[i] = (sinf(e) + cosf(e));
+    }
+}
+
+void cFloatInnerProd(float *v1, float *v2, int N, float *ip)
+{
+    int i = 0;
+    float sum = 0;
+    for (i = 0; i < N; i++)
+    {
+        sum += v1[i] * v2[i];
+    }
+    ip[0] = sum;
+}
+
+// error relativo de escalares:
+// la idea es
+// calcular el valor absoluto de la diferencia de las entradas
+// calcular el valor absoluto de la referencia
+// y dividir el primer valor entre el segundo
+// y luego sacar la raíz cuadrada
+// a ese resultado se le llama el error relativo de cal respecto de ref
+// mientras menor sea el resultado, mejor
+float calcRelErr(float ref, float cal)
+{
+    return fabsf(ref - cal) / fabsf(ref);
 }
 ```
 
@@ -279,7 +310,7 @@ Para crear el ejecutable:
 
 ```shell
 nasm -f elf64 asmFloatInnerProd.asm -o asmFloatInnerProd.o
-gcc asmFloatInnerProd.o floatInnerProd.c -o floatInnerProd
+gcc asmFloatInnerProd.o floatInnerProd.c -o floatInnerProd -lm
 ```
 
 Para probar el programa:
