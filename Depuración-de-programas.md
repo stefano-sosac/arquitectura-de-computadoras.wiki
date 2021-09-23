@@ -791,6 +791,16 @@ echo INICIO
 # empezar a correr el programa
 r
 
+echo ARGUMENTOS
+
+# mostrar los valores de argc y argv
+info args
+
+echo INFO DE ARGUMENTOS 
+
+# imprimir los elementos que componen argv
+print *argv@argc
+
 # para que continue porque hay breakpoints
 c
 
