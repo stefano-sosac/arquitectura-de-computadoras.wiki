@@ -199,7 +199,7 @@ En la siguiente table se muestran los usos convencionales para cada registro seg
 |    r14   |   callee-saved   |
 |    r15   |   callee-saved   |
 
-Tenga presenta que la función `main` también puede asumir el rol de _caller_. [↑](#contenidos)
+Tenga presente que la función `main` también puede asumir el rol de _caller_. [↑](#contenidos)
 
 # Ejemplos
 
