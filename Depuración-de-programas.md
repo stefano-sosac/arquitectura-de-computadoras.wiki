@@ -44,7 +44,8 @@ Se hará una presentación general de los comandos que nos servirán para hacer 
 ; ld ejemplo_gdb.o -o ejemplo_gdb
         segment .data
 a       dd      4   
-b       dd      4.4 
+b       dd      1.1,2.2,3.3,4.4,5.5,6.6,7.7,8.8,9.9
+btam    dd      9
 c       dw      1,2 
 e       db      "hola mundo",10,0
 f       equ     $-e 
@@ -627,7 +628,90 @@ Como ejercicio, se deja al lector, que depure todo el programa y vea los valores
 
 # Scripts
 
-Para concluir, realizar de forma automática los procesos indicados en esta guía, se puede conseguir mediante _scripts_ basados en sentencias de gdb. Como ejemplo, se implementará un _script_ para un código que imprime `hello world` la cantidad de veces que indica el argumento que se pase al programa, en caso no se pase argumentos se imprimirá la cadena solo dos veces.
+Para concluir, realizar de forma automática los procesos indicados en esta guía, se puede conseguir mediante _scripts_ basados en sentencias de gdb.
+
+* Primer ejemplo
+
+Se implementará un _script_ para el código de muestra. Se presentará el uso de condicionales, bucles y definiciones.
+
+```bash
+# para indicar el archivo de salida
+set logging file ejemplo_gdb.txt
+
+# para que las impresiones sean bonitas
+set print pretty on
+
+# para que comience el registro de resultados
+set logging on
+
+set pagination off
+
+# para indicar el ejecutable
+file ejemplo_gdb
+
+# este comando valida si una variable entera es positiva
+define intispos
+
+if (unsigned int)$arg0 > 0
+
+p (unsigned int)$arg0
+
+end
+
+end
+
+# este comando imprime un arreglo
+define parrfloat
+
+set $i=0
+while($i < (unsigned int)$arg1)
+p $i
+set $dir=(float*)&$arg0 + $i
+x/fw $dir
+set $i=$i+1
+end
+
+end
+
+# punto de quiebre en la etiqueta _start
+b _start
+
+# para correr el ejecutable
+r
+
+# validar si la variable a es positiva
+intispos a
+
+# imprimir los elementos de b
+parrfloat b btam
+
+# continuar hasta el final
+c
+```
+
+Puede usar el siguiente _script_ de bash
+
+```bash
+# en caso exista el archivo exista será eliminado
+if [ -e ejemplo_gdb.txt ]; then
+    rm ejemplo_gdb.txt
+fi
+
+# para generar el object file
+nasm -f elf64 -g ejemplo_gdb.asm -o ejemplo_gdb.o
+
+# para generar el ejecutable
+ld ejemplo_gdb.o -o ejemplo_gdb
+
+# para pasar el archivo de comandos a gdb
+gdb -x ejemplo_gdb.gdb
+``` 
+
+Se le deja a usted como ejercicio ejecutar el _script_ y observar los resultados. [↑](#contenido)
+
+* Segundo ejemplo:
+
+Se implementará un _script_ para un código que imprime `hello world` la cantidad de veces que indica el argumento que se pase al programa, en caso no se pase argumentos se imprimirá la cadena solo dos veces.
 
 ```c
 #include <stdio.h>
@@ -739,4 +823,5 @@ Para que gdb ejecute el script:
 gdb -x test.gdb
 ```
 
-Finalmente, se le deja a usted como ejercicio ejecutar el _script_ y observar los resultados. [↑](#contenido)
+Se le deja a usted como ejercicio ejecutar el _script_ y observar los resultados. [↑](#contenido)
+
