@@ -5,6 +5,7 @@
     * [Primeros comandos con GDB](#primeros-comandos-con-gdb)
     * [Comandos para seguimiento de registros](#comandos-para-seguimiento-de-registros)
     * [Comandos para seguimiento de memoria](#comandos-para-seguimiento-de-memoria)
+    * [Condicionales y bucles](#)
     * [Ganchos](#ganchos)
     * [Comandos personalizados](#comandos-personalizados)
 * ## [Programas con funciones](#programas-con-funciones-1)
@@ -335,6 +336,32 @@ x/f &b
 ```
 
 Como ejercicio se le pide que examine e imprima otras variables del programa con los otros formatos y tamaños disponibles. [↑](#contenido)
+
+## Condicionales y bucles
+
+* Sentencia `if`:
+
+Le herramienta gdb le permite condicionar la ejecución de comandos por medio de la sentencia `if`. Si usted está dentro de GDB e ingresa el comando `if`, seguido de alguna condición, por ejemplo:
+
+```
+if (unsigned int)a > 0
+```
+
+Debería observar una salida similar a la siguiente:
+
+```
+>
+```
+
+Eso le indica que puede ingresar los comandos que desea que se ejecuten en caso se cumpla la condición, estos pueden ser uno o varios, y se deben ingresar uno a la vez. Para indicar que queremos terminar de ingresar comandos se hace:
+
+```
+> end 
+```
+
+* Sentencia `while`:
+
+Las indicaciones son las mismas que con el comando `if`.
 
 ## Ganchos
 
