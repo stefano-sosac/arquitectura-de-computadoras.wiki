@@ -20,6 +20,9 @@
   * [Saltos con condición](#saltos-con-condición)
   * [Iteraciones](#iteraciones)
 * ## [Ejemplos](#ejemplos-1)
+  * [Imprimir cadena](#imprimir-cadena)
+  * [Calcular longitud de cadena](#calcular-la-longitud-de-una-cadena)
+  * [Leer cadena desde el terminal](#leer-cadena-desde-el-terminal)
 
 # Formato de un código ensamblador
 
@@ -322,7 +325,9 @@ La instrucción `loop` está limitada al registro `rcx` y no es recomendada para
 
 # Ejemplos
 
-* Ejemplo que imprime el mensaje `Hello World` en el terminal.
+## Imprimir cadena
+
+Ejemplo que imprime el mensaje `Hello World` en el terminal.
 
 ```asm
 ; Programa helloworld.asm
@@ -364,7 +369,9 @@ _start:
 	syscall
 ```
 
-* Modificación del ejemplo anterior para incluir comparaciones e iteraciones.
+## Calcular la longitud de una cadena
+
+Modificación del ejemplo anterior para incluir comparaciones e iteraciones.
 
 ```asm
 ; Programa helloworldlen.asm
@@ -416,7 +423,9 @@ _countLoop:
 	syscall
 ```
 
-* Ejemplo que lee datos de entrada y los imprime en el terminal.
+## Leer cadena desde el terminal
+
+Ejemplo que lee datos de entrada y los imprime en el terminal.
 
 ```asm
 ; Programa getname.asm
