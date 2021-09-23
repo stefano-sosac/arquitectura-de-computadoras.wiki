@@ -632,7 +632,7 @@ Para concluir, realizar de forma automática los procesos indicados en esta guí
 
 * Primer ejemplo
 
-Se implementará un _script_ para el código de muestra. Se presentará el uso de condicionales, bucles y definiciones.
+Se implementará un _script_ para el código de ![muestra](https://github.com/alexandrojim/iee240-learning-material/wiki/Depuraci%C3%B3n-de-programas#programa-de-ejemplo). Se presentará el uso de condicionales, bucles y definiciones.
 
 ```bash
 # para indicar el archivo de salida
