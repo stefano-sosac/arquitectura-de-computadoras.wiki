@@ -233,7 +233,7 @@ done:
 	ret
 ```
 
-Código en C que calcula el producto interno de dos vectores con una función propia. El programa principal llama a la función hecha en ensamblador y a la función hecha en C, y muestra el tiempo en nanosegundos que toma cada función, y también muestra el error relativo del resultado en ensamblador considerando como referencia el valor calculado en C. 
+Código en C que calcula el producto interno de dos vectores con una función propia. El programa principal llama a la función hecha en ensamblador y a la función hecha en C. También imprime el tiempo en nanosegundos que toma cada función, y el error relativo del resultado en ensamblador considerando como referencia el valor calculado en C. 
 
 ```c
 #include <stdio.h>
