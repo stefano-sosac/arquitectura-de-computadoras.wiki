@@ -662,8 +662,8 @@ end
 
 end
 
-# este comando imprime un arreglo de floats
-define parrfloat
+# este comando examina un arreglo de floats elemento por elemento
+define xarrfloat
 
 set $i=0
 while($i < (unsigned int)$arg1)
@@ -672,6 +672,13 @@ set $dir=(float*)&$arg0 + $i
 x/fw $dir
 set $i=$i+1
 end
+
+end
+
+# este comando imprime todo el arreglo de floats en una sola línea
+define parrfloat
+
+print *(float*)&$arg0 @ (unsigned int)$arg1
 
 end
 
@@ -684,11 +691,17 @@ r
 # imprimir la variable a si es positiva
 intispos a
 
+# examinar los elementos de b
+xarrfloat b btam
+
 # imprimir los elementos de b
 parrfloat b btam
 
 # continuar hasta el final
 c
+
+# salir de gdb
+q
 ```
 
 Puede usar el siguiente _script_ de bash
