@@ -63,7 +63,7 @@ Los tipos de datos que soporta _nasm_ son los siguientes:
 
 ## Sección .bss
 
-En esta sección se ubican las variables que no tienen valores iniciales. En su declaración se aplican las mismas reglas que en la sección `.data`. [↑](#contenidos)
+En esta sección se ubican las variables que no tienen valores iniciales. En su declaración se aplican las mismas reglas que en la sección `.data`, salvo que los elementos en está sección no tienen valor inicial, en este caso el valor que acompaña al tamaño indica la cantidad de elementos que se solicitan. [↑](#contenidos)
 
 | Declaración |      Significado      |
 |:-----------:|:---------------------:|
