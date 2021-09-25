@@ -58,8 +58,9 @@ Los tipos de datos que soporta _nasm_ son los siguientes:
 |      dw     |      Variable de 16 bits     |
 |      dd     |      Variable de 32 bits     |
 |      dq     |      Variable de 64 bits     |
-|     ddq     | Variable entera de 128 bits  |
-|      dt     |  Variable float de 128 bits  |
+
+<!-- |     ddq     | Variable entera de 128 bits  | -->
+<!-- |      dt     |  Variable float de 128 bits  | -->
 
 ## Sección .bss
 
@@ -71,7 +72,8 @@ En esta sección se ubican las variables que no tienen valores iniciales. En su 
 |     resw    |  Variable de 16 bits  |
 |     resd    |  Variable de 32 bits  |
 |     resq    |  Variable de 64 bits  |
-|    resdq    | Variable de 128 bits  |
+
+<!-- |    resdq    | Variable de 128 bits  | -->
 
 ## Sección .text
 
