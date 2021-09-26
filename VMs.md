@@ -22,7 +22,7 @@
 
 1. Nueva:
  
-No tienen nada de lo que se va a usar en el curso instalado y su uso es sugerido solo si desea aprender a instalar paquetes desde línea de comandos, matar procesos y, en general, familiarizarse con Ubuntu.
+No tiene nada de lo que se va a usar en el curso instalado y su uso es sugerido **solo** si desea aprender a instalar paquetes desde línea de comandos, matar procesos y, en general, familiarizarse con Ubuntu.
 
 <!--- (* [Ubuntu-18.04](https://drive.google.com/file/d/17eUGPDmPD8C9plIF1EdrqPL8qmOOJ9tw/view?usp=sharing)) --->
 
@@ -35,7 +35,7 @@ Los paquetes principales que se usarán en el curso ya están instalados.
 <!---  * [Ubuntu-18.04](https://drive.google.com/file/d/1lQXXdfGuLRHf5ktGbrCcM_zRyaTSoOsS/view?usp=sharing) --->
   * [Ubuntu-20.04](https://drive.google.com/file/d/1d1V_qroeMDMokpx7qIzckugZDjfgHbcL/view?usp=sharing)
 
-Las claves de las VMs son su respectivo nombre. [↑](#contenidos)
+La clave de las VM es ubuntu20. [↑](#contenidos)
 
 # Importar VM
 
