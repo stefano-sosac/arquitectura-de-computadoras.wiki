@@ -33,7 +33,7 @@ No tiene nada de lo que se va a usar en el curso instalado y su uso es sugerido 
 Los paquetes principales que se usarán en el curso ya están instalados.
 
 <!---  * [Ubuntu-18.04](https://drive.google.com/file/d/1lQXXdfGuLRHf5ktGbrCcM_zRyaTSoOsS/view?usp=sharing) --->
-  * [Ubuntu-20.04](https://drive.google.com/file/d/1d1V_qroeMDMokpx7qIzckugZDjfgHbcL/view?usp=sharing)
+  * [Ubuntu-20.04](https://drive.google.com/file/d/12BEsAhS7oO5HiGgj9GCIHbeYLpR5E8Nw/view?usp=sharing)
 
 La clave de las VM es ubuntu20. [↑](#contenidos)
 
