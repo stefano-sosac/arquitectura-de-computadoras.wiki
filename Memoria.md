@@ -143,7 +143,7 @@ De igual forma que en el algoritmo anterior, obtendremos la transpuesta de una m
 
 ![matrixtranspblock](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/mat-transpose-block.png)
 
-Cada matriz es un bloque que pertenece a la matriz principal `A`. De forma análoga a la multiplicación por bloques, aprovecharemos la buena localidad espacial y temporal así como también los aciertos a la memoria caché, los cuales se traducen a una ejecución del algoritmo en menor tiempo. [↑](#contenidos)
+Cada matriz es un bloque que pertenece a la matriz principal `A`. De forma análoga a la multiplicación por bloques, aprovecharemos la buena localidad espacial y temporal así como también los aciertos a la memoria caché, los cuales se traducen a una ejecución del algoritmo en menor tiempo. Un perfil de tiempo de ejecución lo puede encontrar en [este enlace](https://github.com/stefano-andre/sobre-python/blob/main/algoritmos-por-bloques.ipynb). [↑](#contenidos)
 
 
 
