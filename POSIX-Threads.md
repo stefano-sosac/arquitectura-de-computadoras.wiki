@@ -410,7 +410,7 @@ Para compilar:
 ```shell
 gcc sumavectpth.c -o sumavectpth -pthread 
 ```
-Revisar el [siguiente enlace](https://nbviewer.org/github/stefano-andre/sobre-python/blob/main/perfil-pthreads.ipynb) en cual se presenta un perfil con pruebas para varios tamaños y número de _threads_. Observe como cambia el tiempo de ejecución según la cantidad de _threads_ y el tamaño de los vectores. [↑](#contenidos)
+En el [siguiente enlace](https://nbviewer.org/github/stefano-andre/sobre-python/blob/main/perfil-pthreads.ipynb) se presenta un perfil con pruebas para varios tamaños y número de _threads_. Observe como cambia el tiempo de ejecución según la cantidad de _threads_ y el tamaño de los vectores. [↑](#contenidos)
 
 ## Producto punto
 
