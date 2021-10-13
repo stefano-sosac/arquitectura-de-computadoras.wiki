@@ -42,7 +42,7 @@ Las instrucciones de uso las puede encontrar en [este repositorio](https://githu
 | 5         | Manejo de memoria             | 06-Oct | [Link](Memoria)                                             |
 | 6         | SIMD                          | 03-Nov | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
 | 7         | POSIX Threads                 | 10-Nov | [Link](POSIX-Threads)                                       |
-| 8         | Message Passing Interface     | 17-Nov | [Link](MPI-(Message-Passing-Interface))                     |
+| 8         | Multiprocessing     | 17-Nov | [Link](https://nbviewer.org/github/stefano-andre/sobre-python/blob/main/python-multiprocessing.ipynb)                     |
 | 9         | Métricas de paralelismo       | 24-Nov |                                                             |
 | 10        | Manejo de archivos            | 01-Dic | [Link](Operaciones-de-Entrada-Salida-y-archivos)            |
 
