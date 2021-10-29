@@ -46,7 +46,7 @@ Estas instrucciones permiten realizar las operaciones aritméticas básicas sobr
 ```asm
     movapd xmm0, [a]    ; mover 2 doubles desde a al registro xmm0
     movapd xmm1, [b]    ; mover 2 doubles desde b al registro xmm1
-    addps  xmm1, xmm0   ; suma a[0] con b[0], y a[1] con b[1]
+    addpd  xmm1, xmm0   ; suma a[0] con b[0], y a[1] con b[1]
 ```
 
 Se pueden realizar ejemplos análogos para las siguientes instrucciones:
