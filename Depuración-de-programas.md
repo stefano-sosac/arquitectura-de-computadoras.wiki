@@ -5,10 +5,13 @@
     * [Primeros comandos con GDB](#primeros-comandos-con-gdb)
     * [Comandos para seguimiento de registros](#comandos-para-seguimiento-de-registros)
     * [Comandos para seguimiento de memoria](#comandos-para-seguimiento-de-memoria)
+    * [Condicionales y bucles](#condicionales-y-bucles)
     * [Ganchos](#ganchos)
     * [Comandos personalizados](#comandos-personalizados)
 * ## [Programas con funciones](#programas-con-funciones-1)
 * ## [Scripts](#scripts-1)
+    * [Primer ejemplo](#primer-ejemplo)
+    * [Segundo ejemplo](#segundo-ejemplo)
 
 # El depurador de GNU
 
@@ -43,7 +46,8 @@ Se hará una presentación general de los comandos que nos servirán para hacer 
 ; ld ejemplo_gdb.o -o ejemplo_gdb
         segment .data
 a       dd      4   
-b       dd      4.4 
+b       dd      1.1,2.2,3.3,4.4,5.5,6.6,7.7,8.8,9.9
+btam    dd      9
 c       dw      1,2 
 e       db      "hola mundo",10,0
 f       equ     $-e 
@@ -269,19 +273,45 @@ El formato para el comando `print` es `print expression` o `print/format express
 |   u   |    sin signo   |
 |   f   | punto flotante |
 |   i   |   instrucción  |
-|   c   |      char      |
+|   c   |    caracter    |
 |   s   |     string     |
 |   a   |     address    |
 
-Cuando emplea el comando `print` sobre una variable es recomendable indicar el tipo de dato adecuado para mostrar el resultado correcto. Por ejemplo:
+Cuando emplea el comando `print` sobre una variable es recomendable indicar el tipo de dato adecuado para mostrar el resultado correcto. Por ejemplo, para imprimir el valor de la variable `a`:
 
 ```shell
 print (char) a
 ```
 
+Pero si usted desea imprimir la misma variable en formato **hexadecimal**, puede ejecutar:
+
+```shell
+print/x (char) a
+```
+
+O en formato **binario**:
+
+```shell
+print/t (char) a
+```
+
+También lo puede imprimir como caracter:
+
+```shell
+print/c (char) a
+```
+
+En el caso de otras variables como `b`, solo es cuestión de indicar el tipo de dato y el formato adecuado:
+
+```shell
+p/f (float) b
+```
+
+Observe que con el comando `print` es necesario indicar el tipo de dato de la variable entre paréntesis.
+
 * Comando `x`: 
 
-El formato para el comando `x` es `x/CantFormTam direccion`  donde **Cant** es el número de elementos a examinar, **Form** es el formato, y **Tam** es el tamaño de cada posición de memoria. Los tamaños a elegir pueden ser algunos de los siguientes:
+El formato para el comando `x` es `x/CantFormTam direccion`  donde **Cant** es el número de elementos a examinar, **Form** es el formato, y **Tam** es el tamaño de cada posición de memoria. Los formatos son los mismos que para el comando `print` y los tamaños a elegir pueden ser algunos de los siguientes:
 
 | Letra |  Tamaño  | Bytes |
 |:-----:|:--------:|:-----:|
@@ -290,13 +320,53 @@ El formato para el comando `x` es `x/CantFormTam direccion`  donde **Cant** es e
 |   w   |   word   |   4   |
 |   g   |   giant  |   8   |
 
-Por ejemplo:
+Por ejemplo, para ver 4 _bytes_ en formato hexadecimal de la variable `e`:
+
+```shell
+x/4xb &e
+```
+
+Para ver la cadena en `e` en formato _string_:
 
 ```shell
 x/s &e
 ```
 
+Para examinar la varible `b`:
+
+```shell
+x/f &b
+```
+
 Como ejercicio se le pide que examine e imprima otras variables del programa con los otros formatos y tamaños disponibles. [↑](#contenido)
+
+## Condicionales y bucles
+
+* Sentencia `if`:
+
+Le herramienta gdb le permite condicionar la ejecución de comandos por medio de la sentencia `if`. Si usted está dentro de GDB e ingresa el comando `if`, seguido de alguna condición, por ejemplo:
+
+```
+if (unsigned int)a > 0
+```
+
+Debería observar una salida similar a la siguiente:
+
+```
+>
+```
+
+Eso le indica que puede ingresar los comandos que desea que se ejecuten en caso se cumpla la condición, estos pueden ser uno o varios, y se deben ingresar uno a la vez. Para indicar que queremos terminar de ingresar comandos se hace:
+
+```
+> end 
+```
+
+* Sentencia `while`:
+
+Las indicaciones son las mismas que con el comando `if`.
+
+Tenga en cuenta que las sentencias de `if` y `while` se pueden usar también con símbolos que usted haya definido como `$raxval` o por símbolos predefinidos como `$rax`. [↑](#contenido)
 
 ## Ganchos
 
@@ -420,7 +490,8 @@ El código en ensamblador se encargará de incrementar en una unidad a un númer
 
 ```asm
 ; funcion que incrementa en una unidad un double
-; la palabra reservada rel indica que la lectura de esta variable será relativa a las direcciones del object file generado
+; la palabra reservada rel indica que la lectura de esta variable 
+; es relativa a las direcciones del object file generado
 	global incdouble
 	section .data
 uno	dq	1.0
@@ -559,7 +630,103 @@ Como ejercicio, se deja al lector, que depure todo el programa y vea los valores
 
 # Scripts
 
-Para concluir, realizar de forma automática los procesos indicados en esta guía, se puede conseguir mediante _scripts_ basados en sentencias de gdb. Como ejemplo, se implementará un _script_ para un código que imprime `hello world` la cantidad de veces que indica el argumento que se pase al programa, en caso no se pase argumentos se imprimirá la cadena solo dos veces.
+Para concluir, realizar de forma automática los procesos indicados en esta guía, se puede conseguir mediante _scripts_ basados en sentencias de gdb.
+
+## Primer ejemplo
+
+Se implementará un _script_ para el código de [muestra](https://github.com/alexandrojim/iee240-learning-material/wiki/Depuraci%C3%B3n-de-programas#programa-de-ejemplo). Este incluye el uso de comandos para definir y mostrar símbolos, examinar la memoria, condicionales, bucles y definiciones de comandos personalizados.
+
+```bash
+# para indicar el archivo de salida
+set logging file ejemplo_gdb.txt
+
+# para que las impresiones sean bonitas
+set print pretty on
+
+# para que comience el registro de resultados
+set logging on
+
+set pagination off
+
+# para indicar el ejecutable
+file ejemplo_gdb
+
+# este comando imprime una variable entera en caso sea positiva
+define intispos
+
+if (unsigned int)$arg0 > 0
+
+p (unsigned int)$arg0
+
+end
+
+end
+
+# este comando examina un arreglo de floats elemento por elemento
+define xarrfloat
+
+set $i=0
+while($i < (unsigned int)$arg1)
+p $i
+set $dir=(float*)&$arg0 + $i
+x/fw $dir
+set $i=$i+1
+end
+
+end
+
+# este comando imprime todo el arreglo de floats en una sola línea
+define parrfloat
+
+print *(float*)&$arg0 @ (unsigned int)$arg1
+
+end
+
+# punto de quiebre en la etiqueta _start
+b _start
+
+# para correr el ejecutable
+r
+
+# imprimir la variable a si es positiva
+intispos a
+
+# examinar los elementos de b
+xarrfloat b btam
+
+# imprimir los elementos de b
+parrfloat b btam
+
+# continuar hasta el final
+c
+
+# salir de gdb
+q
+```
+
+Puede usar el siguiente _script_ de bash
+
+```bash
+# en caso exista el archivo exista será eliminado
+if [ -e ejemplo_gdb.txt ]; then
+    rm ejemplo_gdb.txt
+fi
+
+# para generar el object file
+nasm -f elf64 -g ejemplo_gdb.asm -o ejemplo_gdb.o
+
+# para generar el ejecutable
+ld ejemplo_gdb.o -o ejemplo_gdb
+
+# para pasar el archivo de comandos a gdb
+gdb -x ejemplo_gdb.gdb
+``` 
+
+Se le deja a usted como ejercicio ejecutar el _script_ y observar los resultados. [↑](#contenido)
+
+## Segundo ejemplo:
+
+Se implementará un _script_ para un código que imprime `hello world` la cantidad de veces que indica el argumento que se pase al programa, en caso no se pase argumentos se imprimirá la cadena solo dos veces.
 
 ```c
 #include <stdio.h>
@@ -639,6 +806,16 @@ echo INICIO
 # empezar a correr el programa
 r
 
+echo ARGUMENTOS
+
+# mostrar los valores de argc y argv
+info args
+
+echo INFO DE ARGUMENTOS 
+
+# imprimir los elementos que componen argv
+print *argv@argc
+
 # para que continue porque hay breakpoints
 c
 
@@ -671,4 +848,5 @@ Para que gdb ejecute el script:
 gdb -x test.gdb
 ```
 
-Finalmente, se le deja a usted como ejercicio ejecutar el _script_ y observar los resultados. [↑](#contenido)
+Se le deja a usted como ejercicio ejecutar el _script_ y observar los resultados. [↑](#contenido)
+

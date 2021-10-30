@@ -12,11 +12,11 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 * David Patterson & John Hennessy, *Computer organization and design MIPS edition. The Hardware/Software interface.* 5ta (o 6ta) edición. 
 
 ## Material adicional sobre Python
-Se recomienda la lectura de los siguientes apuntes que servirán como material auxiliar para aprender a medir tiempos de ejecución de las funciones implementadas en los laboratorios del curso:
+La lectura de los siguientes apuntes servirá como material auxiliar para aprender a medir tiempos de ejecución de las funciones implementadas en los laboratorios del curso:
 * [python-ctypes](https://nbviewer.jupyter.org/github/stefano-andre/sobre-python/blob/main/python-ctypes.ipynb)
 * [python-timing](https://nbviewer.jupyter.org/github/stefano-andre/sobre-python/blob/main/python-timing.ipynb)
 
-Las instrucciones de uso las puede encontrar en el siguiente [repositorio](https://github.com/stefano-andre/sobre-python). En caso de duda comunicarse con Stefano Sosa (stefano.sosac@pucp.edu.pe).
+Las instrucciones de uso las puede encontrar en [este repositorio](https://github.com/stefano-andre/sobre-python). En caso de duda comunicarse con Stefano Sosa (stefano.sosac@pucp.edu.pe).
 
 # Configuración de HW (semestre 2021-2)
 
@@ -42,7 +42,7 @@ Las instrucciones de uso las puede encontrar en el siguiente [repositorio](https
 | 5         | Manejo de memoria             | 06-Oct | [Link](Memoria)                                             |
 | 6         | SIMD                          | 10-Nov | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
 | 7         | POSIX Threads                 | 17-Nov | [Link](POSIX-Threads)                                       |
-| 8         | Message Passing Interface     | 24-Nov | [Link](MPI-(Message-Passing-Interface))                     |
+| 8         | Multiprocessing               | 24-Nov | [Link](https://nbviewer.org/github/stefano-andre/sobre-python/blob/main/python-multiprocessing.ipynb)    |
 | 9         | Métricas de paralelismo       | 24-Nov |                                                             |
 | 10        | Manejo de archivos            | 01-Dic | [Link](Operaciones-de-Entrada-Salida-y-archivos)            |
 

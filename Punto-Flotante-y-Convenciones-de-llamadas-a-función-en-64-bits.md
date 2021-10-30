@@ -10,7 +10,10 @@
 * ## [Convenciones de llamada a función](#convenciones-de-llamada-a-función-1)
     * [Transmisión de argumentos](#transmisión-de-argumentos)
     * [Paso de parámetros](#paso-de-parámetros)
+    * [_Caller_ y _Callee_](#caller-y-callee)
 * ## [Ejemplos](#ejemplos-1)
+    * [Producto interno](#producto-interno)
+    * [Norma-2](#norma-2)
 
 # Punto Flotante
 
@@ -138,7 +141,7 @@ Se debe tener en cuenta que las últimas cuatro instrucciones operarán como si 
 
 # Convenciones de llamada a función
 
-La mayoría de funciones tienen parámetros. Los parámetros nos permiten que una función opere con datos distintos en cada llamada que se realiza. Adicionalmente, una función puede tener un valor de retorno como indicador de éxito o error. Los sistemas operativos Linux x86-64 un protocolo de llamadas a función llamado _System V Application Binary Interface_, o también _System V ABI_. El protocolo que se emplea depende del sistema operativo, pero todos los protocolos tienen en común que juntan el uso de registros de propósito general con el uso ocasional de la pila. Los sistemas operativos Linux permiten que se pasen hasta 6 parámetros enteros en registros y 8 parámetros en coma flotante mediante registros, mientras que Windows solo permite 4 enteros y 4 en coma flotante. Un elemento común de ambos protocolos es que emplean `rax` como valor de retorno para enteros y `xmm0` para coma flotante.
+La mayoría de funciones tienen parámetros. Los parámetros nos permiten que una función opere con datos distintos en cada llamada que se realiza. Adicionalmente, una función puede tener un valor de retorno como indicador de éxito o error. Los sistemas operativos Linux x86-64 un protocolo de llamadas a función llamado _System V Application Binary Interface_, o también _System V ABI_. El protocolo que se emplea depende del sistema operativo, pero todos los protocolos tienen en común que juntan el uso de registros de propósito general con el uso ocasional de la pila. Los sistemas operativos Linux permiten que se pasen hasta 6 parámetros enteros en registros y 8 parámetros en coma flotante mediante registros, mientras que Windows solo permite 4 enteros y 4 en coma flotante. Un elemento común de ambos protocolos es que emplean `rax` como registro para el valor de retorno para enteros y `xmm0` para coma flotante.
 
 ## Transmisión de Argumentos
 
@@ -173,6 +176,33 @@ extern void my_function(char a, short b, float c, double *d, double e)
 ```
 En caso la función tenga más de seis parámetros enteros y de 8 parámetros flotantes, los parámetros adicionales serán pasados a la función por de la pila. [↑](#contenidos)
 
+## _Caller_ y _Callee_
+
+Dadas dos funciones `foo` y `bar`, una situación en que la función `foo` llama a la función `bar`, se dice que la función `foo` es el _caller_ y que la función `bar` es el _callee_. El uso de los registros no estará limitado al paso de argumentos y su modificación deberá tomar en cuenta el rol de las funciones durante la ejecución del programa. Por ejemplo, los registros usados para pasar los primeros 6 argumentos enteros, y para devolver el valor son _caller-saved_, por esto el _callee_ puede disponer libremente de estos registros sin tomar precausión alguna. Si `rax` contiene un valor que el _caller_ desea preservar, el _caller_ debe copiar el valor de `rax` a un lugar seguro antes de realizar la llamada a función. En contraste, si el _callee_ desea usar algún registro que sea _callee-saved_ deberá preservar su valor en algún lugar seguro y restaurarlo antes de salir de la llamada a función.
+
+En la siguiente table se muestran los usos convencionales para cada registro según el rol de la función:
+
+| Registro | Uso convencional |
+|:--------:|:----------------:|
+|    rax   |   caller-saved   |
+|    rdi   |   caller-saved   |
+|    rsi   |   caller-saved   |
+|    rdx   |   caller-saved   |
+|    rcx   |   caller-saved   |
+|    r8    |   caller-saved   |
+|    r9    |   caller-saved   |
+|    r10   |   caller-saved   |
+|    r11   |   caller-saved   |
+|    rsp   |   callee-saved   |
+|    rbx   |   callee-saved   |
+|    rbp   |   callee-saved   |
+|    r12   |   callee-saved   |
+|    r13   |   callee-saved   |
+|    r14   |   callee-saved   |
+|    r15   |   callee-saved   |
+
+Tenga presente que la función `main` también puede asumir el rol de _caller_. [↑](#contenidos)
+
 # Ejemplos
 
 ## Producto interno
@@ -203,47 +233,88 @@ done:
 	ret
 ```
 
-Código en C que calcula el producto interno de dos vectores con una función propia. El programa llama a la función hecha en ensamblador, a la función hecha en C y luego imprime los resultados de ambos códigos. 
+Código en C que calcula el producto interno de dos vectores con una función propia. El programa principal llama a la función hecha en ensamblador y a la función hecha en C. También imprime el tiempo en nanosegundos que toma cada función, y el error relativo del resultado en ensamblador considerando como referencia el valor calculado en C. 
 
 ```c
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
+#include <time.h>
 
 extern void asmFloatInnerProd(float *v1, float *v2, int N, float *ip);
+void initVector(float *v, int N);
 void cFloatInnerProd(float *v1, float *v2, int N, float *ip);
+float calcRelErr(float ref, float cal);
 
-int main() {
+int main()
+{
+    // semilla para los números aleatorios
+    srandom(time(NULL));
 
-	float *v1, *v2, ipC, ipAsm;
-	int N = 1024;
+    float *v1, *v2, ipC, ipAsm;
+    int N = 1024;
 
-	v1 = malloc(N * sizeof(float));
+    v1 = malloc(N * sizeof(float));
 
-	v2 = malloc(N * sizeof(float));
+    v2 = malloc(N * sizeof(float));
 
-	int i = 0;
+    int i = 0;
 
-	for(i = 0; i < N; i++){
-		v1[i] = (float)i;
-		v2[i] = (float)i;
-	}
+    initVector(v1, N);
+    initVector(v2, N);
 
-	cFloatInnerProd(v1, v2, N, &ipC);
-	
-	asmFloatInnerProd(v1, v2, N, &ipAsm);
+    struct timespec ti, tf;
+    double elapsed;
 
-	printf("%f\n%f\n",ipC,ipAsm);
+    clock_gettime(CLOCK_REALTIME, &ti);
+    cFloatInnerProd(v1, v2, N, &ipC);
+    clock_gettime(CLOCK_REALTIME, &tf);
+    elapsed = (tf.tv_sec - ti.tv_sec) * 1e9 + (tf.tv_nsec - ti.tv_nsec);
+    printf("el tiempo en nanosegundos que toma la función en C es %lf\n", elapsed);
 
-	return 0;
+    clock_gettime(CLOCK_REALTIME, &ti);
+    asmFloatInnerProd(v1, v2, N, &ipAsm);
+    clock_gettime(CLOCK_REALTIME, &tf);
+    elapsed = (tf.tv_sec - ti.tv_sec) * 1e9 + (tf.tv_nsec - ti.tv_nsec);
+    printf("el tiempo en nanosegundos que toma la función en ASM es %lf\n", elapsed);
+
+    float relerr = calcRelErr(ipC, ipAsm);
+
+    printf("el error relativo es %f\n", relerr);
+
+    return 0;
 };
 
-void cFloatInnerProd(float *v1, float *v2, int N, float *ip) {
-	int i = 0;
-	float sum = 0;
-	for(i = 0; i < N; i++) {
-		sum += v1[i] * v2[i];
-	}
-	ip[0] = sum;
+void initVector(float *v, int N)
+{
+    for (int i = 0; i < N; i++)
+    {
+        float e = random() % 255;
+        v[i] = (sinf(e) + cosf(e));
+    }
+}
+
+void cFloatInnerProd(float *v1, float *v2, int N, float *ip)
+{
+    int i = 0;
+    float sum = 0;
+    for (i = 0; i < N; i++)
+    {
+        sum += v1[i] * v2[i];
+    }
+    ip[0] = sum;
+}
+
+// error relativo de escalares:
+// la idea es
+// calcular el valor absoluto de la diferencia de las entradas
+// calcular el valor absoluto de la referencia
+// y dividir el primer valor entre el segundo
+// a ese resultado se le llama el error relativo de cal respecto de ref
+// mientras menor sea el resultado, mejor
+float calcRelErr(float ref, float cal)
+{
+    return fabsf(ref - cal) / fabsf(ref);
 }
 ```
 
@@ -251,7 +322,7 @@ Para crear el ejecutable:
 
 ```shell
 nasm -f elf64 asmFloatInnerProd.asm -o asmFloatInnerProd.o
-gcc asmFloatInnerProd.o floatInnerProd.c -o floatInnerProd
+gcc asmFloatInnerProd.o floatInnerProd.c -o floatInnerProd -lm
 ```
 
 Para probar el programa:
@@ -262,7 +333,7 @@ Para probar el programa:
 
 ## Norma-2
 
-Código en ensamblador que calcula norma-2 de un vector de _floats_.
+Código en ensamblador que calcula norma-2 de un vector de _floats_. A esta operación, a veces, le llaman "valor absoluto de un vector", y se suele usar como operación previa para calcular el error relativo entre dos vectores.
 
 ```asm
 	global asmFloatNormTwo
@@ -328,4 +399,4 @@ void cFloatNormTwo(float *v1, int N, float *n2) {
 }
 ```
 
-El ejecutable se puede crear con comandos similares a los del ejemplo anterior, solo tendría que usar los nombres correspondientes a los archivos del ejemplo. [↑](#contenidos)
+El ejecutable se puede crear con comandos similares a los del ejemplo anterior, solo tendría que usar los nombres correspondientes a los archivos del ejemplo. Como ejercicio, se le sugiere calcular el error relativo de los resultados obtenidos en C y ensamblador, hacer que el vector inicie con valores aleatorios entre -1.0 y 1.0 aprox, y que mostrar los tiempos de ejecución en microsegundos, así como el error calculado. [↑](#contenidos)

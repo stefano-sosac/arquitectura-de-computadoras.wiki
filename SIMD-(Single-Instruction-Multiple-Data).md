@@ -11,7 +11,7 @@
 
 # Unidad SIMD
 
-En [otra](Punto-Flotante-y-Convenciones-de-llamadas-a-función) guía se hizo una presentación breve de la unidad **SIMD** y del uso de los registros **XMM** para operaciones con números en punto flotante. En esta guía se presentará una extensión del conjunto de instrucciones SSE para operaciones vectoriales con números en punto flotante. [↑](#contenidos)
+En [otra](Punto-Flotante-y-Convenciones-de-llamadas-a-funci%C3%B3n-en-64-bits) guía se hizo un comentario breve de la unidad **SIMD** y del uso de los registros **XMM** para operaciones con números en punto flotante. En esta guía se presentará una extensión del conjunto de instrucciones SSE para operaciones vectoriales con números en punto flotante. [↑](#contenidos)
 
 # Registros SIMD
 
@@ -46,7 +46,7 @@ Estas instrucciones permiten realizar las operaciones aritméticas básicas sobr
 ```asm
     movapd xmm0, [a]    ; mover 2 doubles desde a al registro xmm0
     movapd xmm1, [b]    ; mover 2 doubles desde b al registro xmm1
-    addps  xmm1, xmm0   ; suma a[0] con b[0], y a[1] con b[1]
+    addpd  xmm1, xmm0   ; suma a[0] con b[0], y a[1] con b[1]
 ```
 
 Se pueden realizar ejemplos análogos para las siguientes instrucciones:

@@ -20,6 +20,9 @@
   * [Saltos con condición](#saltos-con-condición)
   * [Iteraciones](#iteraciones)
 * ## [Ejemplos](#ejemplos-1)
+  * [Imprimir cadena](#imprimir-cadena)
+  * [Calcular longitud de cadena](#calcular-la-longitud-de-una-cadena)
+  * [Leer cadena desde el terminal](#leer-cadena-desde-el-terminal)
 
 # Formato de un código ensamblador
 
@@ -55,12 +58,13 @@ Los tipos de datos que soporta _nasm_ son los siguientes:
 |      dw     |      Variable de 16 bits     |
 |      dd     |      Variable de 32 bits     |
 |      dq     |      Variable de 64 bits     |
-|     ddq     | Variable entera de 128 bits  |
-|      dt     |  Variable float de 128 bits  |
+
+<!-- |     ddq     | Variable entera de 128 bits  | -->
+<!-- |      dt     |  Variable float de 128 bits  | -->
 
 ## Sección .bss
 
-En esta sección se ubican las variables que no tienen valores iniciales. En su declaración se aplican las mismas reglas que en la sección `.data`. [↑](#contenidos)
+En esta sección se ubican las variables que no tienen valores iniciales. En su declaración se aplican las mismas reglas que en la sección `.data`, salvo que los elementos en está sección no tienen valor inicial, en este caso el valor que acompaña al tamaño indica la cantidad de elementos que se solicitan. [↑](#contenidos)
 
 | Declaración |      Significado      |
 |:-----------:|:---------------------:|
@@ -68,7 +72,8 @@ En esta sección se ubican las variables que no tienen valores iniciales. En su 
 |     resw    |  Variable de 16 bits  |
 |     resd    |  Variable de 32 bits  |
 |     resq    |  Variable de 64 bits  |
-|    resdq    | Variable de 128 bits  |
+
+<!-- |    resdq    | Variable de 128 bits  | -->
 
 ## Sección .text
 
@@ -100,7 +105,7 @@ La lista de registros que se pueden emplear es la siguiente:
 |   rsp   |   esp   |    sp   |   spl  |   Stack Pointer   |
 |    r8   |   r8d   |   r8w   |   r8b  | Propósito General |
 
-La tabla se puede extender con los registros de propósito general que faltan, y van desde r9 hasta r15 que tienen las mismas características que r8. Otra observación que se debe hacer es que `rax`, `eax`, `ax` y `al` son porciones de un mismo registro. La imagen, a continuación, ilustra la relación entre estos:
+La tabla se puede extender con los registros de propósito general que fueron añadidos al procesor cuando se extendió a 64 _bits_, y van desde r8 hasta r15 que tienen las mismas características que r8 en la tabla. Otra observación que se debe hacer es que `rax`, `eax`, `ax` y `al` son porciones de un mismo registro. La imagen, a continuación, ilustra la relación entre estos:
 
 ![Registro rax](https://i.stack.imgur.com/fFSF3.png)
 
@@ -156,7 +161,7 @@ Los parámetros de las llamadas al sistema se indican en registros específicos,
 |    r8    |       Quinto argumento      |
 |    r9    |       Sexto argumento       |
 
-Dependiendo de la llamada al sistema que se está realizando la cantidad de parámetros variará; sin embargo, se debe tener en cuenta que el ID de la llamada al sistema siempre se deberá indicar.
+Dependiendo de la llamada al sistema que se está realizando la cantidad de parámetros variará; sin embargo, se debe tener en cuenta que el ID de la llamada al sistema siempre se deberá indicar. Las llamadas al sistema en x64 salvan el registro que apunta a la instrucción `rip` en `rcx` y luego salvan el registro de banderas en el registro `r11`, no modifican nada en la pila, ni alteran el valor de `rsp`. Tenga en cuenta esto al usar `syscall`, porque estos registros volverán con valores modificados.
 
 Luego de que los parámetros estén fijos, se deberá ejecutar la instrucción `syscall`. Esta instrucción pondrá el programa en pausa, y le dará el control al sistema operativo, el cual ejecutará la llamada indicada en el registro `rax`. [↑](#contenidos)
 
@@ -200,7 +205,7 @@ Debido a que el tamaño del operando no está claro, se recomienda emplear un **
     inc byte [rbx]
 ```
 
-De esta forma, ahora el ensamblador sabe que solo debe incrementar un byte. [↑](#contenidos)
+De esta forma, el ensamblador sabe que solo debe incrementar un byte. [↑](#contenidos)
 
 ## Instrucciones aritméticas
 
@@ -322,7 +327,9 @@ La instrucción `loop` está limitada al registro `rcx` y no es recomendada para
 
 # Ejemplos
 
-* Ejemplo que imprime el mensaje `Hello World` en el terminal.
+## Imprimir cadena
+
+Ejemplo que imprime el mensaje `Hello World` en el terminal.
 
 ```asm
 ; Programa helloworld.asm
@@ -364,7 +371,9 @@ _start:
 	syscall
 ```
 
-* Modificación del ejemplo anterior para incluir comparaciones e iteraciones.
+## Calcular la longitud de una cadena
+
+Modificación del ejemplo anterior para incluir comparaciones e iteraciones.
 
 ```asm
 ; Programa helloworldlen.asm
@@ -416,7 +425,9 @@ _countLoop:
 	syscall
 ```
 
-* Ejemplo que lee datos de entrada y los imprime en el terminal.
+## Leer cadena desde el terminal
+
+Ejemplo que lee datos de entrada y los imprime en el terminal.
 
 ```asm
 ; Programa getname.asm
