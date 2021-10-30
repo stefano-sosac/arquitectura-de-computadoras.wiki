@@ -40,11 +40,13 @@ Las instrucciones de uso las puede encontrar en el siguiente [repositorio](https
 | 3         | Operaciones en punto flotante | 22-Set | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
 | 4         | Calling conventions           | 29-Set | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
 | 5         | Manejo de memoria             | 06-Oct | [Link](Memoria)                                             |
-| 6         | SIMD                          | 03-Nov | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
-| 7         | POSIX Threads                 | 10-Nov | [Link](POSIX-Threads)                                       |
-| 8         | Message Passing Interface     | 17-Nov | [Link](MPI-(Message-Passing-Interface))                     |
+| 6         | SIMD                          | 10-Nov | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
+| 7         | POSIX Threads                 | 17-Nov | [Link](POSIX-Threads)                                       |
+| 8         | Message Passing Interface     | 24-Nov | [Link](MPI-(Message-Passing-Interface))                     |
 | 9         | Métricas de paralelismo       | 24-Nov |                                                             |
 | 10        | Manejo de archivos            | 01-Dic | [Link](Operaciones-de-Entrada-Salida-y-archivos)            |
+
+> **NOTA: el enunciado del laboratorio 9 estará disponible al culminar el laboratorio 8 y la fecha de entrega será al inicio del laboratorio 10. No habrá extensión de plazo, ni entregar por correo.**
 
 # Estructura del laboratorio
 
