@@ -46,7 +46,7 @@ Las instrucciones de uso las puede encontrar en [este repositorio](https://githu
 | 9         | Métricas de paralelismo       | 24-Nov |                                                             |
 | 10        | Manejo de archivos            | 01-Dic | [Link](Operaciones-de-Entrada-Salida-y-archivos)            |
 
-> **NOTA: el enunciado del laboratorio 9 estará disponible al culminar el laboratorio 8 y la fecha de entrega será al inicio del laboratorio 10. No habrá extensión de plazo, ni entregar por correo.**
+> **NOTA: el enunciado del laboratorio 9 estará disponible al culminar el laboratorio 8 y la fecha de entrega será al inicio del laboratorio 10. No habrá extensión de plazo, ni entregas por correo.**
 
 # Estructura del laboratorio
 
