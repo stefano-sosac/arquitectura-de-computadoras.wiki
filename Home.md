@@ -35,43 +35,16 @@ Las instrucciones de uso las puede encontrar en [este repositorio](https://githu
 
 Temas:
 |:-----------------------------:|:-----------------------------------------------------------:|
-| Lenguaje ensamblador 32 bits  | 08-Set | [Link](Lenguaje-ensamblador)                                |
-| Lenguaje ensamblador 64 bits  | 15-Set | [Link](Lenguaje-ensamblador)                                |
-| Operaciones en punto flotante | 22-Set | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
-| Calling conventions           | 29-Set | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
-| Manejo de memoria             | 06-Oct | [Link](Memoria)                                             |
-| SIMD                          | 10-Nov | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
-| POSIX Threads                 | 17-Nov | [Link](POSIX-Threads)                                       |
-| Multiprocessing               | 24-Nov | [Link](https://nbviewer.org/github/stefano-andre/sobre-python/blob/main/python-multiprocessing.ipynb)    |
-| Métricas de paralelismo       | 24-Nov |                                                             |
-| Buffering            | 01-Dic | [Link](Buffering-de-Entrada-Salida)            |
+| Lenguaje ensamblador 32 bits  | [Link](Lenguaje-ensamblador)                                |
+| Lenguaje ensamblador 64 bits  | [Link](Lenguaje-ensamblador)                                |
+| Operaciones en punto flotante | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
+| Calling conventions           | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
+| Manejo de memoria             | [Link](Memoria)                                             |
+| SIMD                          | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
+| POSIX Threads                 | [Link](POSIX-Threads)                                       |
+| Multiprocessing               | [Link](https://nbviewer.org/github/stefano-andre/sobre-python/blob/main/python-multiprocessing.ipynb)    |
+| Buffering                     | [Link](Buffering-de-Entrada-Salida)            |
 
-> **NOTA: el enunciado del laboratorio 9 estará disponible al culminar el laboratorio 8 y la fecha de entrega será al inicio del laboratorio 10. No habrá extensión de plazo, ni entregas por correo.**
-
-# Estructura del laboratorio
-
-- 8:00pm - 8:05pm: ingreso a zoom, y se habilita el link de GitHub Classroom en PAIDEIA.
-- 8:05pm - 8:10pm: indicaciones generales.
-- 8:10pm - 9:30pm: desarrollo de laboratorio, y asesoría de JPs.
-- 9:30pm - 9:45pm: _push_ de la solución al repositorio del alumno.
-- 9:45pm - 10:00pm: prueba de salida. **NO se aceptarán entregas luego de las 10:00pm**
-
-> **NOTA: prohibido todo medio de comunicación entre alumnos.**
-
-# Jefes de laboratorio
-
-|           JP          |              e-mail           |
-|:---------------------:|:-----------------------------:|
-| Sebastian Herrera     | s.herrera@pucp.edu.pe         |
-| Jeremi Cardenas       | jeremi.cardenas@pucp.edu.pe   |
-| Stefano Sosa          | stefano.sosac@pucp.edu.pe     |
-| Victor Vergara        | victor.vergarah@pucp.pe       |
-| Daniel Gonzalez       | daniel.gonzalez@pucp.pe       |
-| Rogelio Alfaro        | rogelio.alfaro@pucp.edu.pe    |
-| Juan de Dios Segura   | juand.segura@pucp.edu.pe      |
-| Franccesco Jaimes     | fjaimes@pucp.edu.pe           |
-| Carlos Leon           | cleons@pucp.pe                |
-| Jose Pajuelo          | jpajuelo@pucp.pe              |
 
 # Políticas antiplagio
 > Presentar las ideas de otra persona como propias, ya sea textualmente o reformuladas con sus propias palabras, es una **falta académica grave con graves consecuencias**. Familiarícese con la discusión sobre plagio en las políticas de nuestro campus.
