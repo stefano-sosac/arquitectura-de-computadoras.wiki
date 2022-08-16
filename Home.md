@@ -1,4 +1,4 @@
-# Curso de arquitectura de Computadoras
+# Curso de Arquitectura de Computadoras
 
 Bienvenidos al curso. El material desarrollado en esta Wiki debe estudiarse previo a todas las sesiones de laboratorio programadas en el semestre académico. Se recomienda revisar constantemente el contenido ya que las páginas presentadas se encuentran en constante revisión, actualización y mejora. 
 
