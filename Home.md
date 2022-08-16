@@ -1,10 +1,11 @@
-# Organización y Arquitectura de Computadoras
+# Curso de arquitectura de Computadoras
 
-Bienvenidos al curso IEE240, curso dictado a la especialidad de Ing. Informática en la Pontificia Universidad Católica del Perú. El material desarrollado en esta Wiki debe estudiarse previo a las sesiones de laboratorio programadas en el semestre académico. Se recomienda revisar constantemente el contenido ya que las páginas presentadas se encuentran en constante revisión, actualización y mejora. 
+Bienvenidos al curso. El material desarrollado en esta Wiki debe estudiarse previo a todas las sesiones de laboratorio programadas en el semestre académico. Se recomienda revisar constantemente el contenido ya que las páginas presentadas se encuentran en constante revisión, actualización y mejora. 
 
 Cualquier comentario respecto al material presentado, enviar correo a:
 * Gabriel Jiménez Garay (alexandro.jimenezg@pucp.edu.pe)
 * Stefano Sosa Cordova (stefano.sosac@pucp.edu.pe)
+* Stefano Romero Gutierrez (sromerog@pucp.pe)
 
 # Material de estudio recomendado
 
@@ -32,19 +33,18 @@ Las instrucciones de uso las puede encontrar en [este repositorio](https://githu
 
 > **NOTA: en todos los laboratorios se utilizará la depuración utilizando [GDB](Depuración-de-programas).**
 
-| Sesión N° | Tema                          | Fecha  | Guía                                                        |
-|:---------:|:-----------------------------:|:------:|:-----------------------------------------------------------:|
-| 0         | Herramientas de SW para OAC   | 01-Set |                                                             |
-| 1         | Lenguaje ensamblador 32 bits  | 08-Set | [Link](Lenguaje-ensamblador)                                |
-| 2         | Lenguaje ensamblador 64 bits  | 15-Set | [Link](Lenguaje-ensamblador)                                |
-| 3         | Operaciones en punto flotante | 22-Set | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
-| 4         | Calling conventions           | 29-Set | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
-| 5         | Manejo de memoria             | 06-Oct | [Link](Memoria)                                             |
-| 6         | SIMD                          | 10-Nov | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
-| 7         | POSIX Threads                 | 17-Nov | [Link](POSIX-Threads)                                       |
-| 8         | Multiprocessing               | 24-Nov | [Link](https://nbviewer.org/github/stefano-andre/sobre-python/blob/main/python-multiprocessing.ipynb)    |
-| 9         | Métricas de paralelismo       | 24-Nov |                                                             |
-| 10        | Buffering            | 01-Dic | [Link](Buffering-de-Entrada-Salida)            |
+Temas:
+|:-----------------------------:|:-----------------------------------------------------------:|
+| Lenguaje ensamblador 32 bits  | 08-Set | [Link](Lenguaje-ensamblador)                                |
+| Lenguaje ensamblador 64 bits  | 15-Set | [Link](Lenguaje-ensamblador)                                |
+| Operaciones en punto flotante | 22-Set | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
+| Calling conventions           | 29-Set | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
+| Manejo de memoria             | 06-Oct | [Link](Memoria)                                             |
+| SIMD                          | 10-Nov | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
+| POSIX Threads                 | 17-Nov | [Link](POSIX-Threads)                                       |
+| Multiprocessing               | 24-Nov | [Link](https://nbviewer.org/github/stefano-andre/sobre-python/blob/main/python-multiprocessing.ipynb)    |
+| Métricas de paralelismo       | 24-Nov |                                                             |
+| Buffering            | 01-Dic | [Link](Buffering-de-Entrada-Salida)            |
 
 > **NOTA: el enunciado del laboratorio 9 estará disponible al culminar el laboratorio 8 y la fecha de entrega será al inicio del laboratorio 10. No habrá extensión de plazo, ni entregas por correo.**
 
