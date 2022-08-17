@@ -29,13 +29,13 @@ Las instrucciones de uso las puede encontrar en [este repositorio](https://githu
 * Capacidad de memoria RAM: 2GB mínimo. 
 * [Tutorial de instalación](https://www.toptechskills.com/linux-tutorials-courses/how-to-install-ubuntu-1804-bionic-virtualbox/)
 
-# Sesiones de laboratorio (semestre 2021-2)
+# Sesiones de laboratorio 
 
-> **NOTA: en todos los laboratorios se utilizará la depuración utilizando [GDB](Depuración-de-programas).**
+> **NOTA: Los laboratorios requerirán la depuración utilizando [GDB](Depuración-de-programas).**
 
 Temas:
 
-| Lenguaje ensamblador 64 bits  | [Link](Lenguaje-ensamblador)                                |
+| Lenguaje ensamblador   | [Link](Lenguaje-ensamblador)                                |
 
 | Operaciones en punto flotante | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
 
