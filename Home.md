@@ -19,7 +19,7 @@ La lectura de los siguientes apuntes servirá como material auxiliar para aprend
 
 Las instrucciones de uso las puede encontrar en [este repositorio](https://github.com/stefano-andre/sobre-python). En caso de duda comunicarse con Stefano Sosa (stefano.sosac@pucp.edu.pe).
 
-# Configuración de HW (semestre 2021-2)
+# Configuración de HW (Alternativa para crear una máquina virtual)
 
 > **NOTA: Leer la página de esta wiki respecto a [VMs](vms)**
 
