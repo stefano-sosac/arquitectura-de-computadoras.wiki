@@ -34,7 +34,6 @@ Las instrucciones de uso las puede encontrar en [este repositorio](https://githu
 > **NOTA: en todos los laboratorios se utilizará la depuración utilizando [GDB](Depuración-de-programas).**
 
 Temas:
-|:-----------------------------:|:-----------------------------------------------------------:|
 
 | Lenguaje ensamblador 32 bits  | [Link](Lenguaje-ensamblador)                                |
 
