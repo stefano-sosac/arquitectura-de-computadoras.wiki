@@ -35,8 +35,6 @@ Las instrucciones de uso las puede encontrar en [este repositorio](https://githu
 
 Temas:
 
-| Lenguaje ensamblador 32 bits  | [Link](Lenguaje-ensamblador)                                |
-
 | Lenguaje ensamblador 64 bits  | [Link](Lenguaje-ensamblador)                                |
 
 | Operaciones en punto flotante | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
