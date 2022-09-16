@@ -282,6 +282,10 @@ int main()
 
     printf("el error relativo es %f\n", relerr);
 
+    free(v1);
+
+    free(v2);
+
     return 0;
 };
 
@@ -385,6 +389,8 @@ int main() {
 	asmFloatNormTwo(v1, N, &n2Asm);
 
 	printf("%f\n%f\n",n2C,n2Asm);
+
+        free(v1);
 
 	return 0;
 };
