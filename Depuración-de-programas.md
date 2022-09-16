@@ -338,6 +338,12 @@ Para examinar la varible `b`:
 x/f &b
 ```
 
+Recuerde que también puede examinar la memoria empleando los símbolos de los registros. Esto es especialmente útil cuando se pasan punteros como argumentos de alguna función.
+
+```shell
+x/4wd $rdi
+```
+
 Como ejercicio se le pide que examine e imprima otras variables del programa con los otros formatos y tamaños disponibles. [↑](#contenido)
 
 ## Condicionales y bucles
