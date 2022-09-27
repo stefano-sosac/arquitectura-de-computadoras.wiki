@@ -82,6 +82,12 @@ Son instrucciones que permiten reordenar los elementos del primer y segundo oper
 
 Ejemplos:
 
+Solo se hará ejemplo gráfico para este primer caso:
+
+![shufps_ejemplo](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/simd/reg_xmm.jpeg)
+
+A partir de este se podrán comprender todos los demás ejemplos.
+
 ```asm
     ; Dados dos vectores u y v de floats
     ; u: {1.0, 2.0, 3.0, 4.0}
