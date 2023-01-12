@@ -4,8 +4,8 @@ Bienvenidos al curso. El material desarrollado en esta Wiki debe estudiarse prev
 
 Cualquier comentario respecto al material presentado, enviar correo a:
 * Gabriel Jiménez Garay (alexandro.jimenezg@pucp.edu.pe)
-* Stefano Sosa Cordova (stefano.sosac@pucp.edu.pe)
 * Stefano Romero Gutierrez (sromerog@pucp.pe)
+* Stefano Sosa Cordova (stefano.sosac@pucp.edu.pe)
 
 # Material de estudio recomendado
 
