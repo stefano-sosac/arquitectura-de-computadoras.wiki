@@ -47,7 +47,7 @@ La clave de la VM es ubuntu y el usuario es ubuntu. [↑](#contenidos)
 
 ![cuarto-paso](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/importar-vm-dialogo-3.png)
 
-* Por último, hacer click en "Importar" y espera a que el servicio termine de ser importado. [↑](#contenidos)
+* Por último, hacer click en "Terminar" y espera a que el servicio termine de importar la máquina virtual. [↑](#contenidos)
 
 ![quinto-paso](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/importar-vm-dialogo-4.png)
 
