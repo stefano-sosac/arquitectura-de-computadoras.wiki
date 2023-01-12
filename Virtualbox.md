@@ -64,15 +64,10 @@ Luego seleccionar la primera opción
 En el archivo que se abra coloque lo siguiente [↑](#contenidos)
 
 ```shell
-Host ubuntu18
-  HostName 127.0.0.1
-  User ubuntu18
-  Port 2225
-
-Host ubuntu20
-  HostName 127.0.0.1
-  User ubuntu20
-  Port 2226
+Host oacsvm
+    HostName 127.0.0.1
+    User ubuntu
+    Port 2222
 ```
 
 # Comandos para iniciar la VM
