@@ -11,31 +11,22 @@
 
 > **IMPORTANTE:** 
 >
-> **Estos apuntes están dirigidos a usuarios de Windows10. Las máquinas virtuales disponibles están configuradas para disponer de 2 cores y 2 GB de memoria RAM, pero usted puede cambiar esta configuración desde VirtualBox.**
+> **Estos apuntes están dirigidos a usuarios de Windows10. La máquinas virtual disponible está configuradas para disponer de 2 cores y 2 GB de memoria RAM, pero usted puede cambiar esta configuración desde VirtualBox.**
 
 * Debe tener por lo menos 20 GB de espacio libre en su disco duro.
+* Instalar **Virtualbox** que se puede encontrar en este [enlace]
 * Instalar el **VM VirtualBox Extension Pack** que se puede encontrar en este [enlace](https://www.virtualbox.org/wiki/Downloads).
 * La ruta donde se encuentra VirtualBox, sus dependencias y utilidades deben estar en la variable de entorno "Path".
 * Debe tener instalado Visual Studio Code con la extensión Remote-SSH. [↑](#contenidos)
 
-# Imágenes disponibles
+# Imagen disponible
 
-1. Nueva:
- 
-No tiene nada de lo que se va a usar en el curso instalado y su uso es sugerido **solo** si desea aprender a instalar paquetes desde línea de comandos, matar procesos y, en general, familiarizarse con Ubuntu.
-
-<!--- (* [Ubuntu-18.04](https://drive.google.com/file/d/17eUGPDmPD8C9plIF1EdrqPL8qmOOJ9tw/view?usp=sharing)) --->
-
-  * [Ubuntu-20.04](https://drive.google.com/file/d/1m_NJOja1VXeqs6pnyCVahivZhBzPhw9D/view?usp=sharing)
-
-2. Preparada:
-
-Los paquetes principales que se usarán en el curso ya están instalados.
+Los paquetes principales que se usarán en el curso ya están instalados. Los repositorios con los ejemplos ya están clonados y listos para usarse.
 
 <!---  * [Ubuntu-18.04](https://drive.google.com/file/d/1lQXXdfGuLRHf5ktGbrCcM_zRyaTSoOsS/view?usp=sharing) --->
-  * [Ubuntu-20.04](https://drive.google.com/file/d/12BEsAhS7oO5HiGgj9GCIHbeYLpR5E8Nw/view?usp=sharing)
+  * [Ubuntu-22.04](https://drive.google.com/file/d/1WZrxevAhvUFlWXvwgyteJYDoW9x_T7RS/view?usp=sharing)
 
-La clave de las VM es ubuntu20. [↑](#contenidos)
+La clave de la VM es ubuntu y el usuario es ubuntu. [↑](#contenidos)
 
 # Importar VM
 
