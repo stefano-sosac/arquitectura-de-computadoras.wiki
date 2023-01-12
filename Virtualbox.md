@@ -13,7 +13,7 @@
 >
 > **Estos apuntes están dirigidos a usuarios de Windows10. La versión de VirtualBox que se está usando es la 7.0.4. La máquinas virtual disponible está configurada para disponer de 2 cores y 2 GB de memoria RAM, pero usted puede cambiar esta configuración desde VirtualBox.**
 
-* Debe tener por lo menos 20 GB de espacio libre en su disco duro.
+* Debe tener por lo menos 30 GB de espacio libre en su disco duro.
 * Instalar **Virtualbox** que se puede encontrar en este [enlace](https://www.virtualbox.org/wiki/Downloads).
 * Instalar el **VM VirtualBox Extension Pack** que se puede encontrar en este [enlace](https://www.virtualbox.org/wiki/Downloads).
 * La ruta donde se encuentra VirtualBox, sus dependencias y utilidades deben estar en la variable de entorno "Path".
