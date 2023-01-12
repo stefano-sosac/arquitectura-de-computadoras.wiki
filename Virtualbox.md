@@ -1,6 +1,6 @@
 # Contenido
 * ## [Antes de empezar](#antes-de-empezar-1)
-* ## [Imágenes disponibles](#imágenes-disponibles-1)
+* ## [Imagen disponible](#imágenes-disponibles-1)
 * ## [Importar VM](#importar-vm-1)
 * ## [Modificar el archivo `config`](#modificar-el-archivo-config-1)
 * ## [Comandos para iniciar la VM](#comandos-para-iniciar-la-vm-1)
@@ -14,7 +14,7 @@
 > **Estos apuntes están dirigidos a usuarios de Windows10. La máquinas virtual disponible está configuradas para disponer de 2 cores y 2 GB de memoria RAM, pero usted puede cambiar esta configuración desde VirtualBox.**
 
 * Debe tener por lo menos 20 GB de espacio libre en su disco duro.
-* Instalar **Virtualbox** que se puede encontrar en este [enlace]
+* Instalar **Virtualbox** que se puede encontrar en este [enlace](https://www.virtualbox.org/wiki/Downloads).
 * Instalar el **VM VirtualBox Extension Pack** que se puede encontrar en este [enlace](https://www.virtualbox.org/wiki/Downloads).
 * La ruta donde se encuentra VirtualBox, sus dependencias y utilidades deben estar en la variable de entorno "Path".
 * Debe tener instalado Visual Studio Code con la extensión Remote-SSH. [↑](#contenidos)
