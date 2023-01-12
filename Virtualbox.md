@@ -1,6 +1,6 @@
 # Contenido
 * ## [Antes de empezar](#antes-de-empezar-1)
-* ## [Imagen disponible](#imágenes-disponibles-1)
+* ## [Imagen disponible](#imagen-disponible-1)
 * ## [Importar VM](#importar-vm-1)
 * ## [Modificar el archivo `config`](#modificar-el-archivo-config-1)
 * ## [Comandos para iniciar la VM](#comandos-para-iniciar-la-vm-1)
