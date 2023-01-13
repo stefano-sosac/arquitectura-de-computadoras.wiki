@@ -68,6 +68,11 @@ Host oacsvm
     HostName 127.0.0.1
     User ubuntu
     Port 2222
+
+Host ubuntu-server
+    HostName 127.0.0.1
+    User ubuntu
+    Port 2223
 ```
 
 # Comandos para iniciar la VM
