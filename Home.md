@@ -31,9 +31,7 @@ Temas:
 | Manejo de memoria             | [Link](Memoria)                                             |
 | SIMD                          | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
 | POSIX Threads                 | [Link](POSIX-Threads)                                       |
-
 | Multiprocessing               | [Link](https://nbviewer.org/github/stefano-andre/sobre-python/blob/main/python-multiprocessing.ipynb)    |
-
 | Buffering                     | [Link](Buffering-de-Entrada-Salida)            |
 
 
