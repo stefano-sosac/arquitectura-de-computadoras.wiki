@@ -19,19 +19,9 @@ La lectura de los siguientes apuntes servirá como material auxiliar para aprend
 
 Las instrucciones de uso las puede encontrar en [este repositorio](https://github.com/stefano-andre/sobre-python). En caso de duda comunicarse con Stefano Sosa (stefano.sosac@pucp.edu.pe).
 
-# Configuración de HW (Alternativa para crear una máquina virtual)
+# Temas de laboratorio
 
-> **NOTA: Leer la página de esta wiki respecto a [VMs](vms)**
-
-* [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
-* Ubuntu 20.04 LTS.
-* Número de núcleos: 4 de preferencia, 2 mínimo. 
-* Capacidad de memoria RAM: 2GB mínimo. 
-* [Tutorial de instalación](https://www.toptechskills.com/linux-tutorials-courses/how-to-install-ubuntu-1804-bionic-virtualbox/)
-
-# Sesiones de laboratorio 
-
-> **NOTA: Los laboratorios requerirán la depuración utilizando [GDB](Depuración-de-programas).**
+> **NOTA: Los laboratorios que requieran programación en lenguaje ensamblador o C requerirán la depuración utilizando [GDB](Depuración-de-programas).**
 
 Temas:
 
