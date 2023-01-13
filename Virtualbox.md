@@ -1,6 +1,6 @@
 # Contenido
 * ## [Antes de empezar](#antes-de-empezar-1)
-* ## [Imagen disponible](#imagen-disponible-1)
+* ## [Imágenes disponibles](#imagen-disponible-1)
 * ## [Importar VM](#importar-vm-1)
 * ## [Modificar el archivo `config`](#modificar-el-archivo-config-1)
 * ## [Comandos para iniciar la VM](#comandos-para-iniciar-la-vm-1)
@@ -20,12 +20,13 @@
 * Debe habilitar el OpenSSH Client de Windows.
 * Debe tener instalado Visual Studio Code con la extensión Remote-SSH. [↑](#contenidos)
 
-# Imagen disponible
+# Imágenes disponibles
 
 Los paquetes principales que se usarán en el curso ya están instalados. Los repositorios con los ejemplos ya están clonados y listos para usarse.
 
 <!---  * [Ubuntu-18.04](https://drive.google.com/file/d/1lQXXdfGuLRHf5ktGbrCcM_zRyaTSoOsS/view?usp=sharing) --->
-  * [Ubuntu-22.04](https://drive.google.com/file/d/1WZrxevAhvUFlWXvwgyteJYDoW9x_T7RS/view?usp=sharing)
+  * [Ubuntu-Desktop-22.04](https://drive.google.com/file/d/1WZrxevAhvUFlWXvwgyteJYDoW9x_T7RS/view?usp=sharing)
+  * [Ubuntu-Server-22.04](https://drive.google.com/file/d/17ZpkV43Ts_TD2FtDvgTvSc0S6WbZZDbV/view?usp=sharing)
 
 La clave de la VM es ubuntu y el usuario es ubuntu. [↑](#contenidos)
 
