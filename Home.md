@@ -26,15 +26,10 @@ Las instrucciones de uso las puede encontrar en [este repositorio](https://githu
 Temas:
 
 | Lenguaje ensamblador   | [Link](Lenguaje-ensamblador)                                |
-
 | Operaciones en punto flotante | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
-
 | Calling conventions           | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
-
 | Manejo de memoria             | [Link](Memoria)                                             |
-
 | SIMD                          | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
-
 | POSIX Threads                 | [Link](POSIX-Threads)                                       |
 
 | Multiprocessing               | [Link](https://nbviewer.org/github/stefano-andre/sobre-python/blob/main/python-multiprocessing.ipynb)    |
