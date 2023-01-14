@@ -178,14 +178,14 @@ Es probable que se le vuelva a solicitar la clave. [↑](#contenidos)
 
 # Cerrar la conexión SSH
 
-Hace click en el ícono de Remote SSH
+Hacer click en la pestaña "File" de su interfaz de VSCode
 
 ![iconoparacerrar](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-cerrar-conexi%C3%B3n.png)
 
-Luego elige la opción "Cerrar conexión remota"
+Luego elige la opción "Close remote connection"
 
 ![cerrarconexionremota](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-cerrar-conexi%C3%B3n-remota.png)
 
-En caso desee volver a establecer conexión con el mismo directorio en el que estuvo trabajando, solo haga click en el directorio que desee en "Reciente" [↑](#contenidos)
+En caso desee volver a establecer conexión con el mismo directorio en el que estuvo trabajando, solo haga click en el directorio que desee en "Recent" [↑](#contenidos)
 
 ![dirreciente](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-reciente.png)
