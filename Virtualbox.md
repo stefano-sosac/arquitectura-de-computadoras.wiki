@@ -28,7 +28,7 @@ Los paquetes principales que se usarán en el curso ya están instalados. Los re
   * [Ubuntu-Desktop-22.04](https://drive.google.com/file/d/1WZrxevAhvUFlWXvwgyteJYDoW9x_T7RS/view?usp=sharing)
   * [Ubuntu-Server-22.04](https://drive.google.com/file/d/17ZpkV43Ts_TD2FtDvgTvSc0S6WbZZDbV/view?usp=sharing)
 
-La clave de la VM es ubuntu y el usuario es ubuntu. [↑](#contenidos)
+La clave de las dos VMs es ubuntu y el usuario es ubuntu. [↑](#contenidos)
 
 # Importar VM
 
