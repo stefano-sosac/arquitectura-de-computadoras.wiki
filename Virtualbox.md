@@ -90,7 +90,11 @@ Host ubuntu-server
 
 ![iniciar-vm-3](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/iniciar-vm-dialogo-3.png)
 
-Significa que la VM ya está lista para poder realizar la conexión remota.
+* En caso esté usando la VM **ubuntu_server** la "Previsualización" es más similar a la siguiente imagen:
+
+![iniciar-vm-4](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/iniciar-vm-dialogo-4.png)
+
+Si ya se encuentra en alguno de estos casos, significa que la VM ya está lista para poder realizar la conexión remota.
 
 <!--- Primero, debe abrir un terminal desde Visual Studio Code. Para esto, va a la pestaña "Terminal" y elige "Nuevo terminal" --->
 
@@ -126,15 +130,15 @@ Significa que la VM ya está lista para poder realizar la conexión remota.
 
 # Establecer conexión SSH con la VM
 
-Primero, verifique que las VMs importadas están disponibles
+<!--- Primero, verifique que las VMs importadas están disponibles --->
 
-![vervmsdisponibles](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-ver-vms-disponibles.png)
+<!--- ![vervmsdisponibles](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-ver-vms-disponibles.png) --->
 
-Luego, ponga en marcha la VM que desee usar
+<!--- Luego, ponga en marcha la VM que desee usar --->
 
-![encendervm](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-encender-vm.png)
+<!--- ![encendervm](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-encender-vm.png) --->
 
-Haga click en el ícono de Remote SSH, que está ubicado en la esquina inferior izquierda
+Desde Visual Studio Code, haga click en el ícono de Remote SSH, que está ubicado en la esquina inferior izquierda
 
 ![iconoremotessh](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-icono-remote-ssh.png)
 
