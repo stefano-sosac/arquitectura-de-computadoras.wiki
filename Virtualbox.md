@@ -166,11 +166,11 @@ Al hacer click, debería observar un columna con un botón que dice "Abra carpet
 
 ![abracarpeta](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-abra-carpeta.png)
 
-Se recomienda trabajar en el directorio "Documents"
+Se recomienda trabajar en el directorio "oac"
 
-![abracarpetadocs](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-abrir-carpeta-documentos.png)
+![abracarpetadocs](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-abrir-carpeta-oac.png)
 
-Y dar click en "Aceptar"
+Y dar click en "OK"
 
 ![aceptardocs](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-abrir-carpeta-documentos-aceptar.png)
 
