@@ -76,39 +76,53 @@ Host ubuntu-server
     Port 2223
 ```
 
-# Comandos para iniciar la VM
+# Iniciar la VM
 
-Primero, debe abrir un terminal desde Visual Studio Code. Para esto, va a la pestaña "Terminal" y elige "Nuevo terminal"
+* Desde la GUI de Virtualbox, seleccionar la VM que desea utilizar
 
-![vscode-terminal](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-terminal.png)
+![iniciar-vm-1](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/iniciar-vm-dialogo-1.png)
 
-Debería observar una sección similar a la siguiente, y se ubica en ella para poder ejecutar los comandos.
+* Luego, en el botón que dice "Iniciar". Seguido, presionar la flecha que apunta hacia abajo y escoja la opción "Inicio sin pantalla"
 
-![vscode-terminal-2](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-terminal-2.png)
+![iniciar-vm-2](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/iniciar-vm-dialogo-2.png)
 
-* Para ver las máquinas virtuales disponibles
+* Cuando la VM termine de levantar, y en la sección de "Previsualización" sea una imagen similar a la siguiente:
 
-```shell
-VBoxManage.exe list vms
-```
+![iniciar-vm-3](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/iniciar-vm-dialogo-3.png)
 
-* Para poner en funcionamiento una máquina virtual sin GUI:
+Significa que la VM ya está lista para poder realizar la conexión remota.
 
-```shell
-VBoxManage.exe startvm "ubuntu-22.04-amd64" --type headless
-```
+<!--- Primero, debe abrir un terminal desde Visual Studio Code. Para esto, va a la pestaña "Terminal" y elige "Nuevo terminal" --->
 
-Note que se está usando "ubuntu-22.04-amd64".
+<!--- ![vscode-terminal](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-terminal.png) --->
 
-* Para apagar la máquina virtual 
+<!--- Debería observar una sección similar a la siguiente, y se ubica en ella para poder ejecutar los comandos. --->
 
-> **NOTA:**
->
-> **¡Ejecutar esto en el Terminal de Ubuntu una vez realizada la conexión SSH. No ejecutar en el shell de Windows! [↑](#contenidos)**
+<!--- ![vscode-terminal-2](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-terminal-2.png) --->
 
-```shell
-sudo shutdown -P now
-```
+<!--- * Para ver las máquinas virtuales disponibles --->
+
+<!--- ```shell --->
+<!--- VBoxManage.exe list vms --->
+<!--- ``` --->
+
+<!--- * Para poner en funcionamiento una máquina virtual sin GUI: --->
+
+<!--- ```shell --->
+<!--- VBoxManage.exe startvm "ubuntu-22.04-amd64" --type headless --->
+<!--- ``` --->
+
+<!--- Note que se está usando "ubuntu-22.04-amd64". --->
+
+<!--- * Para apagar la máquina virtual --->
+
+<!--- > **NOTA:** --->
+<!--- > --->
+<!--- > **¡Ejecutar esto en el Terminal de Ubuntu una vez realizada la conexión SSH. No ejecutar en el shell de Windows! [↑](#contenidos)** --->
+
+<!--- ```shell --->
+<!--- sudo shutdown -P now --->
+<!--- ``` --->
 
 # Establecer conexión SSH con la VM
 
