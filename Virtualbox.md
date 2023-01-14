@@ -162,7 +162,7 @@ Lo siguiente es abrir un directorio de trabajo, para esto haga click en el ícon
 
 ![clickexplorador](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-click-explorador.png)
 
-Al hacer click, debería observar un columna con un botón que dice "Abra carpeta"
+Al hacer click, debería observar un columna con un botón que dice "Open Folder"
 
 ![abracarpeta](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-abra-carpeta.png)
 
