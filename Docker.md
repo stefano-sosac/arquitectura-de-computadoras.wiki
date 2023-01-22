@@ -116,7 +116,7 @@ Ahora el contenedor ya está en marcha y listo para ser vinculado a VSCode.
 
 ![paso-cinco](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/dockers/docker-05-abrir-arq.png)
 
-Luego de esto usted debería observar los directorios del curso en el explorador de archivos:
+Luego de esto usted debería observar los directorios del curso en el explorador de archivos.
 
 # Ejemplo de uso
 
