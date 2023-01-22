@@ -1,6 +1,6 @@
 # Contenido
 * ## [Antes de empezar](#antes-de-empezar-1)
-* ## [Imagen disponibles](#imagen-disponible-1)
+* ## [Imagen disponible](#imagen-disponible-1)
 * ## [Establecer el contenedor](#establecer-el-contenedor-1)
 * ## [Vincular el contenedor con VSCode](#vincular-el-contenedor-con-vscode-1)
 * ## [Ejemplo de uso](#ejemplo-de-uso-1)
