@@ -34,23 +34,23 @@ La clave de las dos VMs es ubuntu y el usuario es ubuntu. [↑](#contenidos)
 
 * Desde la GUI de VirtualBox ir a la opción Archivo, luego seleccionar "Importar servicio virtualizado"
 
-![primer-paso](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/importar-vm.png)
+![primer-paso](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/importar-vm.png)
 
 * Debería observar una ventana de diálogo como la siguiente, haga click en el ícono del directorio
 
-![segundo-paso](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/importar-vm-dialogo-1.png)
+![segundo-paso](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/importar-vm-dialogo-1.png)
 
 * Se debe ubicar en el directorio donde está alguna de las VMs que ha descargado y hacer click en "Abrir"
 
-![tercer-paso](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/importar-vm-dialogo-2.png)
+![tercer-paso](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/importar-vm-dialogo-2.png)
 
 * Debería observar una ventana de diálogo como la siguiente, haga click en "Next"
 
-![cuarto-paso](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/importar-vm-dialogo-3.png)
+![cuarto-paso](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/importar-vm-dialogo-3.png)
 
 * Por último, hacer click en "Terminar" y espera a que el servicio termine de importar la máquina virtual. [↑](#contenidos)
 
-![quinto-paso](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/importar-vm-dialogo-4.png)
+![quinto-paso](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/importar-vm-dialogo-4.png)
 
 # Modificar el archivo `config`
 
@@ -60,7 +60,7 @@ Para abrir el archivo `config` hace click en el ícono azul (el color del ícono
 
 Luego seleccionar la primera opción
 
-![vscode-config-file-2](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-config-file-2.png)
+![vscode-config-file-2](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/vscode-config-file-2.png)
 
 En el archivo que se abra coloque lo siguiente [↑](#contenidos)
 
@@ -140,39 +140,39 @@ Si ya se encuentra en alguno de estos casos, significa que la VM ya está lista 
 
 Desde Visual Studio Code, haga click en el ícono de Remote SSH, que está ubicado en la esquina inferior izquierda
 
-![iconoremotessh](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-icono-remote-ssh.png)
+![iconoremotessh](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/vscode-icono-remote-ssh.png)
 
 Seleccione la opción "Connect to Host"
 
-![connecttohost](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-connect-to-host.png)
+![connecttohost](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/vscode-connect-to-host.png)
 
 Haga click en la VM que encendió
 
-![elegiralgunhost](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-elegir-algun-host.png)
+![elegiralgunhost](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/vscode-elegir-algun-host.png)
 
 Le saldrá una pantalla parecida a la siguiente, deberá ingresar la clave de la VM.
 
-![ingresarclave](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-clave.png)
+![ingresarclave](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/vscode-clave.png)
 
 Luego, debería observar en la esquina inferior izquierda que dice "SSH:" seguido del nombre de la VM a la que está conectado
 
-![sshexitoso](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-ssh-exitoso.png)
+![sshexitoso](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/vscode-ssh-exitoso.png)
 
 Lo siguiente es abrir un directorio de trabajo, para esto haga click en el ícono del "Explorador" que está arriba de la "lupa"
 
-![clickexplorador](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-click-explorador.png)
+![clickexplorador](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/vscode-click-explorador.png)
 
 Al hacer click, debería observar un columna con un botón que dice "Open Folder"
 
-![abracarpeta](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-abra-carpeta.png)
+![abracarpeta](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/vscode-abra-carpeta.png)
 
 Se recomienda trabajar en el directorio "oac"
 
-![abracarpetadocs](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-abrir-carpeta-oac.png)
+![abracarpetadocs](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/vscode-abrir-carpeta-oac.png)
 
 Y dar click en "OK"
 
-![aceptardocs](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-abrir-carpeta-documentos-aceptar.png)
+![aceptardocs](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/vscode-abrir-carpeta-documentos-aceptar.png)
 
 Es probable que se le vuelva a solicitar la clave. [↑](#contenidos)
 
@@ -180,12 +180,12 @@ Es probable que se le vuelva a solicitar la clave. [↑](#contenidos)
 
 Hacer click en la pestaña "File" de su interfaz de VSCode
 
-![iconoparacerrar](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-cerrar-conexi%C3%B3n.png)
+![iconoparacerrar](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/vscode-cerrar-conexi%C3%B3n.png)
 
 Luego elige la opción "Close remote connection"
 
-![cerrarconexionremota](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-cerrar-conexi%C3%B3n-remota.png)
+![cerrarconexionremota](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/vscode-cerrar-conexi%C3%B3n-remota.png)
 
 En caso desee volver a establecer conexión con el mismo directorio en el que estuvo trabajando, solo haga click en el directorio que desee en "Recent" [↑](#contenidos)
 
-![dirreciente](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/vms/vscode-reciente.png)
+![dirreciente](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/vms/vscode-reciente.png)
