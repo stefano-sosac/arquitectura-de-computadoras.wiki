@@ -19,7 +19,7 @@
 
 Los paquetes principales que se usarán en el curso ya están instalados. Los repositorios con los ejemplos ya están clonados y listos para usarse.
 
-  * [Docker-Ubuntu-22.04](https://hub.docker.com/repository/docker/stefanoandre/arq/general)
+  * [Docker-Ubuntu-22.04](https://hub.docker.com/r/stefanoandre/arq)
 
 La clave es ubuntu y el usuario es ubuntu. [↑](#contenidos)
 
