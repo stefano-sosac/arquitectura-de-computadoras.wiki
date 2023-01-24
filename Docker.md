@@ -124,7 +124,7 @@ Luego de ejecutado todo lo anterior usted debería tener su entorno similar a la
 
 ![ejemplo-paso-cero](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/dockers/docker-ejemplo-00.png)
 
-En caso no le salga el terminal, solo vaya a la pestaña "Terminal" y elija la opción "Open Terminal". Una vez en su terminal escriba el comando `bash`, y debería observar que el terminal cambia a lo siguiente:
+En caso no le salga el terminal, solo vaya a la pestaña "Terminal" y elija la opción "Open Terminal". En caso usted esté usando la nueva versión de la imagen de Docker su terminal debería iniciar directo con `bash`. En caso contrario, en su terminal escriba el comando `bash`, y debería observar que el terminal cambia a lo siguiente:
 
 ![ejemplo-paso-uno](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/dockers/docker-ejemplo-01.png)
 
@@ -144,4 +144,4 @@ Por último, haga `Ctrl` + click en alguno de los enlaces que salen en el termin
 
 ![ejemplo-paso-cinco](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/dockers/docker-ejemplo-05.png)
 
-Haga click en alguno de los cuadernos que desee y ejecute las celdas. Si desea también puede crear su propio cuaderno y empezar a practicar los temas del curso.
+Haga click en alguno de los cuadernos que desee y ejecute las celdas. Si desea también puede crear su propio cuaderno y empezar a practicar los temas del curso. Para detener el servidor de `jupyter` solo haga click en el botón "Quit" de la esquina superior derecha.
