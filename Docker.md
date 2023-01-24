@@ -90,6 +90,37 @@ CONTAINER ID   IMAGE              COMMAND   CREATED         STATUS         PORTS
 
 Ahora el contenedor ya está en marcha y listo para ser vinculado a VSCode.
 
+## Usando `docker-compose`:
+
+Los pasos presentados en la sección anterior se pueden simplificar empleando un archivo `.yaml`. En un directorio cree el archivo `docker-compose.yaml` y edítelo para que contenga el siguiente contenido:
+
+```yaml
+version: '2.13.0'
+services:
+  arq:
+    image: stefanoandre/arq
+    container_name: arq_container
+    stdin_open: true 
+    tty: true       
+    networks:
+      - mynet
+networks:
+  mynet:
+    driver: bridge
+```
+La versión puede variar conforme a la versión de `docker-compose` que usted tenga instalado. Puede ver la versión con el siguiente comando:
+
+```
+docker-compose --version
+```
+
+Luego, dentro del directorio donde se encuentra este archivo, ejecute el siguiente comando:
+
+```
+docker-compose up --detach
+```
+Y con este procedimiento también debería el contenedor listo para ser usado desde VSCode.
+
 # Vincular el contenedor con VSCode
 
 * Abra una ventana de VSCode:
