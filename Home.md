@@ -15,7 +15,11 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 ## Material adicional sobre Python
 La lectura del siguiente cuaderno servirá como material auxiliar para aprender a medir tiempos de ejecución de las funciones implementadas en los laboratorios del curso:
 
-* [python-ctypes-timing](https://github.com/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/python-ctypes-y-mediciones.ipynb)
+* [repo-python-ctypes-timing](https://github.com/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/python-ctypes-y-mediciones.ipynb)
+
+Si por algún motivo ese enlace no funcionara, pruebe con este otro:
+
+* [nbviewer-python-ctypes-timing](https://nbviewer.org/github/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/python-ctypes-y-mediciones.ipynb)
 
 En caso de duda comunicarse con Stefano Sosa (stefano.sosac@pucp.edu.pe).
 
