@@ -21,6 +21,8 @@ Si por algún motivo ese enlace no funcionara, pruebe con este otro:
 
 * [nbviewer-python-ctypes-timing](https://nbviewer.org/github/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/python-ctypes-y-mediciones.ipynb)
 
+Un inconveniente de este último enlace es que tarda un poco más en actualizarse. Si también tuviera este inconveniente, lo recomendable es descargar el cuaderno y ejecutarlo desde `Google Colab`.
+
 En caso de duda comunicarse con Stefano Sosa (stefano.sosac@pucp.edu.pe).
 
 # Temas de laboratorio
