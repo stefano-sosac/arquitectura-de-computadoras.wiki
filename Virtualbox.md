@@ -65,7 +65,7 @@ Luego seleccionar la primera opción
 En el archivo que se abra coloque lo siguiente [↑](#contenidos)
 
 ```shell
-Host oacsvm
+Host ubuntu-desktop
     HostName 127.0.0.1
     User ubuntu
     Port 2222
