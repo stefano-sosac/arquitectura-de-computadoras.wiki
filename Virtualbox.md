@@ -25,8 +25,8 @@
 Los paquetes principales que se usarán en el curso ya están instalados. Los repositorios con los ejemplos ya están clonados y listos para usarse.
 
 <!---  * [Ubuntu-18.04](https://drive.google.com/file/d/1lQXXdfGuLRHf5ktGbrCcM_zRyaTSoOsS/view?usp=sharing) --->
-  * [Ubuntu-Desktop-22.04](https://drive.google.com/file/d/1WZrxevAhvUFlWXvwgyteJYDoW9x_T7RS/view?usp=sharing)
-  * [Ubuntu-Server-22.04](https://drive.google.com/file/d/17ZpkV43Ts_TD2FtDvgTvSc0S6WbZZDbV/view?usp=sharing)
+  * [Ubuntu-Desktop-22.04](https://drive.google.com/file/d/1f6SFmxHhWZUu-eNGoo4ChK7tBxf7GByU/view?usp=sharing)
+  * [Ubuntu-Server-22.04](https://drive.google.com/file/d/1XOeWTxUkZLa2llnnlOh_Dza7ki913jWY/view?usp=sharing)
 
 La clave de las dos VMs es ubuntu y el usuario es ubuntu. [↑](#contenidos)
 
