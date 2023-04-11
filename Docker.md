@@ -159,20 +159,4 @@ En caso no le salga el terminal, solo vaya a la pestaña "Terminal" y elija la o
 
 ![ejemplo-paso-uno](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/dockers/docker-ejemplo-01.png)
 
-Desde el terminal, ingrese a la carpeta `sobre-python`, y dentro de ella ejecute el comando `pipenv shell`:
-
-![ejemplo-paso-dos](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/dockers/docker-ejemplo-02.png)
-
-Este proceso tarda unos minutos, así que no se asuste. Cuando el proceso termine ejecute el comando `pipenv sync`:
-
-![ejemplo-paso-tres](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/dockers/docker-ejemplo-03.png)
-
-Luego, ejecute el comando `pipenv run jupyter notebook`. Debería observar algo similar a lo siguiente:
-
-![ejemplo-paso-cuatro](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/dockers/docker-ejemplo-04.png)
-
-Por último, haga `Ctrl` + click en alguno de los enlaces que salen en el terminal y se le debería abrir una ventana similar a la siguiente:
-
-![ejemplo-paso-cinco](https://github.com/stefano-sosac/iee240-learning-material/blob/master/imgsWiki/dockers/docker-ejemplo-05.png)
-
-Haga click en alguno de los cuadernos que desee y ejecute las celdas. Si desea también puede crear su propio cuaderno y empezar a practicar los temas del curso. Para detener el servidor de `jupyter` solo haga click en el botón "Quit" de la esquina superior derecha.
+Desde el terminal, ingrese a la carpeta del curso y empiece a probar los ejemplos.
