@@ -13,7 +13,7 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 * David Patterson & John Hennessy, *Computer organization and design MIPS edition. The Hardware/Software interface.* 5ta (o 6ta) edición. 
 
 ## Material adicional sobre Python
-La lectura del siguiente cuaderno servirá como material auxiliar para aprender a medir tiempos de ejecución de las funciones implementadas en los laboratorios del curso:
+La lectura de los siguientes cuadernos servirán como material auxiliar para aprender a medir tiempos de ejecución de las funciones implementadas en los laboratorios del curso:
 
 * [repo-python-ctypes-timing](https://github.com/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/python-ctypes-y-mediciones.ipynb)
 * [repo-factorial-ctypes-timing](https://github.com/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/factorial.ipynb)
