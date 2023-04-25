@@ -17,11 +17,14 @@ La lectura del siguiente cuaderno servirá como material auxiliar para aprender 
 
 * [repo-python-ctypes-timing](https://github.com/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/python-ctypes-y-mediciones.ipynb)
 * [repo-factorial-ctypes-timing](https://github.com/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/factorial.ipynb)
+* [repo-e-a-la-x-ctypes-timing](https://github.com/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/e%5Ex.ipynb)
 
 Si por algún motivo ese enlace no funcionara, pruebe con este otro:
 
 * [nbviewer-python-ctypes-timing](https://nbviewer.org/github/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/python-ctypes-y-mediciones.ipynb)
 * [nbviewer-factorial-ctypes-timing](https://nbviewer.org/github/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/factorial.ipynb)
+* [nbviewer-e-a-la-x-ctypes-timing](https://nbviewer.org/github/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/e%5Ex.ipynb)
+
 
 Un inconveniente de este último enlace es que tarda un poco más en actualizarse. Si también tuviera este inconveniente, lo recomendable es descargar el cuaderno y ejecutarlo desde `Google Colab`.
 
