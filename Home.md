@@ -19,7 +19,7 @@ La lectura de los siguientes cuadernos servirán como material auxiliar para apr
 * [repo-factorial-ctypes-timing](https://github.com/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/factorial.ipynb)
 * [repo-e-a-la-x-ctypes-timing](https://github.com/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/e%5Ex.ipynb)
 
-Si por algún motivo ese enlace no funcionara, pruebe con este otro:
+Si por algún motivo esos enlaces no funcionan, pruebe con estos:
 
 * [nbviewer-python-ctypes-timing](https://nbviewer.org/github/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/python-ctypes-y-mediciones.ipynb)
 * [nbviewer-factorial-ctypes-timing](https://nbviewer.org/github/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/factorial.ipynb)
