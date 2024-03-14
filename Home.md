@@ -19,7 +19,7 @@ Temas:
 
 | Título | Enlace |
 |--------|--------|
-| Medidas de rendimiento| [Link](Medidas de rendimiento)|
+| Medidas de rendimiento| [Link](Medidas-de-rendimiento)|
 | Lenguaje ensamblador  | [Link](Lenguaje-ensamblador)|
 | Operaciones en punto flotante | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
 | Calling conventions           | [Link](Punto-Flotante-y-Convenciones-de-llamadas-a-función-en-64-bits) |
