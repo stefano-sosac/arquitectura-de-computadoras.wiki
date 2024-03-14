@@ -15,7 +15,6 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 
 
 # Temario
-Temas:
 
 | Título | Enlace |
 |--------|--------|
