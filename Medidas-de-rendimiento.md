@@ -14,3 +14,11 @@ Una de las primeras alternativas para saber cuánto tiempo toma un programa es h
 </p>
 
 En la ecuación, el $CPI_i$ es el CPI correspondiente a la instrucción i-ésima mientras que $I_i$ es la cantidad de instrucciones i-ésimas. Finalmente, $I_t$ es la cantidad de instrucciones totales
+
+# Tiempo de ejecución
+
+Idealmente, el tiempo de ejecución se puede hallar usando la siguiente ecuación:
+$$
+T = I_t CPI_p f
+$$
+Donde $I_t$ es el total de instrucciones de un programa, $CPI_p$ es el CPI promedio y $f$ la velocidad (Hz) del procesador.
