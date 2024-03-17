@@ -18,6 +18,6 @@ En la ecuación, el $CPI_i$ es el CPI correspondiente a la instrucción i-ésima
 # Tiempo de ejecución
 
 Idealmente, el tiempo de ejecución se puede hallar usando la siguiente ecuación:
-$$ T = I_t CPI_p f $$
+$$ T = I_t \cdot  CPI_p \cdot f $$
 
 Donde $I_t$ es el total de instrucciones de un programa, $CPI_p$ es el CPI promedio y $f$ la velocidad (Hz) del procesador.
