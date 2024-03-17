@@ -33,7 +33,7 @@ Linux maneja tres tipos de archivos/directorios: \vspace{3mm}
 
 Así mismo, existen comandos de utilidad que permiten interactuar con estos archivos o directorios:
 
-*find: Busca a partir del directorio que se le indique, y en forma descendente, cualquier archivo (por nombre,
+- **find**: Busca a partir del directorio que se le indique, y en forma descendente, cualquier archivo (por nombre,
 tamaño, permisos, etc.). Se pueden emplear comodines como el * (cualquier grupo de caracteres de longitud mayor o igual a 0) y el ? (un solo carácter).
 
 Ejemplo: 
@@ -42,17 +42,17 @@ Ejemplo:
 find / -name ing.h -print
 ```
 Este comando debería buscar desde el directorio raíz y en forma descendente todos los archivos que contengan los caracteres “ing.h” al final del nombre, y una vez hallados imprime su ubicación.
-*cp: Copia archivos
+- **cp**: Copia archivos
 ```bash
 cp <nombre_archivo_original> <nombre_archivo_copia>
 ```
 
-*rm: (remove) Elimina archivos. 
+- **rm**: (remove) Elimina archivos. 
 ```bash
 rm <nombre_archivo>
 ```
 
-*ls: (list) Muestra el contenido del directorio de trabajo o de cualquier otro directorio que se le indique. Si se le invoca sin argumentos, muestra los nombres de los archivos sin ninguna otra información:
+- **ls**: (list) Muestra el contenido del directorio de trabajo o de cualquier otro directorio que se le indique. Si se le invoca sin argumentos, muestra los nombres de los archivos sin ninguna otra información:
 
 ```bash
 ls
@@ -63,7 +63,7 @@ Pero si se desea una descripción más detallada puede usarse la opción –l:
 ls -l
 ```
 Esta opción muestra un listado de archivos en formato largo, en el directorio actual (a menos que se indique alguno como argumento).
-*chmod*: (change mode) permite definir los permisos de un archivo respecto a tres tipos de usuario (usuario, grupos, otros). Se suele usar dos formas para expresar los permisos:
+- **chmode**: (change mode) permite definir los permisos de un archivo respecto a tres tipos de usuario (usuario, grupos, otros). Se suele usar dos formas para expresar los permisos:
   1. La octal asigna los permisos mediante valores en base 8.
 Ejemplo: *chmod 600 ejemplo*. Esto significa que el grupo de usuarios tiene permisos de lectura y escritura, que el grupo no tiene permisos y que otros tampoco tiene permisos.
 
@@ -91,13 +91,13 @@ Ejemplo: *chmod 600 ejemplo*. Esto significa que el grupo de usuarios tiene perm
 |                 | w  | (writing) escritura    |
 |                 | x  | (execution) ejecución  |
 
-- **chmod**: permite cambiar el usuario o grupo propietarios de un determinado archivo. El uso más directo para asignar la propiedad de un archivo a un usuario es: `chown usuario archivo`. Si además del usuario, se desea también modificar el grupo propietario del archivo, se emplea: `chown usuario:grupo archivo`
+- **chown**: permite cambiar el usuario o grupo propietarios de un determinado archivo. El uso más directo para asignar la propiedad de un archivo a un usuario es: `chown usuario archivo`. Si además del usuario, se desea también modificar el grupo propietario del archivo, se emplea: `chown usuario:grupo archivo`
 
-*mv: Permite renombrar archivos o mover archivos entre directorios.
+- **mv**: Permite renombrar archivos o mover archivos entre directorios.
   1. `mv archivo_a_renombrar nuevo_nombre`
   2. `mv archivo_a_copiar ruta_destino`
 
-*cat: Examina el contenido de un archivo. Ejemplo: `cat prueba.txt`
+- **cat**: Examina el contenido de un archivo. Ejemplo: `cat prueba.txt`
 
 Finalmente, siempre será posible observar todas las funciones de un comando utilizando el comando help. Para ello debe colocar el comando, dejar un espacio, colocar dos guiones y la palabra help. Ejemplo: `cat --help`.
 
