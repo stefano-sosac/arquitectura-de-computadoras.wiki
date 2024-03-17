@@ -2,17 +2,6 @@
 
 Bienvenidos al curso. El material desarrollado en esta Wiki incluye todos los conceptos teóricos del curso y debe estudiarse previo a las sesiones de laboratorio programadas en el semestre académico. Se recomienda revisar constantemente el contenido ya que las páginas presentadas se encuentran en constante revisión, actualización y mejora. 
 
-Cualquier comentario respecto al material presentado, enviar correo a:
-* Gabriel Jiménez Garay (alexandro.jimenezg@pucp.edu.pe)
-* Stefano Romero Gutierrez (sromerog@pucp.pe)
-* Stefano Sosa Cordova (stefano.sosac@pucp.edu.pe)
-
-# Material de estudio recomendado
-
-* Ira Pohl, *A Book on C: Programming in C.*
-* David Patterson & John Hennessy, *Computer organization and design MIPS edition. The Hardware/Software interface.* 5ta (o 6ta) edición. 
-
-
 
 # Temario
 
@@ -40,7 +29,15 @@ Si por algún motivo esos enlaces no funcionan, pruebe con estos:
 * [nbviewer-factorial-ctypes-timing](https://nbviewer.org/github/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/factorial.ipynb)
 * [nbviewer-e-a-la-x-ctypes-timing](https://nbviewer.org/github/stefano-sosac/iee240-learning-material/blob/master/ctypes_timing/e%5Ex.ipynb)
 
+Cualquier comentario respecto al material presentado, enviar correo a:
+* Gabriel Jiménez Garay (alexandro.jimenezg@pucp.edu.pe)
+* Stefano Romero Gutierrez (sromerog@pucp.pe)
+* Stefano Sosa Cordova (stefano.sosac@pucp.edu.pe)
 
+# Material de estudio recomendado
+
+* Ira Pohl, *A Book on C: Programming in C.*
+* David Patterson & John Hennessy, *Computer organization and design MIPS edition. The Hardware/Software interface.* 5ta (o 6ta) edición. 
 Un inconveniente de este último enlace es que tarda un poco más en actualizarse. Si también tuviera este inconveniente, lo recomendable es descargar el cuaderno y ejecutarlo desde `Google Colab`.
 En caso de duda comunicarse con Stefano Sosa (stefano.sosac@pucp.edu.pe).
 
