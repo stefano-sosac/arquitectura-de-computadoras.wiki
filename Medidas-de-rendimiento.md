@@ -58,4 +58,5 @@ Se requiere hacer una comparación entre la computadora A y B. Se sabe que ambas
 | B  | 500 | 1.2 |
 
 a) ¿Qué computadora es más rápida?
+
 b) Según lo respondido anteriormente, ¿cuántas veces más rápido es una con respecto a otra?
