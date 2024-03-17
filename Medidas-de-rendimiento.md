@@ -71,7 +71,7 @@ Se tiene 4 procesadores que van a ejecutar el mismo set de instrucciones. Se pid
 
 ## Ejercicio 3
 Se tiene un computador que opera a 1 GHz y que debe ejecutar un programa "A". El compilador arroja 30 millones de instrucciones con un esquema de instrucciones en lenguaje ensamblador presentado a continuación:
-| Instrucción | Operación  | Instrucciones (%) | CPI |
+| Instrucción | Operación  | :Instrucciones (%) :| :CPI: |
 |-------------|------------|-------------------|-----|
 | LDI         | Rd ← Cte   | 13                | 1   |
 | LDS         | Rd ← [Mem] | 16                | 2   |
