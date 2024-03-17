@@ -68,3 +68,23 @@ Se tiene 4 procesadores que van a ejecutar el mismo set de instrucciones. Se pid
 - Procesador 2: 1.5 GHz, 1.2 CPI promedio.   
 - Procesador 3: 2.0 GHz, 2.0 CPI promedio. 
 - Procesador 4: 2.2 GHz, 2.0 CPI promedio.
+
+## Ejercicio 3
+Se tiene un computador que opera a 1 GHz y que debe ejecutar un programa "A". El compilador arroja 30 millones de instrucciones con un esquema de instrucciones en lenguaje ensamblador presentado a continuación:
+| Instrucción | Operación  | Instrucciones (%) | CPI |
+|-------------|------------|-------------------|-----|
+| LDI         | Rd ← Cte   | 13                | 1   |
+| LDS         | Rd ← [Mem] | 16                | 2   |
+| STS         | [Mem] ← Rd | 12                | 2   |
+| MOV         | Rd ← Rr    | 10                | 1   |
+| STI         | [Mem] ← Cte| 15                | 2   |
+| Aritméticas |            | 11                | 1   |
+| Lógicas     |            | 9                 | 1   |
+| Salto condicional  |     | 7                 | 4   |
+| Salto incondicional|     | 7                 | 3   |
+
+a) Calcular el tiempo de ejecución del programa "A"
+
+b) Calcular los MIPS del procesador ejecutando el programa "A"
+
+c) Se decide probar otro procesador de la misma familia pero que no cuenta con la instrucción STI, por lo que cuando se requiere realizar esta operación ([Mem] ← Cte) se debe utilizar otra u otras instrucciones. ¿En qué computadora se ejecutará más rápido el programa A y por cuánto?
