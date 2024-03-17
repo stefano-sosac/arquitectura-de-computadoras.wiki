@@ -35,4 +35,4 @@ Es otro indicador para evaluar el rendimiento del procesador. Esta basado en la 
   <img src="https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/b24664fb-f9eb-40e2-a0f6-958bbd5b2807" width="400">
 </p>
 
-
+Donde $I_t$ es el total de instrucciones, $T$ el tiempo de ejecución, $f$ la velocidad del procesador (Hz) y $CPI_p$ el CPI promedio.
