@@ -102,3 +102,12 @@ a) ¿Cuánto debería mejorar/cambiar el CPI de las instrucciones de FP si quere
 
 b) Si los CPI de las instrucciones INT y FP se reducen en 40% y el CPI de L/S y Branch se reduce en un 30%, ¿en cuánto mejora el tiempo de ejecución?
 
+# Ejercicio 5
+Un sistema con una frecuencia de reloj de 3 GHz ejecuta los programas "a" y "b" de descritos en la siguiente tabla
+### Título de la Tabla
+
+|    | # inst. | Inst. Lógicas | Inst. Punto Flotante | Inst. Salto | CPI Lógicas | CPI Punto flotante | CPI Salto |
+|----|---------|---------------|----------------------|-------------|-------------|--------------------|-----------|
+| a. | 10^6    | 50%           | 40%                  | 10%         | 0.75        | 1                  | 1.5       |
+| b. | 3x10^6  | 40%           | 40%                  | 20%         | 1.25        | 0.70               | 1.25      |
+
