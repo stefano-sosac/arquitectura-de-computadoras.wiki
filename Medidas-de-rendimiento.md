@@ -36,3 +36,13 @@ Es otro indicador para evaluar el rendimiento del procesador. Esta basado en la 
 </p>
 
 Donde $I_t$ es el total de instrucciones, $T$ el tiempo de ejecución, $f$ la velocidad del procesador (Hz) y $CPI_p$ el CPI promedio.
+
+#  Floating Point Operations Per Second (FLOPS)
+Es la métrica que permite evaluar la capacidad del procesador para ejecutar operaciones en punto flotante en un segundo.
+<p align="center">
+  <img src="https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/da943d4e-1c5d-4d1c-a323-eb9b6b93ce84" width="400">
+</p>
+
+En donde, $N_{FP}$ es la cantidad de operaciones (instrucciones) en punto flotante y $T$ es el tiempo de ejecución. Actualmente, se suele hablar de GFLOPS o de TFLOPS. Esto debido a que los procesadores actuales ejecutan muchas operaciones por segundo.
+
+
