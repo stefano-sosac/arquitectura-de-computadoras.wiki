@@ -102,7 +102,7 @@ a) ¿Cuánto debería mejorar/cambiar el CPI de las instrucciones de FP si quere
 
 b) Si los CPI de las instrucciones INT y FP se reducen en 40% y el CPI de L/S y Branch se reduce en un 30%, ¿en cuánto mejora el tiempo de ejecución?
 
-# Ejercicio 5
+## Ejercicio 5
 Un sistema con una frecuencia de reloj de 3 GHz ejecuta los programas "a" y "b" de descritos en la siguiente tabla
 ### Título de la Tabla
 
