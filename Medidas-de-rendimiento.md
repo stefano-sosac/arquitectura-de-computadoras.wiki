@@ -50,3 +50,12 @@ En donde, $N_{FP}$ es la cantidad de operaciones (instrucciones) en punto flotan
 A continuación, se dará un conjunto de ejercicios relacionados a la explicación del tema.
 
 ## Ejercicio 1
+Se requiere hacer una comparación entre la computadora A y B. Se sabe que ambas comparten el mismo número de instrucciones y que cuentan con los siguientes datos:
+
+| Computadora | Tiempo de un ciclo de reloj (ps) | CPI promedio|
+|--------------|--------------|--------------|
+| A  | 250 | 2.0 |
+| B  | 500 | 1.2 |
+
+a) ¿Qué computadora es más rápida?
+b) Según lo respondido anteriormente, ¿cuántas veces más rápido es una con respecto a otra?
