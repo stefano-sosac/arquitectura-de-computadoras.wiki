@@ -45,4 +45,8 @@ Es la métrica que permite evaluar la capacidad del procesador para ejecutar ope
 
 En donde, $N_{FP}$ es la cantidad de operaciones (instrucciones) en punto flotante y $T$ es el tiempo de ejecución. Actualmente, se suele hablar de GFLOPS o de TFLOPS. Esto debido a que los procesadores actuales ejecutan muchas operaciones por segundo.
 
+# Ejercicios de aplicación
+
+A continuación, se dará un conjunto de ejercicios relacionados a la explicación del tema.
+
 ## Ejercicio 1
