@@ -24,3 +24,5 @@ Idealmente, el tiempo de ejecución se puede hallar usando la siguiente ecuació
 
 
 Donde $I_t$ es el total de instrucciones de un programa, $CPI_p$ es el CPI promedio y $f$ la velocidad (Hz) del procesador.
+
+Más adelante, se mencionarán las limitaciones de reducir el cálculo a solo esta operación.
