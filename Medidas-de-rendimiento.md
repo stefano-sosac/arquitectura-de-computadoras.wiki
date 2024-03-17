@@ -9,6 +9,7 @@ Un oscilador de cristal crea una señal de reloj estable y periódica utilizada 
 # Ciclos por instrucción (CPI)
 Toda instrucción ejecutada por un computador toma una determinada cantidad de ciclos de reloj. La cantidad de ciclos dependerá del tipo de la arquitectura y del tipo de operación que se realice. 
 Una de las primeras alternativas para saber cuánto tiempo toma un programa es hallando la cantidad de ciclos por instrucción. Para programas que incluyen un conjunto amplio de instrucciones, se suele utilizar la métrica del CPI promedio. Este valor se calcula de la siguiente manera:
+
 <p align="center">
   <img src="https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/da78b47b-6af5-4c90-92ef-cad1168d99e0" width="400">
 </p>
@@ -18,11 +19,20 @@ En la ecuación, el $CPI_i$ es el CPI correspondiente a la instrucción i-ésima
 # Tiempo de ejecución
 
 Idealmente, el tiempo de ejecución se puede hallar usando la siguiente ecuación:
+
 <p align="center">
-  <img src="https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/9149ad70-cd19-4ae8-b942-b3e215b59daf" width="400">
+  <img src="https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/9f6917b4-af27-470a-bb4a-72d38f98c0b9" width="400">
+</p>
+
+Donde $I_t$ es el total de instrucciones de un programa, $CPI_p$ es el CPI promedio y $P$ es el periodo del ciclo del reloj (o la inversa de la velocidad del procesador).
+
+Más adelante, se mencionarán las limitaciones de reducir el cálculo a solo esta operación.
+
+# Millions of instructions per second (MIPS)
+
+Es otro indicador para evaluar el rendimiento del procesador. Esta basado en la cantidad de instrucciones ejecutadas en un segundo. La fórmula es la siguiente:
+<p align="center">
+  <img src="https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/b24664fb-f9eb-40e2-a0f6-958bbd5b2807" width="400">
 </p>
 
 
-Donde $I_t$ es el total de instrucciones de un programa, $CPI_p$ es el CPI promedio y $f$ la velocidad (Hz) del procesador.
-
-Más adelante, se mencionarán las limitaciones de reducir el cálculo a solo esta operación.
