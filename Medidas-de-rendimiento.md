@@ -88,3 +88,17 @@ a) Calcular el tiempo de ejecución del programa "A"
 b) Calcular los MIPS del procesador ejecutando el programa "A"
 
 c) Se decide probar otro procesador de la misma familia pero que no cuenta con la instrucción STI, por lo que cuando se requiere realizar esta operación ([Mem] ← Cte) se debe utilizar otra u otras instrucciones. ¿En qué computadora se ejecutará más rápido el programa A y por cuánto?
+
+## Ejercicio 4
+
+Un procesador opera a 2GHz. El programa P1 tiene instrucciones en punto flotante (FP), con enteros (INT), de carga (load) y almacenamiento (store) (L/S) y de saltos condicionales (Branch). La distribución específica de la cantidad de instrucciones y sus respectivos CPI se encuentra en la siguiente tabla:
+|    | FP        | Int        | L/S       | Branch    | CPI(FP) | CPI(INT) | CPI(L/S) | CPI(Branch) |
+|----|-----------|------------|-----------|-----------|---------|----------|----------|-------------|
+| P1 | 560x10^6  | 2000x10^6  | 1280x10^6 | 256x10^6  | 1       | 1        | 4        | 2           |
+
+Se le pide:
+
+a) ¿Cuánto debería mejorar/cambiar el CPI de las instrucciones de FP si queremos que el programa se ejecute en la mitad del tiempo original?
+
+b) Si los CPI de las instrucciones INT y FP se reducen en 40% y el CPI de L/S y Branch se reduce en un 30%, ¿en cuánto mejora el tiempo de ejecución?
+
