@@ -1,5 +1,3 @@
-## Memoria Dinámica en C
-
 La memoria dinámica se refiere a la asignación de memoria en tiempo de ejecución, utilizando el montón (heap). Esto permite a los programas administrar la memoria que necesitan durante la ejecución y es fundamental para la creación de estructuras de datos dinámicas como listas enlazadas y árboles.
 
 ### Funciones de Manejo de Memoria Dinámica
