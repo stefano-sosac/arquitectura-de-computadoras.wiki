@@ -91,7 +91,7 @@ Ejemplo: *chmod 600 ejemplo*. Esto significa que el grupo de usuarios tiene perm
 |                 | w  | (writing) escritura    |
 |                 | x  | (execution) ejecución  |
 
-*chown: permite cambiar el usuario o grupo propietarios de un determinado archivo. El uso más directo para asignar la propiedad de un archivo a un usuario es: `chown usuario archivo`. Si además del usuario, se desea también modificar el grupo propietario del archivo, se emplea: `chown usuario:grupo archivo`
+- **chmod**: permite cambiar el usuario o grupo propietarios de un determinado archivo. El uso más directo para asignar la propiedad de un archivo a un usuario es: `chown usuario archivo`. Si además del usuario, se desea también modificar el grupo propietario del archivo, se emplea: `chown usuario:grupo archivo`
 
 *mv: Permite renombrar archivos o mover archivos entre directorios.
   1. `mv archivo_a_renombrar nuevo_nombre`
