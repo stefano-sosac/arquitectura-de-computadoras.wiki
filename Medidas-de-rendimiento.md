@@ -60,3 +60,11 @@ Se requiere hacer una comparación entre la computadora A y B. Se sabe que ambas
 a) ¿Qué computadora es más rápida?
 
 b) Según lo respondido anteriormente, ¿cuántas veces más rápido es una con respecto a otra?
+
+## Ejercicio 2
+
+Se tiene 4 procesadores que van a ejecutar el mismo set de instrucciones. Se pide elegir cuál es el mejor escenario. Justificar su respuesta en función al cálculo de las métricas de rendimiento.  
+- Procesador 1: 1.0 GHz, 1.2 CPI promedio. 
+- Procesador 2: 1.5 GHz, 1.2 CPI promedio.   
+- Procesador 3: 2.0 GHz, 2.0 CPI promedio. 
+- Procesador 4: 2.2 GHz, 2.0 CPI promedio.
