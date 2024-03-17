@@ -1,6 +1,6 @@
 # Curso de Arquitectura de Computadoras
 
-Bienvenidos al curso. El material desarrollado en esta Wiki incluye todos los conceptos teóricos del curso y debe estudiarse previo a las sesiones de laboratorio programadas en el semestre académico. Se recomienda revisar constantemente el contenido ya que las páginas presentadas se encuentran en constante revisión, actualización y mejora. 
+Bienvenidos al curso de Arquitectura de Computadoras. El material desarrollado en esta Wiki incluye todos los conceptos teóricos del curso y debe estudiarse previo a las sesiones de laboratorio programadas en el semestre académico. Se recomienda revisar constantemente el contenido ya que las páginas presentadas se encuentran en constante revisión, actualización y mejora. 
 
 
 # Temario
