@@ -101,4 +101,6 @@ Ejemplo: *chmod 600 ejemplo*. Esto significa que el grupo de usuarios tiene perm
 
 Finalmente, siempre será posible observar todas las funciones de un comando utilizando el comando help. Para ello debe colocar el comando, dejar un espacio, colocar dos guiones y la palabra help. Ejemplo: `cat --help`.
 
+
+
 [^1]:Software que se encarga de administrar y organizar el contenido de archivos en el sistema operativo.
