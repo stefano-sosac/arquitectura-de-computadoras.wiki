@@ -17,10 +17,6 @@
 
 # Punto Flotante
 
-Los primeros CPU (8086/8088) no podían ejecutar operaciones en punto flotante por sí mismos, y para poder hacerlo hacían uso de un coprocesador externo llamado 8087. Cuando un procesador no disponía del 8087 podía desarrollar operaciones en punto flotante mediante el _software_. Esta disposición se mantuvo hasta que llegó la familia 486, y el coprocesador se integró al procesador. El 8087 manejaba un conjunto de instrucciones que manipulaban una pila de registros de 80 bits. Estas instrucciones aún forman parte de los CPU actuales; sin embargo, ahora existe un nuevo conjunto de instrucciones más eficiente llamado SSE (_Streaming SIMD Extensions_) que permite ejecutar operaciones en punto flotante con 16 registros dedicados.
-
-Si el lector revisa los manuales Intel-64 o IA-32, se encontrará con instrucciones como `fadd`, y con registros como `ST(0), ST(1), ST(2), ...` Estos elementos son del coprocesador matemático; sin embargo, la presente guía se enfocará en presentar los elementos de trabajo, instrucciones y registros, relacionados con la unidad SIMD (_Single Instruction Multiple Data_) del procesador. [↑](#contenidos)
-
 ## Valores en Punto Flotante
 
 Los valores numéricos en punto flotante se pueden representar en precisión **simple** (32 bits) o en precisión **doble** (64 bits). En C, las variables con precisión simple son declaradas como `float` y las variables con precisión doble son declaradas como `double`. 
@@ -110,6 +106,12 @@ El formato de precisión doble amplía la precisión utilizando 64 bits, tambié
 - **Fracción (52 bits)**: Representa la parte significativa de la mantisa, con la misma normalización (1.f).
 
 Estas estructuras permiten una amplia gama de números a representar, desde muy pequeños hasta muy grandes, manteniendo la precisión y eficiencia en cálculos numéricos.
+
+Los primeros CPU (8086/8088) no podían ejecutar operaciones en punto flotante por sí mismos, y para poder hacerlo hacían uso de un coprocesador externo llamado 8087. Cuando un procesador no disponía del 8087 podía desarrollar operaciones en punto flotante mediante el _software_. Esta disposición se mantuvo hasta que llegó la familia 486, y el coprocesador se integró al procesador. El 8087 manejaba un conjunto de instrucciones que manipulaban una pila de registros de 80 bits. Estas instrucciones aún forman parte de los CPU actuales; sin embargo, ahora existe un nuevo conjunto de instrucciones más eficiente llamado SSE (_Streaming SIMD Extensions_) que permite ejecutar operaciones en punto flotante con 16 registros dedicados.
+
+Si el lector revisa los manuales Intel-64 o IA-32, se encontrará con instrucciones como `fadd`, y con registros como `ST(0), ST(1), ST(2), ...` Estos elementos son del coprocesador matemático; sin embargo, la presente guía se enfocará en presentar los elementos de trabajo, instrucciones y registros, relacionados con la unidad SIMD (_Single Instruction Multiple Data_) del procesador. [↑](#contenidos)
+
+
 
 
 
