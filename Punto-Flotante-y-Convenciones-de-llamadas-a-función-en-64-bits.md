@@ -33,7 +33,11 @@ La representación de estos números se basa en estandares para indicar la distr
 
 # IEEE 754 Formatos de Punto Flotante
 
-IEEE 754 define varios formatos de punto flotante, siendo los más comunes los de precisión simple y doble. La representación de un número en punto flotante según el estándar IEEE 754 se compone de tres partes principales: el signo, el exponente y la mantisa (o fracción).
+IEEE 754 define varios formatos de punto flotante, siendo los más comunes los de precisión simple y doble. La representación de un número en punto flotante según el estándar IEEE 754 se compone de tres partes principales: el signo, el exponente y la mantisa (o fracción). La representación completa de un número en punto flotante es la siguiente:
+
+$$
+(-1)^{\text{Signo}} \times 1.\text{Mantisa} \times 2^{\text{Exponente real}}
+$$
 
 ## Signo (1 bit)
 El bit de signo indica si el número es positivo o negativo.
@@ -60,11 +64,7 @@ La mantisa, también conocida como fracción, contiene los dígitos significativ
 
 Para un número normalizado, el bit implícito (el dígito más significativo de la mantisa) es siempre `1`.
 
-La representación completa de un número en punto flotante es la siguiente:
 
-$$
-(-1)^{\text{Signo}} \times 1.\text{Mantisa} \times 2^{\text{Exponente real}}
-$$
 
 ## Ejemplo
 
