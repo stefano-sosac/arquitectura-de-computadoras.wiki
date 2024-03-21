@@ -1,20 +1,3 @@
-# Contenidos
-* ## [Punto Flotante](#punto-flotante-1)
-    * [Valores en Punto Flotante](#valores-en-punto-flotante)
-    * [Registros en Punto Flotante](#registros-de-punto-flotante)
-* ## [Instrucciones de Punto Flotante](#instrucciones-de-punto-flotante-1)
-    * [Instrucciones de transferencia de datos escalares](#instruciones-de-transferencia-de-datos-escalares)
-    * [Instrucciones de conversión](#instruciones-de-conversión)
-    * [Instrucciones Aritméticas de Punto Flotante](#instruciones-aritméticas-de-punto-flotante)
-    * [Instrucciones de control de Punto Flotante](#instruciones-de-control-de-punto-flotante)
-* ## [Convenciones de llamada a función](#convenciones-de-llamada-a-función-1)
-    * [Transmisión de argumentos](#transmisión-de-argumentos)
-    * [Paso de parámetros](#paso-de-parámetros)
-    * [_Caller_ y _Callee_](#caller-y-callee)
-* ## [Ejemplos](#ejemplos-1)
-    * [Producto interno](#producto-interno)
-    * [Norma-2](#norma-2)
-
 # Punto Flotante
 
 ## Valores en Punto Flotante
