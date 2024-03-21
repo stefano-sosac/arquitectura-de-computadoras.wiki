@@ -31,8 +31,87 @@ Los valores numéricos en punto flotante se pueden representar en precisión **s
     float *c    // c es un puntero a una variable float
     double *d   // d es un puntero a una variable double
 ```
-
 Se recomienda que haga una prueba para arreglos. [↑](#contenidos)
+
+La representación de estos números se basa en estandares para indicar la distribución de la parte entera y la parte decimal. El formato que ha ganado mayor popularidad el estandar IEEE 754.
+
+# IEEE 754 Formatos de Punto Flotante
+
+IEEE 754 define varios formatos de punto flotante, siendo los más comunes los de precisión simple y doble. La representación de un número en punto flotante según el estándar IEEE 754 se compone de tres partes principales: el signo, el exponente y la mantisa (o fracción).
+
+## Signo (1 bit)
+El bit de signo indica si el número es positivo o negativo.
+- `0` para positivo
+- `1` para negativo
+
+## Exponente
+El exponente se utiliza para representar el rango del número y se almacena en forma sesgada.
+
+- Para precisión simple (32 bits), el sesgo es de 127.
+- Para precisión doble (64 bits), el sesgo es de 1023.
+
+La ecuación para obtener el exponente real es:
+
+$$
+\text{Exponente real} = \text{Exponente almacenado} - \text{Sesgo}
+$$
+
+## Mantisa (Fracción)
+La mantisa, también conocida como fracción, contiene los dígitos significativos del número.
+
+- En precisión simple, hay 23 bits de mantisa.
+- En precisión doble, hay 52 bits de mantisa.
+
+Para un número normalizado, el bit implícito (el dígito más significativo de la mantisa) es siempre `1`.
+
+La representación completa de un número en punto flotante es la siguiente:
+
+$$
+(-1)^{\text{Signo}} \times 1.\text{Mantisa} \times 2^{\text{Exponente real}}
+$$
+
+## Ejemplo
+
+Tomemos el número en precisión simple con el siguiente bit de signo, exponente y mantisa:
+
+- Signo: `0`
+- Exponente almacenado: `10000001` (binario) o `129` (decimal)
+- Mantisa: `10100000000000000000000` (binario)
+
+Primero, convertimos el exponente almacenado a decimal y le restamos el sesgo para obtener el exponente real:
+
+$$
+\text{Exponente real} = 129 - 127 = 2
+$$
+
+Entonces, aplicamos la fórmula para obtener el valor del número:
+
+$$
+(-1)^0 \times 1.10100000000000000000000 \times 2^2
+$$
+
+Esto resulta en el número decimal `5.25`.
+
+## Precisión Simple (32 bits)
+
+El formato de precisión simple utiliza 32 bits divididos en 3 secciones: signo, exponente y fracción (mantisa).
+
+
+- **Signo (1 bit)**: 0 para positivo, 1 para negativo.
+- **Exponente (8 bits)**: Se almacena con un sesgo de 127.
+- **Fracción (23 bits)**: Representa la parte significativa de la mantisa, normalizada (1.f).
+
+## Precisión Doble (64 bits)
+
+El formato de precisión doble amplía la precisión utilizando 64 bits, también divididos en signo, exponente y fracción.
+
+- **Signo (1 bit)**: Al igual que en precisión simple, 0 es positivo y 1 es negativo.
+- **Exponente (11 bits)**: Se almacena con un sesgo de 1023.
+- **Fracción (52 bits)**: Representa la parte significativa de la mantisa, con la misma normalización (1.f).
+
+Estas estructuras permiten una amplia gama de números a representar, desde muy pequeños hasta muy grandes, manteniendo la precisión y eficiencia en cálculos numéricos.
+
+
 
 ## Registros de Punto Flotante
 
