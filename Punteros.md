@@ -33,8 +33,37 @@ int main() {
 
 ```
 
+# Puntero a puntero
+Un puntero a puntero es una variable que almacena la dirección de memoria de otro puntero. Se utiliza ** para declarar un puntero a puntero.
+```c
+
+int var = 5;
+int *ptr = &var;
+int **pptr = &ptr;
+```
+
+# Puntero y funciones
+
+Los punteros pueden ser útiles para devolver múltiples valores de una función y para modificar los argumentos pasados a una función.
+```c
+
+void sumaYResta(int a, int b, int *suma, int *resta) {
+    *suma = a + b;
+    *resta = a - b;
+}
+
+int main() {
+    int s, r;
+    sumaYResta(5, 3, &s, &r);
+    printf("Suma: %d, Resta: %d", s, r);
+    return 0;
+}
+```
+
+
 # Ejercicios
-A continuación, se presenta una lista de ejercicios
+A continuación, se le invita a resolver la siguiente lista de ejercicios para un manejo apropiado de punteros.
+
 
 ##Ejercicio 1
 Escribir una función en C que intercambie los valores de dos variables enteras utilizando punteros.
