@@ -1,4 +1,4 @@
-Nota: Antes de leer este capítulo, se recomienda revisar los capítulos de [Link](Arreglos) y [Link](Punteros).
+Nota: Antes de leer este capítulo, se recomienda revisar los capítulos de [Arreglos](Arreglos) y [Punteros](Punteros).
 
 La memoria dinámica se refiere a la asignación de memoria en tiempo de ejecución, utilizando el montón (heap). Esto permite a los programas administrar la memoria que necesitan durante la ejecución y es fundamental para la creación de estructuras de datos dinámicas como listas enlazadas y árboles.
 
