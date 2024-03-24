@@ -65,16 +65,16 @@ int main() {
 A continuación, se le invita a resolver la siguiente lista de ejercicios para un manejo apropiado de punteros.
 
 
-##Ejercicio 1
+## Ejercicio 1
 Escribir una función en C que intercambie los valores de dos variables enteras utilizando punteros.
 
-##Ejercicio 2
+## Ejercicio 2
 Crear una función que invierta un arreglo de enteros. La función debe aceptar dos argumentos, el arreglo y su tamaño, y debes usar punteros para acceder y modificar el arreglo.
 
-##Ejercicio 3
+## Ejercicio 3
 Crear una función que calcule la suma de los elementos de un arreglo de enteros. La función debe aceptar el arreglo y su tamaño como argumentos, utilizando punteros para iterar a través del arreglo.
 
-##Ejercicio 4
+## Ejercicio 4
 Desarrollar una función que encuentre el valor máximo en un arreglo de enteros. La función debe devolver el valor máximo utilizando el concepto de punteros para acceder a los elementos del arreglo.
 
 
