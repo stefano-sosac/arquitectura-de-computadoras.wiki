@@ -1,3 +1,5 @@
+Nota: Antes de leer este capítulo, se recomienda revisar los capítulos de Arreglos y Punteros.
+
 La memoria dinámica se refiere a la asignación de memoria en tiempo de ejecución, utilizando el montón (heap). Esto permite a los programas administrar la memoria que necesitan durante la ejecución y es fundamental para la creación de estructuras de datos dinámicas como listas enlazadas y árboles.
 
 ### Funciones de Manejo de Memoria Dinámica
@@ -59,3 +61,29 @@ int main() {
     return 0;
 }
 ```
+# Ejercicios
+A continuación, se le invita a resolver la siguiente lista de ejercicios.
+
+## Ejercicio 1
+
+Implementar un programa que llene un espacio de memoria dinámico con las letras mayúsculas del alfabeto. Luego debe imprimirlas en la salida estándar en una misma línea.
+
+## Ejercicio 2
+
+Implementar un programa que calcule la longitud de una cadena de texto. Para validar el resultado de su operación puede emplear la función **strlen** de la librería **string.h**
+
+## Ejercicio 3
+
+Implemente un programa que haga lo siguiente:
+* Tenga una cadena de texto.
+* Revierta la cadena de texto y la almacene en memoria dinámica.
+* Compare ambas cadenas de texto y diga si la cadena original es palíndroma.
+
+## Ejercicio 4
+Implementar un programa que divida una cadena de texto en dos cadenas. El índice en el cual se realiza la división será ingresado por línea de comandos, y el programa deberá mostrar las dos cadenas en las que se ha dividido la cadena original.
+
+Ejemplo:
+
+* Cadena: "Hola mundo", Índice: 4
+    * Primera cadena: "Hola "
+    * Segunda cadena: "mundo"
