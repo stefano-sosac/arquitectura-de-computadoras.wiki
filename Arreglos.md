@@ -26,8 +26,8 @@ for (int i = 0; i < 5; i++) {
 ```
 
 
-
 # Ejercicios
+A continuación, se le invita a resolver la siguiente lista de ejercicios para un manejo apropiado de arreglos.
 ## Ejercicio 1
 Se pidió a cien estudiantes que calificaran la calidad de la comida en la cafetería en una escala del 0 al 4 (0 significa horrible y 4 significa excelente). Coloque las respuestas en un arreglo de enteros y muestre los resultados de la encuesta.
 
