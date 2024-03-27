@@ -1,8 +1,8 @@
 Nota: Para este capítulo, debe tener en claro los conceptos de [Lenguaje Ensamblador](Lenguaje-ensamblador),[Punto Flotante](Punto-Flotante) y [Convención de llamadas a función en 64 bits](Convenciones-de-llamadas-a-función-en-64-bits)
 
-Los códigos en C son compilados a través de GCC. Este compilador nos permite generar diferentes niveles de optimización a tarvés de las banderas de optimización. En este capítulo, incluiremos algunas banderas que podrían ser de interés del lector; sin embargo, la lista completa las puede encontrar [aquí](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html).
+Los códigos en C son compilados a través de GCC. Este compilador nos permite generar diferentes niveles de optimización a tarvés de las banderas de optimización. En este capítulo, incluiremos algunas banderas que podrían ser de interés del lector; sin embargo, si es de su interés, puede encontrar la lista completa de optimizadores [aquí](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html).
 
-Analizemos el siguiente código:
+Analizemos el código en C que tiene por nombre mul_esc_vec.c:
 
 ```c
 void int_sum(int *a, int b, int *c, int N){
@@ -12,3 +12,10 @@ void int_sum(int *a, int b, int *c, int N){
     }    
 }
 ```
+En el código presentado, se tienen 4 argumentos de entrada. Por [convención de llamadas](Convenciones-de-llamadas-a-función-en-64-bits), se sabe que el valor del puntero de a será enviado al registro rdi, el valor de b a rsi, el valor del puntero de c a rdx y el valor de N a rcx. Además, se sabe que la función de código es multiplicar todos los elementos del arreglo a por el valor de b y almacenarlo en el arreglo c. Si bien, esta función por si sola, no tiene ninguna acción si es que no es invocada, sí es posible generar su descomposición en lenguaje ensamblador. Una vez creada la función en un archivo en c, es de interés crear el archivo que permita un desensamblaje de la función. Para ello, se escogerá la bandera de optimización `-Os` ya que es la que genera menos espacio en términos de código. La línea de ejecución para realizarlo es el siguiente:
+```bash
+gcc -Os -c mul_esc_vec.c -o mul_esc_vec.o
+```
+Es importante recalcar que GCC tiene la capacidad de no solo generar archivos ejecutables sino también archivos `object file`. Es por ese motivo que se agrega el flag `c`
+
+
