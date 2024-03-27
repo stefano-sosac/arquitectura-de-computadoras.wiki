@@ -16,6 +16,14 @@ En el código presentado, se tienen 4 argumentos de entrada. Por [convención de
 ```bash
 gcc -Os -c mul_esc_vec.c -o mul_esc_vec.o
 ```
-Es importante recalcar que GCC tiene la capacidad de no solo generar archivos ejecutables sino también archivos `object file`. Es por ese motivo que se agrega el flag `c`
+Es importante recalcar que GCC tiene la capacidad de no solo generar archivos ejecutables sino también archivos `object file`. Es por ese motivo que se agrega el flag `-c`
 
+Posteriormenete, se utilizará la función `objdump` para ver las instrucciones asociadas al `object file` considerando las siguientes opciones y banderas:
 
+*   `-M intel` para que use sintaxis de intel
+*   `-j .text` para que solo muestre el segmento de código
+*   `-D` para que muestre el disassembly
+
+```bash
+objdump -M intel -j .text -D mul_esc_vec.o
+```
