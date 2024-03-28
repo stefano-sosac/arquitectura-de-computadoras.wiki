@@ -49,6 +49,8 @@ Para analizar este ejemplo, se detallará línea por línea las acciones tomadas
 * Línea 0x0 (endbr64): es una medida de seguridad en sistemas de 64 bits, parte de Intel Control-flow Enforcement Technology (CET), que previene ataques manipulando el flujo de control del programa. Actúa como un marcador para transiciones de control de flujo indirecto, asegurando que los saltos se realicen solo a puntos autorizados, ayudando a mitigar vulnerabilidades y ataques de explotación. 
 
 * Línea 0x4 (xor eax, eax): eax = eax xor eax = 0
-A partir de este punto, es importante relacionar el código con la [convención de llamadas](Convenciones-de-llamadas-a-función-en-64-bits). En nuestro ejemplo, se establece que el valor del puntero a se almacena en el registro rdi, el valor de b en rsi, el valor del puntero c en rdx y el valor de N en rcx.
+A partir de este punto, es importante relacionar el código con la [convención de llamadas](Convenciones-de-llamadas-a-función-en-64-bits). En nuestro ejemplo, se establece que el valor del puntero `a` se almacena en el registro `rdi`, el valor de `b` en `rsi`, el valor del puntero `c` en `rdx` y el valor de `N` en `rcx`.
 * Línea 0x8 (jle 1b): Jump lower or equal. Saltará a la dirección 0x1b si es que ecx (que contiene el valor de N) es menor o igual que eax (que contiene 0)
-  
+* Línea 0xa (mov r8d,DWORD PTR [rdi+rax*4]): En caso el contador de programa se encuentre en esta línea, se buscarán los 4 bytes que hay desde la dirección de memoria [rdi+4*rax]. Recordar que rdi contiene el puntero a `a`; por tanto, esta instrucción busca mover los valores del arreglo `a` al registro de 4 bytes r8d conforme rax aumente su valor de uno en uno.
+
+* Línea 0xe (imul r8d,esi): Dado que r8d contiene un elemento del arreglo a y esi el valor de b, esta instrucción simplemente realiza la multiplicación entre los elementos. Es importante aclarar que si bien la convención de llamadas menciona que rsi tiene el valor de `b`, esta variable fue declarada como entera (4 bytes)
