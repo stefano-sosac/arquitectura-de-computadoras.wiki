@@ -1,8 +1,9 @@
 Nota: Para este capítulo, debe tener en claro los conceptos de [Lenguaje Ensamblador](Lenguaje-ensamblador), [Punto Flotante](Punto-Flotante) y [Convención de llamadas a función en 64 bits](Convenciones-de-llamadas-a-función-en-64-bits)
-
+# Banderas de optimización en GCC
 Los códigos en C son compilados a través de GCC. Este compilador nos permite generar diferentes niveles de optimización a tarvés de las banderas de optimización. En este capítulo, incluiremos algunas banderas que podrían ser de interés del lector; sin embargo, si es de su interés, puede encontrar la lista completa de optimizadores [aquí](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html).
 
-Analizemos el código en C que tiene por nombre mul_esc_vec.c:
+# Ejemplo de análisis
+Para esta sección, analizaremos directamente un ejemplo en C que tiene por nombre mul_esc_vec.c:
 
 ```c
 void int_sum(int *a, int b, int *c, int N){
@@ -123,3 +124,9 @@ Por tanto, esta línea cumplirá el salto cuando ECX (que contiene el valor de `
 * Línea 0x22 (jne f): Retorna a la posición Línea 0xf hasta que rax es igual a rcx (que contiene el valor de `N`)
 
 * Línea 0x24 (ret): Explicado en el ejemplo anterior.
+
+Como se observa, ambos códigos cumplen el mismo objetivo; sin embargo, lo hacen a través de algunas variaciones tanto en instrucciones como en sus argumentos de entrada. Esta comparativa permite entender mejor cómo GCC puede dar diferentes compilaciones. Esto permite hallar qué opción genera un mayor número de instrucciones así como su espacio en memoria principal.
+
+# Ejercicios
+
+## Ejercicio 1:
