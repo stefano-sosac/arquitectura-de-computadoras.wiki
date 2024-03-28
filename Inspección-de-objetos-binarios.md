@@ -12,7 +12,7 @@ void int_sum(int *a, int b, int *c, int N){
     }    
 }
 ```
-En el código presentado, se tienen 4 argumentos de entrada. Por [convención de llamadas](Convenciones-de-llamadas-a-función-en-64-bits), se sabe que el valor del puntero de a será enviado al registro rdi, el valor de b a rsi, el valor del puntero de c a rdx y el valor de N a rcx. Además, se sabe que la función de código es multiplicar todos los elementos del arreglo a por el valor de b y almacenarlo en el arreglo c. Si bien, esta función por si sola, no tiene ninguna acción si es que no es invocada, sí es posible generar su descomposición en lenguaje ensamblador. Una vez creada la función en un archivo en c, es de interés crear el archivo que permita un desensamblaje de la función. Para ello, se escogerá la bandera de optimización `-Os` ya que es la que genera menos espacio en términos de código. La línea de ejecución para realizarlo es el siguiente:
+En el código proporcionado, se especifican cuatro argumentos de entrada. Siguiendo las [convención de llamadas](Convenciones-de-llamadas-a-función-en-64-bits),se establece que el valor del puntero a se pasa al registro rdi, el valor de b a rsi, el valor del puntero c a rdx y el valor de N a rcx. Se entiende que el propósito de la función es multiplicar cada elemento del arreglo a por el valor de b y almacenar el resultado en el arreglo c. Aunque esta función, por sí misma, no realiza ninguna operación a menos que sea invocada, es posible proceder a su descomposición en lenguaje ensamblador. Tras definir la función en un archivo de C, surge el interés por crear un archivo que facilite su desensamblaje. Para este fin, se selecciona la bandera de optimización -Os, ya que produce el código más compacto. El comando para llevar a cabo esta operación es el siguiente:
 ```bash
 gcc -Os -c mul_esc_vec.c -o mul_esc_vec.o
 ```
@@ -27,7 +27,7 @@ Posteriormenete, se utilizará la función `objdump` para ver las instrucciones 
 ```bash
 objdump -M intel -j .text -D mul_esc_vec.o
 ```
-El resultado de dicho código será el siguiente:
+El resultado será el siguiente:
 ```text
 Disassembly of section .text:
 
@@ -44,3 +44,4 @@ Disassembly of section .text:
   1b:	c3                   	ret
 ```
 
+Para analizar este ejemplo, es importante relacionar con lo previamente descrito en la convención de llamados. En nuestro ejemplo, se observa que
