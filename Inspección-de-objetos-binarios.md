@@ -12,7 +12,7 @@ void int_sum(int *a, int b, int *c, int N){
     }    
 }
 ```
-En el código proporcionado, se especifican cuatro argumentos de entrada. El propósito de la función es multiplicar cada elemento del arreglo a por el valor de b y almacenar el resultado en el arreglo c. Aunque esta función, por sí misma, no realiza ninguna operación a menos que sea invocada, es posible proceder a su descomposición en lenguaje ensamblador. Tras definir la función en un archivo de C, surge el interés por crear un archivo que facilite su desensamblaje. Para este fin, se selecciona la bandera de optimización -Os, ya que produce el código más compacto. El comando para llevar a cabo esta operación es el siguiente:
+En el código proporcionado, se especifican cuatro argumentos de entrada. El propósito de la función es multiplicar cada elemento del arreglo a por el valor de b y almacenar el resultado en el arreglo c. Aunque esta función, por sí misma, no realiza ninguna operación a menos que sea invocada, es posible proceder a su descomposición en lenguaje ensamblador. Tras definir la función en un archivo de C, surge el interés por crear un archivo que facilite su desensamblaje. Para este fin, se selecciona la bandera de optimización `-Os`, ya que produce el código más compacto. El comando para llevar a cabo esta operación es el siguiente:
 ```bash
 gcc -Os -c mul_esc_vec.c -o mul_esc_vec.o
 ```
@@ -68,3 +68,9 @@ A partir de este punto, es importante relacionar el código con la [convención 
 Aclaraciones:
 * En la línea 0x8, la instrucción completa dice `jle 1b <mul_esc_vec+0x1b>`. Lo que se encuentra entre < > implica el desplazamiento (offset) existente a partir de lo asignado por la etiqueta mul_esc_vec y su lugar en la RAM. Lo mismo para la línea 0x19.
 * Los números hexadecimales que se encuentran entre la línea del código y la instrucción (e.g f3 0f 1e fa para endbr64) son los opcode de cada instrucción.
+
+Para fines comparativos, se realizará la comparativa con el código generado por la bandera de optimización `-O1`
+```bash
+gcc -O1 -c mul_esc_vec.c -o mul_esc_vec.o
+objdump -M intel -j .text -D mul_esc_vec.o
+```
