@@ -168,6 +168,7 @@ float int_sum(float a, float *b, int N){
 }
 ```
 Se le pide:
+
 a) Desensamblar el código utilizando la bandera de optimización `-Os` y describir el resultado línea por línea 
 
 b) Desensamblar el código utilizando la bandera de optimización `-O3` y describir el resultado línea por línea 
