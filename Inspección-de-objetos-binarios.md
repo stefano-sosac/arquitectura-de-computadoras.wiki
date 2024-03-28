@@ -27,3 +27,20 @@ Posteriormenete, se utilizará la función `objdump` para ver las instrucciones 
 ```bash
 objdump -M intel -j .text -D mul_esc_vec.o
 ```
+
+```text
+Disassembly of section .text:
+
+0000000000000000 <int_sum>:
+   0:	f3 0f 1e fa          	endbr64 
+   4:	31 c0                	xor    eax,eax
+   6:	39 c1                	cmp    ecx,eax
+   8:	7e 11                	jle    1b <int_sum+0x1b>
+   a:	44 8b 04 87          	mov    r8d,DWORD PTR [rdi+rax*4]
+   e:	44 0f af c6          	imul   r8d,esi
+  12:	44 89 04 82          	mov    DWORD PTR [rdx+rax*4],r8d
+  16:	48 ff c0             	inc    rax
+  19:	eb eb                	jmp    6 <int_sum+0x6>
+  1b:	c3                   	ret
+```
+
