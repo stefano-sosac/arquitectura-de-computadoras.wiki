@@ -130,3 +130,42 @@ Como se observa, ambos códigos cumplen el mismo objetivo; sin embargo, lo hacen
 # Ejercicios
 
 ## Ejercicio 1:
+Se le brinda el siguiente código en lenguaje ensamblador:
+```text
+
+0000000000000000 <code>:
+   0:	f3 0f 1e fa          	endbr64 
+   4:	31 c0                	xor    eax,eax
+   6:	39 c6                	cmp    esi,eax
+   8:	7e 16                	jle    20 <code+0x20>
+   a:	f3 0f 2a d0          	cvtsi2ss xmm2,eax
+   e:	f3 0f 59 d0          	mulss  xmm2,xmm0
+  12:	f3 0f 58 d1          	addss  xmm2,xmm1
+  16:	f3 0f 11 14 87       	movss  DWORD PTR [rdi+rax*4],xmm2
+  1b:	48 ff c0             	inc    rax
+  1e:	eb e6                	jmp    6 <code+0x6>
+  20:	c3                   	ret 
+```
+Se le pide:
+a) Asumiendo que eax es 10, indicar cuál es el valor de xmm2 si se ejecuta la línea 0xa
+b) Asumiendo que xmm0 es 2 y xmm2 es 4, indicar cuál es el valor de xmm2 si se ejecuta la línea 0xe
+c) Indicar el equivalente en lenguaje c
+d) Indicar cuál es el prototipo de la función en c
+
+## Ejercicio 2:
+Se le brinda la siguiente función en c:
+```c
+float int_sum(float a, float *b, int N){
+    for (int i = 0; i<N; i++)
+    {
+        b[0] = b[0] + (b[i] + a);
+    }
+    return b[0];
+}
+```
+Se le pide:
+a) Desensamblar el código utilizando la bandera de optimización `-Os` y describir el resultado línea por línea 
+b) Desensamblar el código utilizando la bandera de optimización `-O3` y describir el resultado línea por línea 
+c) ¿Qué código contiene mayor cantidad de instrucciones para N = 8?
+d) ¿Qué código ocupa mayor cantidad de bytes para N = 8?
+ 
