@@ -50,7 +50,18 @@ Para analizar este ejemplo, se detallará línea por línea las acciones tomadas
 
 * Línea 0x4 (xor eax, eax): eax = eax xor eax = 0
 A partir de este punto, es importante relacionar el código con la [convención de llamadas](Convenciones-de-llamadas-a-función-en-64-bits). En nuestro ejemplo, se establece que el valor del puntero `a` se almacena en el registro `rdi`, el valor de `b` en `rsi`, el valor del puntero `c` en `rdx` y el valor de `N` en `rcx`.
+* Línea 0x6 (cmp ecx,eax): Se compara el valor de N con 0. Esto debido a que si no hay elementos en el arreglo simplemente se debe acabar el programa en la siguiente línea. De lo contrario, se procede a la iteración de ir elemento por elemento del arreglo `a` y multiplicarlo por la constance en `b` y almacenarlo en cada posición de `c`.
+
 * Línea 0x8 (jle 1b): Jump lower or equal. Saltará a la dirección 0x1b si es que ecx (que contiene el valor de N) es menor o igual que eax (que contiene 0)
 * Línea 0xa (mov r8d,DWORD PTR [rdi+rax*4]): En caso el contador de programa se encuentre en esta línea, se buscarán los 4 bytes que hay desde la dirección de memoria [rdi+4*rax]. Recordar que rdi contiene el puntero a `a`; por tanto, esta instrucción busca mover los valores del arreglo `a` al registro de 4 bytes r8d conforme rax aumente su valor de uno en uno.
 
-* Línea 0xe (imul r8d,esi): Dado que r8d contiene un elemento del arreglo a y esi el valor de b, esta instrucción simplemente realiza la multiplicación entre los elementos. Es importante aclarar que si bien la convención de llamadas menciona que rsi tiene el valor de `b`, esta variable fue declarada como entera (4 bytes)
+* Línea 0xe (imul r8d,esi): Dado que r8d contiene un elemento del arreglo a y esi el valor de b, esta instrucción simplemente realiza la multiplicación entre los elementos. Es importante aclarar que si bien la convención de llamadas menciona que rsi tiene el valor de `b`, esta variable fue declarada como entera (4 bytes) y, por tanto, entra exactamente en la parte menos significativa de rsi ( esi).
+
+* Línea 0x12 (mov DWORD PTR [rdx+rax*4],r8d): Esta instrucción migra el valor de la multiplicación previamente calculada en el espacio correspondiente que hace referencia al arreglo representado por `c`.
+
+* Línea 0x16 (inc rax): Incrementa el registro rax en 1. Esto debido a que en las líneas 0xa y 0x12 se tiene la operación 4*rax. La razón de ello es que al ser arreglos de enteros, la posición de memoria debe ir de 4 en 4 para tomar el valor de todos los bytes que hacen un elemento entero.
+
+* Línea 0x19 (jmp 6): La ejecución de esta instrucción implica un salto directo a la línea 6 la cual hace referencia a la comparación de eax y ecx en donde se busca evaluar si eax ya alcanzó el valor de N.
+
+* Línea 0x1b (ret): Implica el retorno a la función principal.
+
