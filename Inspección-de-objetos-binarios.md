@@ -44,7 +44,7 @@ Disassembly of section .text:
   1b:	c3                   	ret
 ```
 
-Para analizar este ejemplo, se detallará línea por línea las acciones tomadas por el procesador. 
+Para analizar este ejemplo, se detallará línea por línea las acciones tomadas por el procesador:
 
 * Línea 0x0 (endbr64): es una medida de seguridad en sistemas de 64 bits, parte de Intel Control-flow Enforcement Technology (CET), que previene ataques manipulando el flujo de control del programa. Actúa como un marcador para transiciones de control de flujo indirecto, asegurando que los saltos se realicen solo a puntos autorizados, ayudando a mitigar vulnerabilidades y ataques de explotación. 
 
@@ -68,6 +68,7 @@ A partir de este punto, es importante relacionar el código con la [convención 
 Aclaraciones:
 * En la línea 0x8, la instrucción completa dice `jle 1b <mul_esc_vec+0x1b>`. Lo que se encuentra entre < > implica el desplazamiento (offset) existente a partir de lo asignado por la etiqueta mul_esc_vec y su lugar en la RAM. Lo mismo para la línea 0x19.
 * Los números hexadecimales que se encuentran entre la línea del código y la instrucción (e.g f3 0f 1e fa para endbr64) son los opcode de cada instrucción.
+* En la línea 0x4, en teoría, el xor debería ser con rax debido que en el direccionamiento indirecto se utiliza rax; sin embargo, en este caso particular, esta operación afecta a todo el registro de 64 bits, según la documentación de Intel x86.
 
 Para fines comparativos, se realizará la comparativa con el código generado por la bandera de optimización `-O1`
 ```bash
@@ -80,7 +81,7 @@ Disassembly of section .text:
 0000000000000000 <mul_esc_vec>:
    0:	f3 0f 1e fa          	endbr64 
    4:	85 c9                	test   ecx,ecx
-   6:	7e 1c                	jle    24 <int_sum+0x24>
+   6:	7e 1c                	jle    24 <mul_esc_vec+0x24>
    8:	89 c9                	mov    ecx,ecx
    a:	b8 00 00 00 00       	mov    eax,0x0
    f:	41 89 f0             	mov    r8d,esi
@@ -88,6 +89,37 @@ Disassembly of section .text:
   17:	44 89 04 82          	mov    DWORD PTR [rdx+rax*4],r8d
   1b:	48 83 c0 01          	add    rax,0x1
   1f:	48 39 c8             	cmp    rax,rcx
-  22:	75 eb                	jne    f <int_sum+0xf>
+  22:	75 eb                	jne    f <mul_esc_vec+0xf>
   24:	c3                   	ret   
 ```
+
+Se procede de forma similar al ejemplo anterior:
+
+* Línea 0x0 (endbr64): Explicado en el ejemplo anterior.
+* Línea 0x4 (test ecx,ecx):  Esta instrucción realiza una operación AND bit a bit entre ECX y él mismo. Aunque el resultado de esta operación no se almacena, afecta a los flags de estado en el registro de flags. Específicamente:
+
+El Zero Flag (ZF) se establece si ECX es 0 (lo que significa que todos los bits en ECX son 0).
+El Sign Flag (SF) refleja el bit más significativo del resultado de la operación AND, que en este caso sería el bit más significativo de ECX mismo, ya que estamos haciendo AND con el mismo valor.
+* Línea 0x6 (jle 24): Esta instrucción ha sido utilizada previamente con el comando CMP. Típicamente, todos los saltos se utilizan de forma conjunta con instrucciones de comparación pero este caso es una de las excepciones. Todas las instrucciones de salto funcionan leyendo el registro de FLAGS. En este caso, El procesador realiza este salto si el resultado de la última operación aritmética o lógica cumplió alguna de estas condiciones:
+
+El ZF está establecido, lo que indicaría que el resultado fue igual a cero.
+El SF no coincide con el Overflow Flag (OF), indicando un resultado negativo en operaciones con signo.
+Por tanto, esta línea cumplirá el salto cuando ECX (que contiene el valor de `N`) tenga valor 0 o sea negativo.
+
+* Línea 0x8 (mov ecx,ecx): En particular, esta instrucción parece no ser de utilidad en el código. Esto podría ser parte de un **artefacto por el proceso de compilación** el cual no contribuye al desarrollo del código.
+
+* Línea 0xa (mov eax, 0x0): Asigna 0 a eax.
+
+* Línea 0xf (mov r8d,esi): Asigna el puntero de b al registro r8d
+
+* Línea 0x12 (imul r8d,DWORD PTR [rdi+rax*4]): Realiza la multiplicación con signo de los elementos de `a` con r8d y actualiza r8d con ese valor.
+
+* Línea 0x17 (mov DWORD PTR [rdx+rax*4],r8d): Lleva el valor de r8d como elemento al puntero `c`.
+
+* Línea 0x1b (add rax,0x1): Se incrementa en 1 el registro rax.
+
+* Línea 0x1f (cmp rax,rcx): Se compara si rax ya llegó a ser el valor de rcx (que contiene el valor de `N`)
+
+* Línea 0x22 (jne f): Retorna a la posición Línea 0xf hasta que rax es igual a rcx (que contiene el valor de `N`)
+
+* Línea 0x24 (ret): Explicado en el ejemplo anterior.
