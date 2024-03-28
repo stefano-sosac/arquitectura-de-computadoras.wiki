@@ -147,6 +147,7 @@ Se le brinda el siguiente código en lenguaje ensamblador:
   20:	c3                   	ret 
 ```
 Se le pide:
+
 a) Asumiendo que eax es 10, indicar cuál es el valor de xmm2 si se ejecuta la línea 0xa
 
 b) Asumiendo que xmm0 es 2 y xmm2 es 4, indicar cuál es el valor de xmm2 si se ejecuta la línea 0xe
