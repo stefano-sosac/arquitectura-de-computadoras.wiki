@@ -148,8 +148,11 @@ Se le brinda el siguiente código en lenguaje ensamblador:
 ```
 Se le pide:
 a) Asumiendo que eax es 10, indicar cuál es el valor de xmm2 si se ejecuta la línea 0xa
+
 b) Asumiendo que xmm0 es 2 y xmm2 es 4, indicar cuál es el valor de xmm2 si se ejecuta la línea 0xe
+
 c) Indicar el equivalente en lenguaje c
+
 d) Indicar cuál es el prototipo de la función en c
 
 ## Ejercicio 2:
@@ -165,7 +168,10 @@ float int_sum(float a, float *b, int N){
 ```
 Se le pide:
 a) Desensamblar el código utilizando la bandera de optimización `-Os` y describir el resultado línea por línea 
+
 b) Desensamblar el código utilizando la bandera de optimización `-O3` y describir el resultado línea por línea 
+
 c) ¿Qué código contiene mayor cantidad de instrucciones para N = 8?
+
 d) ¿Qué código ocupa mayor cantidad de bytes para N = 8?
  
