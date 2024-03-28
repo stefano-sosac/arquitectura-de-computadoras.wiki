@@ -27,7 +27,7 @@ Posteriormenete, se utilizará la función `objdump` para ver las instrucciones 
 ```bash
 objdump -M intel -j .text -D mul_esc_vec.o
 ```
-
+El resultado de dicho código será el siguiente:
 ```text
 Disassembly of section .text:
 
