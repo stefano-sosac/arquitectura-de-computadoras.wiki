@@ -31,7 +31,7 @@ El resultado será el siguiente:
 ```text
 Disassembly of section .text:
 
-0000000000000000 <int_sum>:
+0000000000000000 <mul_esc_vec>:
    0:	f3 0f 1e fa          	endbr64 
    4:	31 c0                	xor    eax,eax
    6:	39 c1                	cmp    ecx,eax
