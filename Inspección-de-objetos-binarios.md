@@ -35,12 +35,12 @@ Disassembly of section .text:
    0:	f3 0f 1e fa          	endbr64 
    4:	31 c0                	xor    eax,eax
    6:	39 c1                	cmp    ecx,eax
-   8:	7e 11                	jle    1b <int_sum+0x1b>
+   8:	7e 11                	jle    1b <mul_esc_vec+0x1b>
    a:	44 8b 04 87          	mov    r8d,DWORD PTR [rdi+rax*4]
    e:	44 0f af c6          	imul   r8d,esi
   12:	44 89 04 82          	mov    DWORD PTR [rdx+rax*4],r8d
   16:	48 ff c0             	inc    rax
-  19:	eb eb                	jmp    6 <int_sum+0x6>
+  19:	eb eb                	jmp    6 <mul_esc_vec+0x6>
   1b:	c3                   	ret
 ```
 
@@ -65,3 +65,6 @@ A partir de este punto, es importante relacionar el código con la [convención 
 
 * Línea 0x1b (ret): Implica el retorno a la función principal.
 
+Aclaraciones:
+* En la línea 0x8, la instrucción completa dice `jle 1b <mul_esc_vec+0x1b>`. Lo que se encuentra entre < > implica el desplazamiento (offset) existente a partir de lo asignado por la etiqueta mul_esc_vec y su lugar en la RAM. Lo mismo para la línea 0x19.
+* Los números hexadecimales que se encuentran entre la línea del código y la instrucción (e.g f3 0f 1e fa para endbr64) son los opcode de cada instrucción.
