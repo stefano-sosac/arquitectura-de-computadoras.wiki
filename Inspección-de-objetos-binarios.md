@@ -74,3 +74,20 @@ Para fines comparativos, se realizará la comparativa con el código generado po
 gcc -O1 -c mul_esc_vec.c -o mul_esc_vec.o
 objdump -M intel -j .text -D mul_esc_vec.o
 ```
+```text
+Disassembly of section .text:
+
+0000000000000000 <mul_esc_vec>:
+   0:	f3 0f 1e fa          	endbr64 
+   4:	85 c9                	test   ecx,ecx
+   6:	7e 1c                	jle    24 <int_sum+0x24>
+   8:	89 c9                	mov    ecx,ecx
+   a:	b8 00 00 00 00       	mov    eax,0x0
+   f:	41 89 f0             	mov    r8d,esi
+  12:	44 0f af 04 87       	imul   r8d,DWORD PTR [rdi+rax*4]
+  17:	44 89 04 82          	mov    DWORD PTR [rdx+rax*4],r8d
+  1b:	48 83 c0 01          	add    rax,0x1
+  1f:	48 39 c8             	cmp    rax,rcx
+  22:	75 eb                	jne    f <int_sum+0xf>
+  24:	c3                   	ret   
+```
