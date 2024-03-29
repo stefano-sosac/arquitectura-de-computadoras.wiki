@@ -176,4 +176,26 @@ b) Desensamblar el código utilizando la bandera de optimización `-O3` y descri
 c) ¿Qué código contiene mayor cantidad de instrucciones para N = 8?
 
 d) ¿Qué código ocupa mayor cantidad de bytes para N = 8?
- 
+
+## Ejercicio 3
+
+Se le brindan las siguientes funciones en C:
+```c
+int sumaFor(int N) {
+    int suma = 0;
+    for(int i = 1; i <= N; i++) {
+        suma += i;
+    }
+    return suma;
+}
+int sumaWhile(int N) {
+    int suma = 0;
+    int i = 1;
+    while(i <= N) {
+        suma += i;
+        i++;
+    }
+    return suma;
+}
+
+```
