@@ -188,6 +188,8 @@ int sumaFor(int N) {
     }
     return suma;
 }
+```
+```c
 int sumaWhile(int N) {
     int suma = 0;
     int i = 1;
@@ -197,5 +199,4 @@ int sumaWhile(int N) {
     }
     return suma;
 }
-
 ```
