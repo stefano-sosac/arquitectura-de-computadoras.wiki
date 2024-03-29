@@ -46,8 +46,24 @@ La mantisa, también conocida como fracción, contiene los dígitos significativ
 
 Para un número normalizado, el bit implícito (el dígito más significativo de la mantisa) es siempre `1`.
 
+## Precisión Simple (32 bits)
+
+El formato de precisión simple utiliza 32 bits divididos en 3 secciones: signo, exponente y fracción (mantisa).
 
 
+- **Signo (1 bit)**: 0 para positivo, 1 para negativo.
+- **Exponente (8 bits)**: Se almacena con un sesgo de 127.
+- **Fracción (23 bits)**: Representa la parte significativa de la mantisa, normalizada (1.f).
+
+## Precisión Doble (64 bits)
+
+El formato de precisión doble amplía la precisión utilizando 64 bits, también divididos en signo, exponente y fracción.
+
+- **Signo (1 bit)**: Al igual que en precisión simple, 0 es positivo y 1 es negativo.
+- **Exponente (11 bits)**: Se almacena con un sesgo de 1023.
+- **Fracción (52 bits)**: Representa la parte significativa de la mantisa, con la misma normalización (1.f).
+
+Estas estructuras permiten una amplia gama de números a representar, desde muy pequeños hasta muy grandes, manteniendo la precisión y eficiencia en cálculos numéricos.
 ## Ejemplo
 
 Tomemos el número en precisión simple con el siguiente bit de signo, exponente y mantisa:
@@ -70,26 +86,8 @@ $$
 
 Esto resulta en el número decimal `5.25`.
 
-## Precisión Simple (32 bits)
 
-El formato de precisión simple utiliza 32 bits divididos en 3 secciones: signo, exponente y fracción (mantisa).
-
-
-- **Signo (1 bit)**: 0 para positivo, 1 para negativo.
-- **Exponente (8 bits)**: Se almacena con un sesgo de 127.
-- **Fracción (23 bits)**: Representa la parte significativa de la mantisa, normalizada (1.f).
-
-## Precisión Doble (64 bits)
-
-El formato de precisión doble amplía la precisión utilizando 64 bits, también divididos en signo, exponente y fracción.
-
-- **Signo (1 bit)**: Al igual que en precisión simple, 0 es positivo y 1 es negativo.
-- **Exponente (11 bits)**: Se almacena con un sesgo de 1023.
-- **Fracción (52 bits)**: Representa la parte significativa de la mantisa, con la misma normalización (1.f).
-
-Estas estructuras permiten una amplia gama de números a representar, desde muy pequeños hasta muy grandes, manteniendo la precisión y eficiencia en cálculos numéricos.
-
-# Operaciones en punto flotante
+# Operaciones en punto flotante en el CPU
 
 Los primeros CPU (8086/8088) no podían ejecutar operaciones en punto flotante por sí mismos, y para poder hacerlo hacían uso de un coprocesador externo llamado 8087. Cuando un procesador no disponía del 8087 podía desarrollar operaciones en punto flotante mediante el _software_. Esta disposición se mantuvo hasta que llegó la familia 486, y el coprocesador se integró al procesador. El 8087 manejaba un conjunto de instrucciones que manipulaban una pila de registros de 80 bits. Estas instrucciones aún forman parte de los CPU actuales; sin embargo, ahora existe un nuevo conjunto de instrucciones más eficiente llamado SSE (_Streaming SIMD Extensions_) que permite ejecutar operaciones en punto flotante con 16 registros dedicados.
 
