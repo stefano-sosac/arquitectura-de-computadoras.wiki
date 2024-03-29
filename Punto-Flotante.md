@@ -10,7 +10,6 @@ Los valores numéricos en punto flotante se pueden representar en precisión **s
     float *c    // c es un puntero a una variable float
     double *d   // d es un puntero a una variable double
 ```
-Se recomienda que haga una prueba para arreglos. [↑](#contenidos)
 
 La representación de estos números se basa en estandares para indicar la distribución de la parte entera y la parte decimal. El formato que ha ganado mayor popularidad el estandar IEEE 754.
 
