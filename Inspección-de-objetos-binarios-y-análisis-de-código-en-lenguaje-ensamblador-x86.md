@@ -1,6 +1,6 @@
 Nota: Para este capítulo, debe tener en claro los conceptos de [Lenguaje Ensamblador](Lenguaje-ensamblador), [Punto Flotante](Punto-Flotante) y [Convención de llamadas a función en 64 bits](Convenciones-de-llamadas-a-función-en-64-bits)
 # Banderas de optimización en GCC
-Los códigos en C son compilados a través de GCC. Este compilador nos permite generar diferentes niveles de optimización a tarvés de las banderas de optimización. En este capítulo, incluiremos algunas banderas que podrían ser de interés del lector; sin embargo, si es de su interés, puede encontrar la lista completa de optimizadores [aquí](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html).
+Los códigos en C son compilados a través de GCC. Este compilador nos permite generar diferentes niveles de optimización a tarvés de las banderas de optimización. En este capítulo, incluiremos algunas banderas de optimización que servirán como ejemplo debido a que su desensamblaje suele ser más fácil de entender, sobretodo, si recién está iniciando en el mundo de x86-64. Si es de interés del lector, puede encontrar la lista completa de optimizadores [aquí](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html). Es importante recalcar que otros optimizadores podrían desensamblar códigos más complejos que incluyen el uso de la pila, uso de instrucciones SIMD, entre otros.
 
 # Ejemplo de análisis
 Para esta sección, analizaremos directamente un ejemplo en C. Se adjunta el código mul_esc_vec.c que tiene como función mul_esc_vec:
@@ -200,3 +200,8 @@ int sumaWhile(int N) {
     return suma;
 }
 ```
+Se le pide:
+
+a) Desensamblar ambas funciones utilizando el mismo optimizador para ambas y comparar los códigos resultantes.
+
+b) Comentar cuál de las optimizaciones es más apropiada para utilizar esta función. 
