@@ -1,21 +1,10 @@
-# Contenidos
-* ## [Unidad SIMD](#unidad-simd-1)
-* ## [Registros SIMD](#registros-simd-1)
-* ## [Instrucciones SIMD](#instrucciones-simd-1)
-    * [Intrucciones de transferencia para vectores de elementos en punto flotante](#instrucciones-de-transferencia-para-vectores-de-elementos-en-punto-flotante)
-    * [Instrucciones aritméticas para vectores de elementos en punto flotante](#instrucciones-aritméticas-para-vectores-de-elementos-en-punto-flotante)
-    * [Intrucciones de comparación para vectores de elementos en punto flotante](#intrucciones-de-comparación-para-vectores-de-elementos-en-punto-flotante)
-    * [Intrucciones para chocolatear vectores de elementos en punto flotante](#intrucciones-para-chocolatear-vectores-de-elementos-en-punto-flotante)
-    * [Intrucciones lógicas para vectores de elementos en punto flotante](#intrucciones-lógicas-para-vectores-de-elementos-en-punto-flotante)
-* ## [Ejemplo](#ejemplo-1)
-
 # Unidad SIMD
 
-En [otra](Punto-Flotante-y-Convenciones-de-llamadas-a-funci%C3%B3n-en-64-bits) guía se hizo un comentario breve de la unidad **SIMD** y del uso de los registros **XMM** para operaciones con números en punto flotante. En esta guía se presentará una extensión del conjunto de instrucciones SSE para operaciones vectoriales con números en punto flotante. [↑](#contenidos)
+Anteriormente, se hizo un comentario breve de la unidad **SIMD** y del uso de los registros **XMM** para operaciones con números en punto flotante. En esta guía se presentará una extensión del conjunto de instrucciones SSE para operaciones vectoriales con números en punto flotante. 
 
 # Registros SIMD
 
-Como ya se mencionó, hay un conjunto dedicado de registros, referidos como registros **XMM**, empleados para dar soporte a las instrucciones en punto flotante. Estos mismos registros dan soporte a las instrucciones en vectoriales y dependiendo del tipo de dato podrán almacenar una cantidad diferente de elementos. Por ejemplo, el registro **xmm0** por ser de 128 bits puede contener **4 floats**, o **2 doubles**. [↑](#contenidos)
+Como ya se mencionó, hay un conjunto dedicado de registros, referidos como registros **XMM**, empleados para dar soporte a las instrucciones en punto flotante. Estos mismos registros dan soporte a las instrucciones en vectoriales y dependiendo del tipo de dato podrán almacenar una cantidad diferente de elementos. Por ejemplo, el registro **xmm0** por ser de 128 bits puede contener **4 floats**, o **2 doubles**. 
 
 # Instrucciones SIMD
 
@@ -27,11 +16,11 @@ La presentación de las instrucciones para operaciones vectoriales será breve. 
 * Intrucciones para chocolatear vectores de elementos en punto flotante.
 * Intrucciones lógicas para vectores de elementos en punto flotante.
 
-Para una lista completa de las instrucciones se puede revisar el siguiente [enlace](https://www.felixcloutier.com/x86/index.html). Como observación se menciona que para hacer uso de estas instrucciones se recomienda que los datos en memoria tengan un alineamiento de 16 bits. [↑](#contenidos)
+Para una lista completa de las instrucciones se puede revisar el siguiente [enlace](https://www.felixcloutier.com/x86/index.html). Como observación se menciona que para hacer uso de estas instrucciones se recomienda que los datos en memoria tengan un alineamiento de 16 bits. 
 
 ## Instrucciones de transferencia para vectores de elementos en punto flotante
 
-Estas instrucciones permiten transferir múltiples datos de una posición de memoria a un registro, y de un registro a una posición de memoria y de un registro a otro registro. La cantidad de datos que se transfieren dependen del tipo de dato. [↑](#contenidos)
+Estas instrucciones permiten transferir múltiples datos de una posición de memoria a un registro, y de un registro a una posición de memoria y de un registro a otro registro. La cantidad de datos que se transfieren dependen del tipo de dato.
 
 ```asm
     movaps xmm0, [a]    ; mover 4 floats desde a al registro xmm0
@@ -41,7 +30,7 @@ Estas instrucciones permiten transferir múltiples datos de una posición de mem
 
 ## Instrucciones aritméticas para vectores de elementos en punto flotante
 
-Estas instrucciones permiten realizar las operaciones aritméticas básicas sobre múltiples datos. [↑](#contenidos)
+Estas instrucciones permiten realizar las operaciones aritméticas básicas sobre múltiples datos.
 
 ```asm
     movapd xmm0, [a]    ; mover 2 doubles desde a al registro xmm0
