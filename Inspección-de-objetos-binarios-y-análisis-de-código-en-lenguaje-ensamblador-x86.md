@@ -1,6 +1,6 @@
 Nota: Para este capítulo, debe tener en claro los conceptos de [Lenguaje Ensamblador](Lenguaje-ensamblador), [Punto Flotante](Punto-Flotante) y [Convención de llamadas a función en 64 bits](Convenciones-de-llamadas-a-función-en-64-bits)
 # Banderas de optimización en GCC
-Los códigos en C son compilados a través de GCC. Este compilador nos permite generar diferentes niveles de optimización a tarvés de las banderas de optimización. En este capítulo, incluiremos algunas banderas de optimización que servirán como ejemplo debido a que su desensamblaje suele ser más fácil de entender, sobretodo, si recién está iniciando en el mundo de x86-64. Si es de interés del lector, puede encontrar la lista completa de optimizadores [aquí](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html). Es importante recalcar que otros optimizadores podrían desensamblar códigos más complejos que incluyen el uso de la pila, uso de instrucciones SIMD, entre otros.
+Los códigos en C son compilados a través de GCC. Este compilador nos permite generar diferentes niveles de optimización a tarvés de las banderas de optimización. En este capítulo, incluiremos algunas banderas de optimización que servirán como ejemplo debido a que su desensamblaje suele ser más fácil de entender, sobretodo, si recién está iniciando en el mundo de x86-64. Si es de interés del lector, puede encontrar la lista completa de optimizadores [aquí](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html). Es importante recalcar que otros optimizadores podrían desensamblar códigos más complejos que incluyen el uso de la pila, instrucciones SIMD, entre otras instrucciones con mayor complejidad. 
 
 # Ejemplo de análisis
 Para esta sección, analizaremos directamente un ejemplo en C. Se adjunta el código mul_esc_vec.c que tiene como función mul_esc_vec:
@@ -205,3 +205,30 @@ Se le pide:
 a) Desensamblar ambas funciones utilizando el mismo optimizador para ambas y comparar los códigos resultantes.
 
 b) Comentar cuál de las optimizaciones es más apropiada para utilizar esta función. 
+
+## Ejercicio 4
+
+Se le brinda el siguiente código en C:
+```c
+void funcion(int N, int *resultados) {
+    int acumuladorA = 0, acumuladorB = 0;
+    for(int i = 1; i <= N; i++) {
+        if(i % 2 == 0) {
+            acumuladorA += i;
+        } else {
+            acumuladorB += i;
+        }
+    }
+    resultados[0] = acumuladorA; 
+    resultados[1] = acumuladorB; 
+}
+```
+Se le pide:
+
+a) Describir qué es lo que hace el programa.
+
+b) Desensamblar el programa con el optimizador `-Os` y generalizar el número de instrucciones para cualquier N
+
+c) Desensamblar el programa con el optimizador `-O3` y generalizar el número de instrucciones para cualquier N
+
+d) Comparar cuál de las optimizaciones genera el menor número de instrucciones para diferentes N
