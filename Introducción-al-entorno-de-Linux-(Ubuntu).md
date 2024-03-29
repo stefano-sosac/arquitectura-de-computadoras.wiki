@@ -20,7 +20,7 @@ LINUX (GNU/LINUX) es un sistema operativo tipo UNIX que cuenta con numerosas dis
 5. tree:  Muestra una estructura de árbol de directorios a partir del directorio actual
 de trabajo.
 
-# MANEJO DE ARCHIVOS EN LINUX
+# Manejo de archivos en linux
 
 Linux maneja básicamente archivos ordinarios, directorios y archivos especiales.
 Linux maneja tres tipos de archivos/directorios: \vspace{3mm}
