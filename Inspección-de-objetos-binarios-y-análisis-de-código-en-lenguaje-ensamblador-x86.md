@@ -129,7 +129,7 @@ Como se observa, ambos códigos cumplen el mismo objetivo; sin embargo, lo hacen
 
 # Ejercicios
 
-## Ejercicio 1:
+## Ejercicio 1
 Se le brinda el siguiente código en lenguaje ensamblador:
 ```text
 
@@ -156,7 +156,7 @@ c) Indicar el equivalente en lenguaje c
 
 d) Indicar cuál es el prototipo de la función en c
 
-## Ejercicio 2:
+## Ejercicio 2
 Se le brinda la siguiente función en c:
 ```c
 float int_sum(float a, float *b, int N){
