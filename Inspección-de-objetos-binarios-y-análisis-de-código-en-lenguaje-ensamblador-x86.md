@@ -227,8 +227,8 @@ Se le pide:
 
 a) Describir qué es lo que hace el programa.
 
-b) Desensamblar el programa con el optimizador `-Os` y generalizar el número de instrucciones para cualquier N
+b) Desensamblar el programa con el optimizador `-Os` y generalizar el número de instrucciones para cualquier N.
 
-c) Desensamblar el programa con el optimizador `-O3` y generalizar el número de instrucciones para cualquier N
+c) Desensamblar el programa con el optimizador `-O3` y generalizar el número de instrucciones para cualquier N.
 
-d) Comparar cuál de las optimizaciones genera el menor número de instrucciones para diferentes N
+d) Comparar cuál de las optimizaciones genera el menor número de instrucciones para diferentes N.
