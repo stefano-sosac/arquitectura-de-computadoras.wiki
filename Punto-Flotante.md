@@ -27,12 +27,7 @@ El bit de signo indica si el número es positivo o negativo.
 - `1` para negativo
 
 ## Exponente
-El exponente se utiliza para representar el rango del número y se almacena en forma sesgada.
-
-- Para precisión simple (32 bits), el sesgo es de 127.
-- Para precisión doble (64 bits), el sesgo es de 1023.
-
-La ecuación para obtener el exponente real es:
+El exponente se utiliza para representar el rango del número y se almacena en forma sesgada. La ecuación para obtener el exponente real es:
 
 $$
 \text{Exponente real} = \text{Exponente almacenado} - \text{Sesgo}
@@ -40,9 +35,6 @@ $$
 
 ## Mantisa (Fracción)
 La mantisa, también conocida como fracción, contiene los dígitos significativos del número.
-
-- En precisión simple, hay 23 bits de mantisa.
-- En precisión doble, hay 52 bits de mantisa.
 
 Para un número normalizado, el bit implícito (el dígito más significativo de la mantisa) es siempre `1`.
 
