@@ -128,6 +128,7 @@ Por tanto, esta línea cumplirá el salto cuando ECX (que contiene el valor de `
 Como se observa, ambos códigos cumplen el mismo objetivo; sin embargo, lo hacen a través de algunas variaciones tanto en instrucciones como en sus argumentos de entrada. Esta comparativa permite entender mejor cómo GCC puede dar diferentes compilaciones. Esto permite hallar qué opción genera un mayor número de instrucciones así como su espacio en memoria principal.
 
 # Ejercicios
+A continuación, se le invita a resolver la siguiente lista de ejercicios.
 
 ## Ejercicio 1
 Se le brinda el siguiente código en lenguaje ensamblador:
