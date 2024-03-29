@@ -53,7 +53,7 @@ Para analizar este ejemplo, se detallará línea por línea las acciones tomadas
 
 A partir de este punto, es importante relacionar el código con la [convención de llamadas](Convenciones-de-llamadas-a-función-en-64-bits). En nuestro ejemplo, se establece que el valor del puntero `a` se almacena en el registro `rdi`, el valor de `b` en `rsi`, el valor del puntero `c` en `rdx` y el valor de `N` en `rcx`.
 
-* Línea 0x6 (cmp ecx,eax): Se compara el valor de N con 0. Esto debido a que si no hay elementos en el arreglo simplemente se debe acabar el programa en la siguiente línea. De lo contrario, se procede a la iteración de ir elemento por elemento del arreglo `a` y multiplicarlo por la constance en `b` y almacenarlo en cada posición de `c`.
+* Línea 0x6 (cmp ecx,eax): Se compara el valor de N con 0. Esto debido a que si no hay elementos en el arreglo simplemente se debe acabar el programa en la siguiente línea. De lo contrario, las siguientes líneas de código procederán a la iteración de ir elemento por elemento del arreglo `a` y multiplicarlo por la constance en `b` y almacenarlo en cada posición de `c`.
 
 * Línea 0x8 (jle 1b): Jump lower or equal. Saltará a la dirección 0x1b si es que ecx (que contiene el valor de N) es menor o igual que eax (que contiene 0)
 * Línea 0xa (mov r8d,DWORD PTR [rdi+rax4]): En caso el contador de programa se encuentre en esta línea, se buscarán los 4 bytes que hay desde la dirección de memoria [rdi+4rax]. Recordar que rdi contiene el puntero a `a`; por tanto, esta instrucción busca mover los valores del arreglo `a` al registro de 4 bytes r8d conforme rax aumente su valor de uno en uno.
