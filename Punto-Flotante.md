@@ -11,7 +11,7 @@ Los valores numéricos en punto flotante se pueden representar en precisión **s
     double *d   // d es un puntero a una variable double
 ```
 
-La representación de estos números se basa en estandares para indicar la distribución de la parte entera y la parte decimal. El formato que ha ganado mayor popularidad el estandar IEEE 754.
+La representación de estos números se basa en estandares para indicar la distribución de la parte entera y la parte decimal. El formato que ha ganado mayor popularidad es el estandar IEEE 754.
 
 # IEEE 754 Formatos de Punto Flotante
 
