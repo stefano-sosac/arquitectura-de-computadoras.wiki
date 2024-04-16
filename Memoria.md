@@ -202,9 +202,11 @@ a) ¿Qué condición con respecto al tiempo de acceso al siguiente nivel deberí
 b) Considerando la respuesta brindada en a) ¿Resulta razonable realizar una relación directa entre el tiempo de acceso de niveles más bajos en la jerarquía con el acierto del primer nivel? 
 
 ## Ejercicio 4
+Se tiene un sistema direccionable por byte que cuenta con memoria caché de 512KiB y una memoria principal de 8GiB. Este sistema usa mapeo directo. Si se sabe que 4 elementos tipo double conforman un bloque, ¿cuál es el formato asociado a este sistema?
+
 
 ## Ejercicio 5
-
+Se tiene un sistema direccionable por byte que cuenta con memoria caché de 2MiB y una memoria principal de 4GiB. Este sistema usa mapeo por 16 vías. Si se sabe que un bloque puede almacenar 8 elementos completos tipo unsigned int, ¿cuál es el formato asociado a este sistema?
 ## Ejercicio 6
 
 Un sistema que es direccionable por byte tiene una memoria principal de 1 MiB capacidad y una memoria caché de 32 bloques de 16 bytes cada uno. Determinar la ubicación de la dirección de MP 0x326A0 en la memoria caché si se utiliza: 
