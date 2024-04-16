@@ -73,6 +73,10 @@ En lo referente a las memorias caché, cuando se quiere acceder a un dato y este
 
 Es por eso que muchos algoritmos no solo se basan en la lógica de la resolución del problema en sí, sino que también organizan la estructura de acceso a datos de tal manera que, si algunos valores deben ser reutilizados para futuras operaciones, estos puedan aprovechar la localidad tanto espacial como temporal para la mejora del tiempo de ejecución del programa. 
 
+## Tiempo de acceso promedio
+El tiempo de acceso promedio permite estimar cuánto tiempo es la respuesta en la búsqueda de un elemento a petición del procesador. Ante ello, es necesario definir algunos términos adicionales:
+* Hit rate: Porcentaje de acceso a memoria encontrado en un nivel de memoria.
+* Miss rate: Porcentaje de acceso a memoria no encontrado en un nivel de memoria (Miss rate = 1-Hit rate).
 ## Ejemplo
 La arquitectura de un procesador contempla 2 niveles en memoria (memoria caché y memoria principal). Se sabe que el tiempo de acceso al nivel 1 es de 0.01 us. Así mismo, el nivel 2 tiene un tiempo de acceso de 0.1 us. Se sabe que el Hit Ratio del primer nivel es de 95%, se le pide hallar el tiempo de acceso promedio:
 
