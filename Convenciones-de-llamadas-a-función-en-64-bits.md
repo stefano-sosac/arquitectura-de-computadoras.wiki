@@ -274,7 +274,9 @@ A continuación, se le invita a resolver la siguiente lista de ejercicios.
 Newton propuso la siguiente fórmula que permite aproximar la raíz cuadrada de
 un número 𝑥:
 
-_𝐺𝑢𝑒𝑠𝑠_{𝑛+1} = 1/2(𝐺𝑢𝑒𝑠𝑠_{𝑛} + x/𝐺𝑢𝑒𝑠𝑠_{𝑛})_
+$$
+\text{Guess}_{n+1} = \frac{1}{2} \left(\text{Guess}_n + \frac{x}{\text{Guess}_n}\right)
+$$
 
 La fórmula mostrada se simplifica bastante si uno ya conoce la raíz cuadrada de un valor cercano a 𝑥; sin embargo, esto no es tan directo si se desea realizar el cálculo para cualquier valor.
 
