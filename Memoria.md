@@ -15,6 +15,7 @@ Se define como jerarquía de memorias, en arquitectura de computadoras, a la rel
 En la Fig.1 se muestra una organización triangular de la jerarquía de memoria. Las memorias más cercanas al vértice superior tienden a ser de menor tamaño; sin embargo, tienen un mejor rendimiento y un costo más alto por bit que las memorias más cercanas a la base. En el nivel L0 hay registros a los que el CPU puede acceder en un ciclo de reloj. Luego, hay una o más memorias caché basadas en **SRAM** a las que se pueden acceder en unos cuantos ciclos de reloj del CPU. Estos son seguidos por una memoria principal basada en **DRAM** a la que se accede de decenas a cientos de ciclos de reloj de CPU. Seguido están discos locales lentos, pero de gran capacidad. Finalmente, algunos sistemas incluyen un nivel adicional de discos en servidores remotos a los que se puede acceder de una red. Como regla general deducimos que cuanto más rápida es la memoria, mayor es el costo de almacenamiento por bit. 
 
 ![jerarquia](https://github.com/alexandrojim/iee240-learning-material/blob/master/imgsWiki/memoria/jerarquia.png)
+Figura 1. Modelo de jerarquía de memoria
 
 Hoy en día, las computadoras incluyen una pequeña cantidad de memoria de muy alta velocidad denominada **caché**, donde los datos de las ubicaciones de uso frecuente pueden almacenarse temporalmente. El presente material pretende mostrar como la caché mejora la velocidad de acceso efectiva de la memoria. [↑](#contenidos)
 
@@ -113,6 +114,8 @@ La memoria principal de un sistema es direccionable por byte y cuenta con 4 bloq
 Lo primero que se debe realizar es un bosquejo tanto de la memoria principal como de la memoria caché. En este caso, el enunciado menciona que la memoria principal es direccionable por byte, lo que significa que cada dirección alamcena 1 byte. Además, menciona que tiene 4 bloques. Por otro lado, menciona que la caché cuenta con 2 bloques de 4 bytes cada uno. Entonces, es importante mencionar que el tamaño de bloque de la RAM y de la caché es siempre el mismo. Por tanto, se concluye que el tamaño de la memoria principal es de 16 bytes. Así mismo, el tamaño de la memoria caché es de 8 bytes. El bosquejo de este ejercicio se visualiza en la Fig.2. Note que para fines didácticos, estamos llenando la información que debe existir en la RAM con letras.
 
 ![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/11f209ab-a8b3-4deb-abaf-33943b661d08)
+Figura 2. Bosquejo de Memoria RAM y caché del ejemplo
+
 Para hallar el formato de mapeo directo, se necesitan conocer 4 datos:
 1. Cantidad de bits para representar la dirección física
 2. Cantidad de bits para representar la desplazamiento
