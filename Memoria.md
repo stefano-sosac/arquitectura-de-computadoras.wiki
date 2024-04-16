@@ -82,6 +82,39 @@ En lo referente a las memorias caché, cuando se quiere acceder a un dato y este
 
 Es por eso que muchos algoritmos no solo se basan en la lógica de la resolución del problema en sí, sino que también organizan la estructura de acceso a datos de tal manera que, si algunos valores deben ser reutilizados para futuras operaciones, estos puedan aprovechar la localidad tanto espacial como temporal para la mejora del tiempo de ejecución del programa. [↑](#contenidos)
 
+# Mapeo de datos a la Memoria Caché
+Para entender claramente el funcionamiento de la MC debemos realizar las siguientes preguntas desde el punto de vista del procesador:
+
+¿Está el elemento en la caché? ¿Cómo encontrar un elemento en la caché? 
+
+La respuesta a estas preguntas está en definir primero qué tipo de mapeo de memoria ha sido utilizado. 
+1. Mapeo Directo 
+2. Mapeo Asociativo 
+3. Mapeo Asociativo por N-vías
+Así mismo, es importante definir los siguientes términos:
+
+** Bloque: ** Es la unidad que almacena una determinada cantidad de bytes. Cuando se hace referencia a una dirección que no se encuentra en la caché, se debe llevar todo el bloque que contiene la dirección a la memoria caché. Algunos autores también denominan que la palabra bloque se conoce como línea en el caso específico de la caché. Por tanto, es equivalente decir "el tamaño de bloque" como "el tamaño de línea de la caché".
+
+** Desplazamiento: **Es el número que indica cuántas palabras (típicamente bytes) hay en un bloque de caché.
+
+** Etiqueta:** Se usa para identificar si los datos que se buscan están en la caché y para verificar si la información es la correcta. La cantidad de bits destinada a la etiqueta dependerá del tamaño de la memoria principal, así como del tipo de mapeo.
+
+
+## Mapeo Directo
+Es la forma más sencilla de asignar una posición de la caché a cada valor de palabra de la memoria principal. Consiste en asignar una posición de la caché basándose en la dirección de dicha palabra. Este método se denomina Mapeo directo, puesto que cada posición de MP se mapea “directamente” con una posición en la memoria caché.
+
+Se debe recordar que toda dirección de memoria está compuesta por bits. Esto significa que, por ejemplo, si una memoria tiene capacidad de 4 MiB y es direccionable por byte, existirán 2^22 direcciones. Cada dirección tendrá la misma cantidad de bits para ser representada.
+
+Por tanto, para determinar el formato que me permite almacenar un dato en la memoria caché, conociendo la dirección de memoria a la que se hace referencia se debe hacer el uso del **formato de mapeo directo**. El formato consiste en descomponer la dirección física en 3 campos: Etiqueta (Tag), Bloque (Block) y Desplazamiento (Offset), en ese orden. Cada campo tendrá asignado un número de bits dependiendo las características de la memoria caché.
+### Ejemplo
+Se tiene una memoria principal direccionable por byte con 4 bloques y la memoria caché con 2 bloques de 4 bytes cada una. Se le pide determinar el formato de mapeo directo.
+
+**Solución:**
+Lo primero que se debe realizar es un bosquejo tanto de la memoria principal como de la memoria caché. En este caso, el enunciado menciona que la memoria principal es direccionable por byte, lo que significa que cada dirección alamcena 1 byte. Además, menciona que tiene 4 bloques. Por otro lado, menciona que la caché cuenta con 2 bloques de 4 bytes cada uno. Entonces, es importante mencionar que el tamaño de bloque de la RAM y de la caché es siempre el mismo. Por tanto, se concluye que el tamaño de la memoria principal es de 16 bytes. Así mismo, el tamaño de la memoria caché es de 8 bytes. El bosquejo de este ejercicio se visualiza en la Fig.2.
+
+
+
+
 # Técnica de _Blocking_
 
 _Blocking_ es una técnica que **aprovecha la localidad temporal y espacial** mediante el uso de algoritmos que organizan la estructura de datos en **bloques**. La idea principal es insertar una cantidad de datos (_chunk_) en la memoria caché, trabajar lo más que se pueda con dicha información y luego avanzar al siguiente bloque. De esta forma, los accesos a los datos que se encuentren dentro de nuestro bloque y, por ende, dentro de la memoria caché tendrán una mayor tasa de aciertos; así el programa estará optimizado. Previo a la explicación de la técnica de _blocking_ debemos conocer dos operaciones básicas de algebra lineal. [↑](#contenidos)
