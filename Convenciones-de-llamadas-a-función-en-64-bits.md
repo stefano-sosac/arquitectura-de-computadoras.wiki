@@ -264,4 +264,37 @@ void cFloatNormTwo(float *v1, int N, float *n2) {
 }
 ```
 
-El ejecutable se puede crear con comandos similares a los del ejemplo anterior, solo tendría que usar los nombres correspondientes a los archivos del ejemplo. Como ejercicio, se le sugiere calcular el error relativo de los resultados obtenidos en C y ensamblador, hacer que el vector inicie con valores aleatorios entre -1.0 y 1.0 aprox, y que mostrar los tiempos de ejecución en microsegundos, así como el error calculado. [↑](#contenidos)
+El ejecutable se puede crear con comandos similares a los del ejemplo anterior, solo tendría que usar los nombres correspondientes a los archivos del ejemplo. Como ejercicio, se le sugiere calcular el error relativo de los resultados obtenidos en C y ensamblador, hacer que el vector inicie con valores aleatorios entre -1.0 y 1.0 aprox, y que mostrar los tiempos de ejecución en microsegundos, así como el error calculado. 
+
+# Ejercicios
+A continuación, se le invita a resolver la siguiente lista de ejercicios.
+
+## Ejercicio 1
+
+Newton propuso la siguiente fórmula que permite aproximar la raíz cuadrada de
+un número 𝑥:
+
+_𝐺𝑢𝑒𝑠𝑠_{𝑛+1} = 1/2(𝐺𝑢𝑒𝑠𝑠_{𝑛} + x/𝐺𝑢𝑒𝑠𝑠_{𝑛})_
+
+La fórmula mostrada se simplifica bastante si uno ya conoce la raíz cuadrada de un valor cercano a 𝑥; sin embargo, esto no es tan directo si se desea realizar el cálculo para cualquier valor.
+
+Una forma de garantizar llegar al resultado es partiendo de que 𝐺𝑢𝑒𝑠𝑠 y 𝑛 = 1.0 luego verificar si |𝐺𝑢𝑒𝑠𝑠_{𝑛}-𝐺𝑢𝑒𝑠𝑠_{𝑛+1}| < 𝑝𝑟𝑒𝑐𝑖𝑠𝑖ó𝑛. De no cumplirse lo anterior, se actualizará 𝐺𝑢𝑒𝑠𝑠_{n+1} = 𝐺𝑢𝑒𝑠𝑠_{n}.
+
+Por ejemplo, calcular la raíz cuadrada de 15 con una precisión de 0.15, seguiría los siguientes pasos
+
+Guess_{n+1} = 1/2(1.0 + 15/1.0) = 8.0 -> |1.0 - 8.0|>0.15 -> Guess_{n} = 8.0
+Guess_{n+1} = 1/2(8.0 + 15/8.0) = 4.93 -> |8.0 - 4.93|>0.15 -> Guess_{n} = 4.93
+Guess_{n+1} = 1/2(4.93 + 15/4.93) = 3.98 -> |4.93 - 3.98|>0.15 -> Guess_{n} = 3.98
+Guess_{n+1} = 1/2(3.98 + 15/3.98) = 3.87 -> |3.98 - 3.87|>0.15 -> Raiz = 3.87
+
+Se le solicita realizar un programa en C y una función en lenguaje ensamblador de 64 bits que permita obtener la raiz cuadrada de cualquier número con una precisión dada. Tenga en cuenta las siguientes consideraciones:
+
+* El número 𝑥 (no entero) y la precisión serán predefinidos en el código en C; es decir, serán los argumentos de sus funciones.
+* Necesariamente deberá utilizar el Método de Newton.
+* Puede utilizar alguna función que calcule el valor de la raíz cuadrada para verificar el resultado.
+
+Se le pide: 
+a) Implementar la función en ASM que permita calcular la raíz cuadrada por el Método de Newton. 
+b) Implementar la función en C que permita calcular la raíz cuadrada por el método de Newton. 
+c) Mostrar para los números 2000 y 15000 con una precisión de 0.001 
+d) Evaluar los tiempos de ejecución de C y ASM
