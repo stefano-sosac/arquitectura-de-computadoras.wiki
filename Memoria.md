@@ -93,11 +93,11 @@ La respuesta a estas preguntas está en definir primero qué tipo de mapeo de me
 3. Mapeo Asociativo por N-vías
 Así mismo, es importante definir los siguientes términos:
 
-** Bloque: ** Es la unidad que almacena una determinada cantidad de bytes. Cuando se hace referencia a una dirección que no se encuentra en la caché, se debe llevar todo el bloque que contiene la dirección a la memoria caché. Algunos autores también denominan que la palabra bloque se conoce como línea en el caso específico de la caché. Por tanto, es equivalente decir "el tamaño de bloque" como "el tamaño de línea de la caché".
+* Bloque: Es la unidad que almacena una determinada cantidad de bytes. Cuando se hace referencia a una dirección que no se encuentra en la caché, se debe llevar todo el bloque que contiene la dirección a la memoria caché. Algunos autores también denominan que la palabra bloque se conoce como línea en el caso específico de la caché. Por tanto, es equivalente decir "el tamaño de bloque" como "el tamaño de línea de la caché".
 
-** Desplazamiento: **Es el número que indica cuántas palabras (típicamente bytes) hay en un bloque de caché.
+* Desplazamiento: Es el número que indica cuántas palabras (típicamente bytes) hay en un bloque de caché.
 
-** Etiqueta:** Se usa para identificar si los datos que se buscan están en la caché y para verificar si la información es la correcta. La cantidad de bits destinada a la etiqueta dependerá del tamaño de la memoria principal, así como del tipo de mapeo.
+* Etiqueta: Se usa para identificar si los datos que se buscan están en la caché y para verificar si la información es la correcta. La cantidad de bits destinada a la etiqueta dependerá del tamaño de la memoria principal, así como del tipo de mapeo.
 
 
 ## Mapeo Directo
