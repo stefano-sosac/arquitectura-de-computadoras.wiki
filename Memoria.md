@@ -167,7 +167,29 @@ Figura 4. Ubicación del dato requerido después de hacer referencia a la direcc
 
 Como se observa, para este requerimiento no se tuvo que hacer uso de la memoria RAM. Lo que muestra la utilidad de usar la caché.
 
+# Ejercicios de aplicación
 
+A continuación, se dará un conjunto de ejercicios relacionados a la explicación del tema.
 
+## Ejercicio 1
 
+Un sistema tiene una memoria caché, memoria principal y un disco utilizado para la memoria virtual. Si una palabra referenciada se encuentra en la caché, se requieren 20 ns para acceder a ella. Si está en la memoria principal pero no en la memoria caché, se necesitan 60 ns para cargarla en la memoria caché y, a continuación, la referencia se inicia. Si la palabra no está en la memoria principal, se requieren 12 ms para recuperar la palabra del disco, seguido de 60 ns para copiarla en la memoria caché y, a continuación, se inicia la referencia. La proporción de aciertos de caché es 0.9 y la tasa de aciertos de memoria principal es 0.6. ¿Cuál es el tiempo promedio en nanosegundos requerido para acceder a una palabra referenciada en este sistema? 
 
+## Ejercicio 2
+En una memoria de dos niveles se ha visto que la relación entre el tiempo de acceso promedio tiene una relación linealmente dependiente con los tiempos de acceso de ambos niveles. Con esta premisa, es posible definir la eficiencia de acceso (E) cuyo valor es igual a la división entre el tiempo de acceso al nivel 1y el tiempo de acceso promedio. Esta es una medida de qué tan cerca está el tiempo de acceso promedio al tiempo de acceso del nivel 1. Siendo así, se le pide lo siguiente: 
+
+a) Plantear la ecuación que define la eficiencia de acceso (E) en función de T1, T2 y H (ratio de aciertos del nivel 1). 
+
+b) Si sabemos que R es igual a la relación directamente proporcional entre el tiempo de acceso al nivel 2 y el tiempo de acceso al nivel 1, se le pide realizar una gráfica “Eficiencia de acceso (E)” vs “Hit Ratio (H)” para valores de R iguales a 1, 10,100 y 1000. 
+
+c) En función al gráfico realizado en (b), analizar la verdad o falsedad de la siguiente oración: “Cuando H se encuentra cerca al valor de 90% se puede afirmar que la eficiencia de acceso podría satisfacer un rendimiento aceptable” 
+
+d) Si tenemos un sistema en donde se sabe que R=10, H=0.94 y T2= 0.1us ¿cuál es el valor del tiempo de acceso al nivel 1? 
+
+## Ejercicio 3
+
+El nivel L1 de la memoria caché tiene un tiempo de acceso de 1 ns y un ratio de acierto H=0.95. Asumiendo que es posible cambiar el diseño de la caché (tamaño, organización, entre otros) de tal manera que es posible incrementar el ratio de aciertos a H=0.97 pero esto conllevaría a que el tiempo de acceso aumente a 1.5 ns. 
+
+a) ¿Qué condición con respecto al tiempo de acceso al siguiente nivel debería cumplirse para que el cambio realizado implique una mejora en el rendimiento? 
+
+b) Considerando la respuesta brindada en a) ¿Resulta razonable realizar una relación directa entre el tiempo de acceso de niveles más bajos en la jerarquía con el acierto del primer nivel? 
