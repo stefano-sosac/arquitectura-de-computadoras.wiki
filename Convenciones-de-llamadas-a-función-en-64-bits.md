@@ -292,7 +292,11 @@ Se le solicita realizar un programa en C y una función en lenguaje ensamblador 
 * Puede utilizar alguna función que calcule el valor de la raíz cuadrada para verificar el resultado.
 
 Se le pide: 
+
 a) Implementar la función en ASM que permita calcular la raíz cuadrada por el Método de Newton. 
+
 b) Implementar la función en C que permita calcular la raíz cuadrada por el método de Newton. 
+
 c) Mostrar para los números 2000 y 15000 con una precisión de 0.001 
+
 d) Evaluar los tiempos de ejecución de C y ASM
