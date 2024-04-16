@@ -130,9 +130,20 @@ Suponer que el procesador hace un requerimiento de memoria de la dirección 0x3.
 |:-------------:|:-----------:|:-------------------:|:-------------------:|:-------------------:|
 |0x3|0011|0|0|11|
 
+Como se observa el formato indica que se debe buscar en el B0 si se encuentra la etiqueta 0. Dado que la memoria caché inicialmente se encuentra vacía, al realizar este requerimiento se generará un fallo (Miss). Por tanto, lo siguiente es buscar en el siguiente nivel de la jerarquía del sistema, en este caso, la RAM. En dicho nivel efectivamente se encuentra la dirección 0x3. Hay que recordar que la información se traslada por bloque, entonces, para este ejemplo se tomará la información que se encuentra contenida en el bloque que contiene las direcciones desde la 0x0 hasta la 0x3. Ahora el estado de la memoria caché queda como se muestra en la Fig.3.
+![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/091e9097-559c-4a7c-b3b4-b373e586ee71)
+Figura 3. Estado de la caché después de realizar el llamado a la dirección 0x3
 
-Dado que la memoria caché se encuentra vacía, al realizar este requerimiento se generará un fallo (Miss) para ese requerimiento. Lo siguiente es buscar en el nivel de la jerarquía inmediatamente inferior, en este caso, la RAM. En dicho nivel efectivamente se encuentra la dirección 0x3
+Como se observa, ahora la caché contiene los datos del primer bloque de la RAM. Así mismo, se le ha asignado al bloque 0 (B0) la etiqueta 0.
+Para un mejor entendimiento, se seguirá extendiendo el ejemplo. Ahora, imaginar que el procesador hace un requerimiento a la dirección 0x2, entonces, se hará uso del formato para ubicar qué debe buscar en la caché:
+| Dirección Hexadecimal| Dirección en binario| Etiqueta (1)| Bloque (1)| Desplazamiento (2)|
+|:-------------:|:-----------:|:-------------------:|:-------------------:|:-------------------:|
+|0x2|0010|0|0|10|
+El formato indica que se debe hacer la búsqueda en el B0 y se debe evaluar si la etiqueta asignada es 0. En este caso, tal como se observa en la Fig. 3, el B0 tiene asignada la etiqueta 0, por tanto, se produce un Hit lo que indica que sí se encontrará el dato que se busca. Una vez producido el Hit ahora se usará el dato de desplazamiento. Según el formato, el desplazamiento es de 10 lo que es equivalente a la posición 2 dentro del bloque. Entonces el dato se buscará en esa posición. Para fines ilustrativos, se ha colocado los desplazamientos de cada elemento en cada byte de B0 en la Fig. 4
+![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/9069f6d2-5de2-44d7-a205-e96ab1fdc509)
+Figura 4. Ubicación del dato requerido después de hacer referencia a la dirección 0x2.
 
+Como se observa, para este requerimiento no se tuvo que hacer uso de la memoria RAM. Lo que muestra la utilidad de usar la caché.
 
 # Técnica de _Blocking_
 
