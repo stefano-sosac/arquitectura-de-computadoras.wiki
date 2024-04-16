@@ -1,13 +1,3 @@
-# Contenidos
-
-* ## [Jerarquía de Memorias](#jerarquía-de-memorias-1)
-* ## [Memoria Caché](#memoria-caché-1)
-* ## [Técnica de _Blocking_](#técnica-de-blocking-1)
-    * [Multiplicación de Matrices](#multiplicación-de-matrices)
-    * [Matriz transpuesta](#matriz-transpuesta)
-    * [Multiplicación de matrices usando bloques](#multiplicación-de-matrices-usando-bloques)
-    * [Matriz transpuesta usando bloques](#matriz-transpuesta-usando-bloques)
-
 # Jerarquía de Memorias
 
 Se define como jerarquía de memorias, en arquitectura de computadoras, a la relación que existe entre los **tiempos de acceso** a los distintos tipos de memorias y la **capacidad de almacenamiento**. Dicha relación es inversamente proporcional, ello se debe a la complejidad y al costo que existe en la fabricación de memorias.
@@ -108,7 +98,7 @@ Se debe recordar que toda dirección de memoria está compuesta por bits. Esto s
 
 Por tanto, para determinar el formato que me permite almacenar un dato en la memoria caché, conociendo la dirección de memoria a la que se hace referencia se debe hacer el uso del **formato de mapeo directo**. El formato consiste en descomponer la dirección física en 3 campos: Etiqueta, Bloque y Desplazamiento, en ese orden. Cada campo tendrá asignado un número de bits dependiendo las características de la memoria caché.
 ### Ejemplo
-La memoria principal de un sistema es direccionable por byte y cuenta con 4 bloques de memoria. La memoria caché del mismo sistema cuenta con 2 bloques de 4 bytes cada una. Se le pide determinar el formato de mapeo directo.
+La memoria principal de un sistema es direccionable por byte y cuenta con 4 bloques de memoria. La memoria caché del mismo sistema cuenta con 2 bloques de 4 bytes cada una y originalmente se encuentra vacía. Se le pide determinar el formato de mapeo directo.
 
 **Solución:**
 Lo primero que se debe realizar es un bosquejo tanto de la memoria principal como de la memoria caché. En este caso, el enunciado menciona que la memoria principal es direccionable por byte, lo que significa que cada dirección alamcena 1 byte. Además, menciona que tiene 4 bloques. Por otro lado, menciona que la caché cuenta con 2 bloques de 4 bytes cada uno. Entonces, es importante mencionar que el tamaño de bloque de la RAM y de la caché es siempre el mismo. Por tanto, se concluye que el tamaño de la memoria principal es de 16 bytes. Así mismo, el tamaño de la memoria caché es de 8 bytes. El bosquejo de este ejercicio se visualiza en la Fig.2. Note que para fines didácticos, estamos llenando la información que debe existir en la RAM con letras.
@@ -133,7 +123,14 @@ Finalmente, el formato de mapeo directo quedaría de la siguiente manera:
 | Etiqueta (1)| Bloque (1)| Desplazamiento (2)|
 |-------------|-----------|-------------------|
 
+Ahora que ya se cuenta con el formato, es posible entender cómo funciona la interacción entre ambas memorias y el procesador. Para ello, se extenderá el ejemplo anterior. 
 
+Suponer que el procesador hace un requerimiento de memoria de la dirección 0x3. Siguiendo la jerarquía de memoria, la búsqueda debe realizarse primero en la caché. El procedimiento, siguiendo el formato previamente hallado, implica hallar el equivalente en bits de la dirección requerida y buscar el bloque de interés. En este caso:
+| Dirección Hexadecimal| Dirección en binario| Etiqueta (1)| Bloque (1)| Desplazamiento (2)|
+|0x3|0011|0|0|11|
+
+
+Dado que la memoria caché se encuentra vacía, al realizar este requerimiento se generará un fallo (Miss) para ese requerimiento. Lo siguiente es buscar en el nivel de la jerarquía inmediatamente inferior, en este caso, la RAM. En dicho nivel efectivamente se encuentra la dirección 0x3
 
 
 # Técnica de _Blocking_
