@@ -139,6 +139,7 @@ Para un mejor entendimiento, se seguirá extendiendo el ejemplo. Ahora, imaginar
 | Dirección Hexadecimal| Dirección en binario| Etiqueta (1)| Bloque (1)| Desplazamiento (2)|
 |:-------------:|:-----------:|:-------------------:|:-------------------:|:-------------------:|
 |0x2|0010|0|0|10|
+
 El formato indica que se debe hacer la búsqueda en el B0 y se debe evaluar si la etiqueta asignada es 0. En este caso, tal como se observa en la Fig. 3, el B0 tiene asignada la etiqueta 0, por tanto, se produce un Hit lo que indica que sí se encontrará el dato que se busca. Una vez producido el Hit ahora se usará el dato de desplazamiento. Según el formato, el desplazamiento es de 10 lo que es equivalente a la posición 2 dentro del bloque. Entonces el dato se buscará en esa posición. Para fines ilustrativos, se ha colocado los desplazamientos de cada elemento en cada byte de B0 en la Fig. 4
 ![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/9069f6d2-5de2-44d7-a205-e96ab1fdc509)
 Figura 4. Ubicación del dato requerido después de hacer referencia a la dirección 0x2.
