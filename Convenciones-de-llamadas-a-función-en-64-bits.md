@@ -283,18 +283,8 @@ La fórmula mostrada se simplifica bastante si uno ya conoce la raíz cuadrada d
 Una forma de garantizar llegar al resultado es partiendo de que 𝐺𝑢𝑒𝑠𝑠 y 𝑛 = 1.0 luego verificar si |𝐺𝑢𝑒𝑠𝑠_{𝑛}-𝐺𝑢𝑒𝑠𝑠_{𝑛+1}| < 𝑝𝑟𝑒𝑐𝑖𝑠𝑖ó𝑛. De no cumplirse lo anterior, se actualizará 𝐺𝑢𝑒𝑠𝑠_{n+1} = 𝐺𝑢𝑒𝑠𝑠_{n}.
 
 Por ejemplo, calcular la raíz cuadrada de 15 con una precisión de 0.15, seguiría los siguientes pasos
-$$
-\text{Guess}_{n+1} &= \frac{1}{2}\left(1.0 + \frac{15}{1.0}\right) = 8.0, & |1.0 - 8.0| &> 0.15 \rightarrow \text{Guess}_{n} = 8.0 \\
-$$
-$$
-\text{Guess}_{n+1} &= \frac{1}{2}\left(8.0 + \frac{15}{8.0}\right) = 4.93, & |8.0 - 4.93| &> 0.15 \rightarrow \text{Guess}_{n} = 4.93 \\
-$$
-$$
-\text{Guess}_{n+1} &= \frac{1}{2}\left(4.93 + \frac{15}{4.93}\right) = 3.98, & |4.93 - 3.98| &> 0.15 \rightarrow \text{Guess}_{n} = 3.98 \\
-$$
-$$
-\text{Guess}_{n+1} &= \frac{1}{2}\left(3.98 + \frac{15}{3.98}\right) = 3.87, & |3.98 - 3.87| &> 0.15 \rightarrow \text{Raiz} = 3.87 \\
-$$
+![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/63d2cd9a-54b3-41f1-8c9a-4ec7f4c6d4b8)
+
 Se le solicita realizar un programa en C y una función en lenguaje ensamblador de 64 bits que permita obtener la raiz cuadrada de cualquier número con una precisión dada. Tenga en cuenta las siguientes consideraciones:
 
 * El número 𝑥 (no entero) y la precisión serán predefinidos en el código en C; es decir, serán los argumentos de sus funciones.
