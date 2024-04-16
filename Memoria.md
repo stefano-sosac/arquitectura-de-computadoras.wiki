@@ -200,3 +200,14 @@ El nivel L1 de la memoria caché tiene un tiempo de acceso de 1 ns y un ratio de
 a) ¿Qué condición con respecto al tiempo de acceso al siguiente nivel debería cumplirse para que el cambio realizado implique una mejora en el rendimiento? 
 
 b) Considerando la respuesta brindada en a) ¿Resulta razonable realizar una relación directa entre el tiempo de acceso de niveles más bajos en la jerarquía con el acierto del primer nivel? 
+
+## Ejercicio 4
+
+## Ejercicio 5
+
+## Ejercicio 6
+
+Un sistema que es direccionable por byte tiene una memoria principal de 1 MiB capacidad y una memoria caché de 32 bloques de 16 bytes cada uno. Determinar la ubicación de la dirección de MP 0x326A0 en la memoria caché si se utiliza: 
+1. Mapeo directo 
+2. Mapeo asociativo 
+3. Mapeo asociativo por 8 vías
