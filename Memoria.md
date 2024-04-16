@@ -167,6 +167,13 @@ Figura 4. Ubicación del dato requerido después de hacer referencia a la direcc
 
 Como se observa, para este requerimiento no se tuvo que hacer uso de la memoria RAM. Lo que muestra la utilidad de usar la caché.
 
+A continuación, se le invita a brindar el estado final de la memoria caché para los accesos a las direcciones: 0x6, 0xA, 0xD y 0x5
+
+# Mapeo Asociativo 
+
+# Mapeo Asociativo por N-vías
+
+
 # Ejercicios de aplicación
 
 A continuación, se dará un conjunto de ejercicios relacionados a la explicación del tema.
