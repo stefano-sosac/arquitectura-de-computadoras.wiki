@@ -105,12 +105,30 @@ Es la forma más sencilla de asignar una posición de la caché a cada valor de 
 
 Se debe recordar que toda dirección de memoria está compuesta por bits. Esto significa que, por ejemplo, si una memoria tiene capacidad de 4 MiB y es direccionable por byte, existirán 2^22 direcciones. Cada dirección tendrá la misma cantidad de bits para ser representada.
 
-Por tanto, para determinar el formato que me permite almacenar un dato en la memoria caché, conociendo la dirección de memoria a la que se hace referencia se debe hacer el uso del **formato de mapeo directo**. El formato consiste en descomponer la dirección física en 3 campos: Etiqueta (Tag), Bloque (Block) y Desplazamiento (Offset), en ese orden. Cada campo tendrá asignado un número de bits dependiendo las características de la memoria caché.
+Por tanto, para determinar el formato que me permite almacenar un dato en la memoria caché, conociendo la dirección de memoria a la que se hace referencia se debe hacer el uso del **formato de mapeo directo**. El formato consiste en descomponer la dirección física en 3 campos: Etiqueta, Bloque y Desplazamiento, en ese orden. Cada campo tendrá asignado un número de bits dependiendo las características de la memoria caché.
 ### Ejemplo
-Se tiene una memoria principal direccionable por byte con 4 bloques y la memoria caché con 2 bloques de 4 bytes cada una. Se le pide determinar el formato de mapeo directo.
+La memoria principal de un sistema es direccionable por byte y cuenta con 4 bloques de memoria. La memoria caché del mismo sistema cuenta con 2 bloques de 4 bytes cada una. Se le pide determinar el formato de mapeo directo.
 
 **Solución:**
-Lo primero que se debe realizar es un bosquejo tanto de la memoria principal como de la memoria caché. En este caso, el enunciado menciona que la memoria principal es direccionable por byte, lo que significa que cada dirección alamcena 1 byte. Además, menciona que tiene 4 bloques. Por otro lado, menciona que la caché cuenta con 2 bloques de 4 bytes cada uno. Entonces, es importante mencionar que el tamaño de bloque de la RAM y de la caché es siempre el mismo. Por tanto, se concluye que el tamaño de la memoria principal es de 16 bytes. Así mismo, el tamaño de la memoria caché es de 8 bytes. El bosquejo de este ejercicio se visualiza en la Fig.2.
+Lo primero que se debe realizar es un bosquejo tanto de la memoria principal como de la memoria caché. En este caso, el enunciado menciona que la memoria principal es direccionable por byte, lo que significa que cada dirección alamcena 1 byte. Además, menciona que tiene 4 bloques. Por otro lado, menciona que la caché cuenta con 2 bloques de 4 bytes cada uno. Entonces, es importante mencionar que el tamaño de bloque de la RAM y de la caché es siempre el mismo. Por tanto, se concluye que el tamaño de la memoria principal es de 16 bytes. Así mismo, el tamaño de la memoria caché es de 8 bytes. El bosquejo de este ejercicio se visualiza en la Fig.2. Note que para fines didácticos, estamos llenando la información que debe existir en la RAM con letras.
+
+![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/11f209ab-a8b3-4deb-abaf-33943b661d08)
+Para hallar el formato de mapeo directo, se necesitan conocer 4 datos:
+1. Cantidad de bits para representar la dirección física
+2. Cantidad de bits para representar la desplazamiento
+3. Cantidad de bits para representar la bloque
+4. Cantidad de bits para representar la etiqueta
+
+Resolveremos cada uno de los requerimientos para lograr el formato deseado
+1. Si el tamaño de la RAM es de 16 bytes, existen 16 direcciones de memoria. Por tanto, la cantidad de bits totales para representar todas las direcciones de memoria serían 4. Recordar que las direcciones van desde 0x0 hasta 0xF; por tanto, 4 bits es suficiente para esto. Alternativamente, puede concluir que es simplemente el logaritmo en base 2 del tamaño de la RAM.
+2. Este dato suele ser el más sencillo. Para hallarlo, solo se debe poner atención en la cantidad de bytes del bloque de la caché. En este caso, el enunciado dice que cada bloque contiene 4 bytes; por tanto, hay 4 opciones para seleccionar uno de los 4 bytes. La cantidad de bits para representar 4 opciones es 2. Alternativamente, puede concluir que es simplemente el logaritmo en base 2 del tamaño del bloque.
+3. En mapeo directo este dato se obtiene de la cantidad de bloques de la caché. Por tanto, si la caché tiene solo 2 bloques, solo se necesita 1 bit para elegir si es bloque 0 (B0) o bloque 1 (B1).
+4. La etiqueta siempre es la cantidad de bits sobrantes entre el número de bits necesario para representar las direcciones físicas menos los bits de desplazamiento y bloque. Por tanto, para el ejemplo, sería 4-2-1 = 1, siendo 1 bit la respuesta.
+
+Finalmente, el formato de mapeo directo quedaría de la siguiente manera:
+
+| Etiqueta (1)| Bloque (1)| Desplazamiento (2)|
+|-------------|-----------|-------------------|
 
 
 
