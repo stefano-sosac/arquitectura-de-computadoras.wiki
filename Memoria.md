@@ -127,7 +127,7 @@ Ahora que ya se cuenta con el formato, es posible entender cómo funciona la int
 
 Suponer que el procesador hace un requerimiento de memoria de la dirección 0x3. Siguiendo la jerarquía de memoria, la búsqueda debe realizarse primero en la caché. El procedimiento, siguiendo el formato previamente hallado, implica hallar el equivalente en bits de la dirección requerida y buscar el bloque de interés. En este caso:
 | Dirección Hexadecimal| Dirección en binario| Etiqueta (1)| Bloque (1)| Desplazamiento (2)|
-|-------------|-----------|-------------------|-------------------|-------------------|
+|:-------------:|:-----------:|:-------------------:|:-------------------:|:-------------------:|
 |0x3|0011|0|0|11|
 
 
