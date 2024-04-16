@@ -69,9 +69,23 @@ Reglas simples para evaluar cualitativamente la localidad en un programa:
 * Para programas con bucles que incluyan matrices multidimensionales secuenciales, cuanto más pequeño sea el salto secuencial, mejor será la localidad espacial. Los programas con saltos grandes alrededor de la memoria presentan una localidad espacial pobre.
 * Los bucles tienen una buena ubicación temporal y espacial con respecto a lectura de instrucciones. Cuanto más pequeño sea el cuerpo del bucle y mayor sea el número de iteraciones del bucle, mejor será la localidad.
 
-En lo referente a las memorias caché, cuando se quiere acceder a un dato y este es encontrado, se dice que se ha producido un **acierto o _hit_** y en caso de que dicho dato no sea encontrado dentro de la caché se produce un **fallo o _miss_**. Esto último ocasiona que el dato deba ser buscado en la _RAM_ o disco duro, los cuales poseen un tiempo de acceso más lento. De esta manera, la ejecución del programa tiene un mayor tiempo de ejecución.
+En lo referente a las memorias caché, cuando se quiere acceder a un dato y este es encontrado, se dice que se ha producido un **acierto o _hit_** y en caso de que dicho dato no sea encontrado dentro de la caché se produce un **fallo o _miss_**. Esto último ocasiona que el dato deba ser buscado en el siguiente nivel de memoria como _RAM_ o disco duro, los cuales poseen un tiempo de acceso más lento. De esta manera, la ejecución del programa tiene un mayor tiempo de ejecución.
 
-Es por eso que muchos algoritmos no solo se basan en la lógica de la resolución del problema en sí, sino que también organizan la estructura de acceso a datos de tal manera que, si algunos valores deben ser reutilizados para futuras operaciones, estos puedan aprovechar la localidad tanto espacial como temporal para la mejora del tiempo de ejecución del programa. [↑](#contenidos)
+Es por eso que muchos algoritmos no solo se basan en la lógica de la resolución del problema en sí, sino que también organizan la estructura de acceso a datos de tal manera que, si algunos valores deben ser reutilizados para futuras operaciones, estos puedan aprovechar la localidad tanto espacial como temporal para la mejora del tiempo de ejecución del programa. 
+
+## Ejemplo
+La arquitectura de un procesador contempla 2 niveles en memoria (memoria caché y memoria principal). Se sabe que el tiempo de acceso al nivel 1 es de 0.01 us. Así mismo, el nivel 2 tiene un tiempo de acceso de 0.1 us. Se sabe que el Hit Ratio del primer nivel es de 95%, se le pide hallar el tiempo de acceso promedio:
+
+Solución:
+
+Para solucionar este problema, se debe considerar los casos en los que la información se encuentra en el primer nivel. Así mismo, se debe considerar el ratio de fallo. Esto implica considerar que hubo una búsqueda del primer nivel y después se tuvo que bajar al siguiente nivel. En ese sentido, el tiempo de acceso promedio estará definido de la siguiente manera:
+
+Tacc = HR(t1) + MR(t1+t2)
+
+Reemplazando valores:
+
+Tacc = 95%(0.01 us) + 5%(0.01 us + 0.1 us) = 0.015 us
+
 
 # Mapeo de datos a la Memoria Caché
 Para entender claramente el funcionamiento de la MC debemos realizar las siguientes preguntas desde el punto de vista del procesador:
