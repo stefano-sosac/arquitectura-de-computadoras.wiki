@@ -12,10 +12,9 @@ Bienvenidos al curso de Arquitectura de Computadoras. El material desarrollado e
 | Operaciones en punto flotante | [Link](Punto-Flotante) |
 | Calling conventions           | [Link](Convenciones-de-llamadas-a-función-en-64-bits) |
 | Inspección de objetos binarios y análisis de funciones| [Link](Inspección-de-objetos-binarios-y-análisis-de-código-en-lenguaje-ensamblador-x86)
-| Manejo de memoria             | [Link](Memoria)                                             |
 | SIMD                          | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
-| POSIX Threads                 | [Link](POSIX-Threads)                                       |
-| Buffering                     | [Link](Buffering-de-Entrada-Salida)            |
+| Manejo de memoria             | [Link](Memoria)                                             |
+| Memoria Virtual|
 
 ## Material adicional sobre Python
 La lectura de los siguientes cuadernos servirán como material auxiliar para aprender a medir tiempos de ejecución de las funciones implementadas en los laboratorios del curso:
