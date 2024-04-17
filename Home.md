@@ -8,6 +8,7 @@ Bienvenidos al curso de Arquitectura de Computadoras. El material desarrollado e
 | Título | Enlace |
 |--------|--------|
 | Medidas de rendimiento| [Link](Medidas-de-rendimiento)|
+| Benchmarking|
 | Lenguaje ensamblador  | [Link](Lenguaje-ensamblador)|
 | Operaciones en punto flotante | [Link](Punto-Flotante) |
 | Calling conventions           | [Link](Convenciones-de-llamadas-a-función-en-64-bits) |
@@ -15,6 +16,7 @@ Bienvenidos al curso de Arquitectura de Computadoras. El material desarrollado e
 | SIMD                          | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
 | Manejo de memoria             | [Link](Memoria)                                             |
 | Memoria Virtual|
+| Paralelismo|
 
 ## Material adicional sobre Python
 La lectura de los siguientes cuadernos servirán como material auxiliar para aprender a medir tiempos de ejecución de las funciones implementadas en los laboratorios del curso:
@@ -38,6 +40,9 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 
 * Ira Pohl, *A Book on C: Programming in C.*
 * David Patterson & John Hennessy, *Computer organization and design MIPS edition. The Hardware/Software interface.* 5ta (o 6ta) edición. 
+* Null, L. * Essentials of Computer Organization and Architecture. Jones & Bartlett Learning.
+* William, S. * Computer organization and architecture: designing for performance.
+
 Un inconveniente de este último enlace es que tarda un poco más en actualizarse. Si también tuviera este inconveniente, lo recomendable es descargar el cuaderno y ejecutarlo desde `Google Colab`.
 En caso de duda comunicarse con Stefano Sosa (stefano.sosac@pucp.edu.pe).
 
