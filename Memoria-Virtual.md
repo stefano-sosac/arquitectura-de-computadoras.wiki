@@ -38,7 +38,7 @@ Así msmo, la dirección física también se divide en 2 campos:
 
 Este proceso de traducción de direcciones es similar al que usamos cuando dividimos las direcciones de la memoria principal en campos para los algoritmos de mapeo de caché y similar a los bloques de caché. Los tamaños de página suelen ser potencias de 2, lo cual simplifica la extracción de números de página y las compensaciones de las direcciones virtuales.
 
-## Ejemplo
+## Ejemplo 1
 Se tiene una memoria virtual con un tamaño de 256 bytes y una memoria física de 4 page frames. Considerar que las páginas tienen un tamaño de 32 bytes y la tabla de páginas es la siguiente:
 | Página | Frame | Bit de validación |
 |:--------:|:-------:|:-------------------:|
@@ -72,3 +72,18 @@ El campo de página muestra que se hace referencia a la página 0. Al revisar la
 |:----------------:|:-------:|:-------------------:|
 | 10             | 01101 | 1001101|
 
+## Ejemplo 2
+Un espacio virtual de 8KiB tiene una memoria física de 4KiB y un tamaño de página de 1KiB.  Hallar el formato de MV y MF. • Además, se tiene la siguiente tabla de páginas: 
+| Página | Frame | Bit de validación |
+|:--------:|:-------:|:-------------------:|
+| 0      | -     | 1                 |
+| 1      | 3     | 0                 |
+| 2      | 0     | 0                 |
+| 3      | -     | 1                 |
+| 4      | -     | 1                 |
+| 5      | 1     | 0                 |
+| 6      | 2     | 0                 |
+| 7      | -     | 1                 |
+Se pide hallar las direcciones físicas de las siguientes direcciones: 
+* 0x1553 
+* 0x553
