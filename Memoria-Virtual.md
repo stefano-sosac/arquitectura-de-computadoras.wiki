@@ -62,3 +62,7 @@ El primer paso es hallar los bits necesarios para hallar el campo de página y e
 
 Por otro lado, para hallar los bits asignados al campo de frame basta con observar la cantidad de page frames. En este caso, son 4 page frames; por lo tanto, se necesitarán 2 bits para representar cualquiera de los page frames asignaddos. El campo de desplazamiento tiene el mismo tamaño que el de memoria virtual
 
+Ahora que ya se tiene el formato se pasará a descomponer la dirección virtual
+| Dirección Virtual (DV)| DV(binario)|campo de página (3 bits)|campo de desplazamiento (5 bits)|
+|:----------------:|:-------:|:-------------------:|:-------------------:|
+| 0x0D             | 00001101 | 000            |01101|
