@@ -66,3 +66,9 @@ Ahora que ya se tiene el formato se pasará a descomponer la dirección virtual
 | Dirección Virtual (DV)| DV(binario)|campo de página (3 bits)|campo de desplazamiento (5 bits)|
 |:----------------:|:-------:|:-------------------:|:-------------------:|
 | 0x0D             | 00001101 | 000            |01101|
+
+El campo de página muestra que se hace referencia a la página 0. Al revisar la tabla de página vemos que la página 0 hace referencia al frame 2; por tanto, la traducción a la dirección física es la siguiente:
+| Campo de frame (2 bits)| campo de desplazamiento (5 bits)|Dirección Física (7 bits)|
+|:----------------:|:-------:|:-------------------:|
+| 10             | 01101 | 1001101|
+
