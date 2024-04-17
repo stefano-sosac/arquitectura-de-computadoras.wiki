@@ -74,8 +74,9 @@ El campo de página muestra que se hace referencia a la página 0. Al revisar la
 
 ## Ejemplo 2
 Un espacio virtual de 8KiB tiene una memoria física de 4KiB y un tamaño de página de 1KiB.  Hallar el formato de MV y MF. • Además, se tiene la siguiente tabla de páginas: 
+
 | Página | Frame | Bit de validación |
-|:--------:|:-------:|:-------------------:|
+|:------:|:-----:|:-----------------:|
 | 0      | -     | 1                 |
 | 1      | 3     | 0                 |
 | 2      | 0     | 0                 |
@@ -84,6 +85,7 @@ Un espacio virtual de 8KiB tiene una memoria física de 4KiB y un tamaño de pá
 | 5      | 1     | 0                 |
 | 6      | 2     | 0                 |
 | 7      | -     | 1                 |
+
 Se pide hallar las direcciones físicas de las siguientes direcciones: 
 * 0x1553 
 * 0x553
