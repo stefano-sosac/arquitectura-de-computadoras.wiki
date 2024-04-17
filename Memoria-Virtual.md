@@ -89,3 +89,14 @@ Un espacio virtual de 8KiB tiene una memoria física de 4KiB y un tamaño de pá
 Se pide hallar las direcciones físicas de las siguientes direcciones: 
 * 0x1553 
 * 0x553
+
+# Tiempo de acceso usando paginación
+En un sistema, el acceso a memoria principal requiere 200 ns y el fallo de página es de 1%, asumiendo que el costo temporal de acceder a una página que no está en memoria es de 10 ms, calcular el tiempo de acceso promedio. Considerar que los 10 ms incluyen el tiempo necesario de transferir una página en la memoria, actualizar la tabla de página y acceder a la data.
+
+# Translation look-aside buffer (TLB)
+Es básicamente la caché para la tabla de páginas. Cada entrada de TLB consta de un número de página virtual y su número de cuadro correspondiente. Utiliza mapeo asociativo. A menudo, las computadoras actuales tienen dos TLB separados: uno para instrucciones y otro para datos.
+![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/814ef6ca-6520-4e5c-a15d-bed73ef6d0e3)
+
+# Memoria caché - TLB - Paginación
+![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/048152b3-df2e-410f-8a7e-75ecae24d358)
+
