@@ -87,7 +87,7 @@ Si el lector revisa los manuales Intel-64 o IA-32, se encontrará con instruccio
 
 ## Registros de Punto Flotante
 
-Hay un conjunto dedicado de registros, referidos como registros **XMM**, empleados para dar soporte a las instrucciones en punto flotante. Las instrucciones en punto flotante necesariamente se tienen que usar con estos registros. Los **XMM** son de 128 bits, pero en los últimos procesadores son de 256 bits. Hay 16 registros **XMM** que van desde `xmm0` hasta `xmm15`. Estos registros pueden ser empleados para instrucciones que operan sobre un único valor (escalares) o en un conjunto de elementos (vectoriales), pero para esta oportunidad solo se empleará los últimos 32 o 64 bits de estos registros pues solo se van a realizar operaciones escalares. [↑](#contenidos)
+Hay un conjunto dedicado de registros, referidos como registros **XMM**, empleados para dar soporte a las instrucciones en punto flotante. Las instrucciones en punto flotante necesariamente se tienen que usar con estos registros. Los **XMM** son de 128 bits, pero en los últimos procesadores son de 256 bits. Hay 16 registros **XMM** que van desde `xmm0` hasta `xmm15`. Estos registros pueden ser empleados para instrucciones que operan sobre un único valor (escalares) o en un conjunto de elementos (vectoriales), pero para esta oportunidad solo se empleará los últimos 32 o 64 bits de estos registros pues solo se van a realizar operaciones escalares. 
 
 # Instrucciones de Punto Flotante 
 
@@ -98,11 +98,11 @@ La presentación de las instrucciones para operaciones de punto flotante será b
 * Instrucciones Aritméticas de Punto Flotante.
 * Intrucciones de Control de Punto Flotante.
 
-Para una lista completa de las instrucciones se puede revisar el siguiente [enlace](https://www.felixcloutier.com/x86/). [↑](#contenidos)
+Para una lista completa de las instrucciones se puede revisar el siguiente [enlace](https://www.felixcloutier.com/x86/). 
 
 ## Instruciones de Transferencia de Datos Escalares
 
-Estas instrucciones permiten transferir datos de una posición de memoria a un registro, y de un registro a una posición de memoria y de un registro a otro registro. Hay dos instrucciones para mover escalares en punto flotante: `movss` para mover valores de 32 bits (`float`) y `movsd` para mover valores de 64 bits (`double`). [↑](#contenidos)
+Estas instrucciones permiten transferir datos de una posición de memoria a un registro, y de un registro a una posición de memoria y de un registro a otro registro. Hay dos instrucciones para mover escalares en punto flotante: `movss` para mover valores de 32 bits (`float`) y `movsd` para mover valores de 64 bits (`double`). 
 
 ```asm
     movss xmm0, [a]     ; mover el valor en a al registro xmm0
