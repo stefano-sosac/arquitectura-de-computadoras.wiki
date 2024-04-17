@@ -95,6 +95,7 @@ En un sistema, el acceso a memoria principal requiere 200 ns y el fallo de pági
 
 # Translation look-aside buffer (TLB)
 Es básicamente la caché para la tabla de páginas. Cada entrada de TLB consta de un número de página virtual y su número de cuadro correspondiente. Utiliza mapeo asociativo. A menudo, las computadoras actuales tienen dos TLB separados: uno para instrucciones y otro para datos.
+
 ![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/814ef6ca-6520-4e5c-a15d-bed73ef6d0e3)
 
 # Memoria caché - TLB - Paginación
