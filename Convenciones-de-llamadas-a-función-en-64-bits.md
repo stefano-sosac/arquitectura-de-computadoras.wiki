@@ -300,3 +300,23 @@ b) Implementar la función en C que permita calcular la raíz cuadrada por el m�
 c) Mostrar para los números 2000 y 15000 con una precisión de 0.001 
 
 d) Evaluar los tiempos de ejecución de C y ASM
+
+## Ejercicio 2
+Se tiene la siguiente ecuación:
+
+$$
+s =  \sum_{n=1}^{N}{\frac{(n^{2}+1)}{a^b}}
+$$
+
+
+La cual es una productoria en donde N, a y b ∈ $\mathbf{N}$. Además, se sabe que N es un número que como máximo debe ser 4 294 967 295, y que a y b serán restringidos a valores menores que 8 (podrían ser tan grandes como N, pero serán restringidos a un máximo de 8).
+
+Se le pide realizar un análisis comparativo entre funciones de C y ASM que implementen la ecuación presentada.
+
+a) Implementar la ecuación en C sin hacer uso de pow
+
+b) Implementar la ecuación en C haciendo uso de la función pow
+
+c) Implementar la ecuación en ASM
+
+d) Medir los tiempos de ejecución para el máximo valor de N. Asignar los valores de a y b que considere conveniente. Comparar los tiempos de ejecución y validar qué implementación presenta mejores resultados.
