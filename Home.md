@@ -40,8 +40,8 @@ Cualquier comentario respecto al material presentado, enviar correo a:
 
 * Ira Pohl, *A Book on C: Programming in C.*
 * David Patterson & John Hennessy, *Computer organization and design MIPS edition. The Hardware/Software interface.* 5ta (o 6ta) edición. 
-* Null, L. * Essentials of Computer Organization and Architecture. Jones & Bartlett Learning.
-* William, S. * Computer organization and architecture: designing for performance.
+* Null, L. * Essentials of Computer Organization and Architecture. *
+* William, S. * Computer organization and architecture: designing for performance. *
 
 Un inconveniente de este último enlace es que tarda un poco más en actualizarse. Si también tuviera este inconveniente, lo recomendable es descargar el cuaderno y ejecutarlo desde `Google Colab`.
 En caso de duda comunicarse con Stefano Sosa (stefano.sosac@pucp.edu.pe).
