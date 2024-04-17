@@ -28,9 +28,15 @@ La dirección virtual se divide en 2 campos:
 
 * Campo de página: para representar la página a la que hace referencia.
 
-* Campo de desplazamiento (offset): para representar el desplazamiento dentro de esa página donde se encuentran los datos solicitados. 
+* Campo de desplazamiento: para representar el desplazamiento dentro de esa página donde se encuentran los datos solicitados. 
 
-Este proceso de traducción de direcciones es similar al que usamos cuando dividimos las direcciones de la memoria principal en campos para los algoritmos de mapeo de caché y similar a los bloques de caché. • Los tamaños de página suelen ser potencias de 2, lo cual simplifica la extracción de números de página y las compensaciones de las direcciones virtuales.
+Así msmo, la dirección física también se divide en 2 campos:
+
+* Campo de frame: para representar el frame al que se hace referencia.
+
+* Campo de desplazamiento: para representar el desplazamiento dentro del frame donde se encuentran los datos solicitados. El tamaño es el mismo que de la dirección virtual.
+
+Este proceso de traducción de direcciones es similar al que usamos cuando dividimos las direcciones de la memoria principal en campos para los algoritmos de mapeo de caché y similar a los bloques de caché. Los tamaños de página suelen ser potencias de 2, lo cual simplifica la extracción de números de página y las compensaciones de las direcciones virtuales.
 
 ## Ejemplo
 Se tiene una memoria virtual con un tamaño de 256 bytes y una memoria física de 4 page frames. Considerar que las páginas tienen un tamaño de 32 bytes y la tabla de páginas es la siguiente:
@@ -46,6 +52,13 @@ Se tiene una memoria virtual con un tamaño de 256 bytes y una memoria física d
 | 7      | 3     | 1                 |
 
 Además, se le pide hallar el formato de MV a MP y hallar a qué dirección física ingresa en las siguientes direcciones:
-0x0D
-0x40
-0xE2
+* 0x0D
+* 0x40
+* 0xE2
+
+Solución:
+
+El primer paso es hallar los bits necesarios para hallar el campo de página y el campo de desplazamiento. En nuestro caso, se observa que existen 8 páginas; por tanto, solo se necesitan 3 bits en el campo de página. Así mismo, la cantidad de bits del campo de desplazamiento se calcula con el tamaño de página. En este caso, la página tiene un tamaño de 32 bytes, por lo que, el campo de desplazamiento debe contener 5 bits para hacer referencia a todos los bytes dentro de la página. 
+
+Por otro lado, para hallar los bits asignados al campo de frame basta con observar la cantidad de page frames. En este caso, son 4 page frames; por lo tanto, se necesitarán 2 bits para representar cualquiera de los page frames asignaddos. El campo de desplazamiento tiene el mismo tamaño que el de memoria virtual
+
