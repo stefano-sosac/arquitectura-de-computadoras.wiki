@@ -15,7 +15,7 @@ Bienvenidos al curso de Arquitectura de Computadoras. El material desarrollado e
 | Inspección de objetos binarios y análisis de funciones| [Link](Inspección-de-objetos-binarios-y-análisis-de-código-en-lenguaje-ensamblador-x86)
 | SIMD                          | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
 | Manejo de memoria             | [Link](Jerarquía--de-Memoria-(Memoria-Caché))                                             |
-| Memoria Virtual|
+| Memoria Virtual|[Link](Memoria-Virtual)
 | Paralelismo|
 
 ## Material adicional sobre Python
