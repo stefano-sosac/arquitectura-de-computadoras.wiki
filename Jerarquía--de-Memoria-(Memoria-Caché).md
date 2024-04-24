@@ -73,7 +73,7 @@ En lo referente a las memorias caché, cuando se quiere acceder a un dato y este
 
 Es por eso que muchos algoritmos no solo se basan en la lógica de la resolución del problema en sí, sino que también organizan la estructura de acceso a datos de tal manera que, si algunos valores deben ser reutilizados para futuras operaciones, estos puedan aprovechar la localidad tanto espacial como temporal para la mejora del tiempo de ejecución del programa. 
 
-## Tiempo de acceso promedio
+# Tiempo de acceso promedio
 El tiempo de acceso promedio permite estimar cuánto tiempo es la respuesta en la búsqueda de un elemento a petición del procesador. Ante ello, es necesario definir algunos términos adicionales:
 * Hit rate: Porcentaje de acceso a memoria encontrado en un nivel de memoria.
 * Miss rate: Porcentaje de acceso a memoria no encontrado en un nivel de memoria (Miss rate = 1-Hit rate).
@@ -115,6 +115,7 @@ Es la forma más sencilla de asignar una posición de la caché a cada valor de 
 Se debe recordar que toda dirección de memoria está compuesta por bits. Esto significa que, por ejemplo, si una memoria tiene capacidad de 4 MiB y es direccionable por byte, existirán 2^22 direcciones. Cada dirección tendrá la misma cantidad de bits para ser representada.
 
 Por tanto, para determinar el formato que me permite almacenar un dato en la memoria caché, conociendo la dirección de memoria a la que se hace referencia se debe hacer el uso del **formato de mapeo directo**. El formato consiste en descomponer la dirección física en 3 campos: Etiqueta, Bloque y Desplazamiento, en ese orden. Cada campo tendrá asignado un número de bits dependiendo las características de la memoria caché.
+
 ### Ejemplo
 La memoria principal de un sistema es direccionable por byte y cuenta con 4 bloques de memoria. La memoria caché del mismo sistema cuenta con 2 bloques de 4 bytes cada una y originalmente se encuentra vacía. Se le pide determinar el formato de mapeo directo.
 
@@ -170,8 +171,26 @@ Como se observa, para este requerimiento no se tuvo que hacer uso de la memoria 
 A continuación, se le invita a brindar el estado final de la memoria caché para los accesos a las direcciones: 0x6, 0xA, 0xD y 0x5
 
 # Mapeo Asociativo 
+El mapeo asociativo utiliza la memoria caché para almacenar datos de tal manera que cualquier bloque de datos de la memoria principal pueda ir a cualquier lugar de la caché. A diferencia del mapeo directo, el mapeo asociativo solo utiliza etiquetas para encontrar el bloque de interés. Siendo así, el formato consiste en descomponer la dirección física en 2 campos: Etiqueta y Desplazamiento, en ese orden. 
 
-# Mapeo Asociativo por N-vías
+Los bloques se llenan de forma consecutiva iniciando desde el primer bloque. Cuando la memoria caché está llena, se utiliza un algoritmo de reemplazo. Entre los algoritmos más comunes se utilizan:
+
+1. First In First Out (FIFO)
+2. Least Recently Used (LRU)
+3. Least Frequently Used (LFU)
+4. Random
+
+## Ejemplo
+Se utilizarán los mismos datos del ejemplo presentado en mapeo directo, con la diferencia que ahora se utilizará mapeo asociativo. Por tanto, para hallar el formato, se necesitan identificar los siguientes datos:
+
+1. Cantidad de bits para representar la dirección física
+2. Cantidad de bits para representar la desplazamiento
+3. Cantidad de bits para representar la etiqueta
+
+Por tanto el formato quedaría de la siguiente manera:
+
+| Etiqueta (2)| Desplazamiento (2)|
+|-------------|-------------------|
 
 
 # Ejercicios de aplicación
