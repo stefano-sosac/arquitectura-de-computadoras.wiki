@@ -240,11 +240,11 @@ Esta política asegura que todas las escrituras a la caché se realicen simultá
 ## Write-back
 En write-back, las escrituras se realizan solo en la caché. La actualización en la memoria principal se retrasa hasta que el bloque de caché necesita ser reemplazado. Esto se marca con un "dirty bit". Cuando el bloque se reemplaza, si el dirty bit está activado, entonces se escribe en la memoria principal.
 
-# Write-Allocate
+## Write-Allocate
 
 La política de write-allocate se usa junto con write-back. Cuando se escribe en una dirección de memoria que no está en la caché, se carga ese bloque en la caché antes de realizar la escritura. Este enfoque es opuesto al de write-around.
 
-# Write-Around
+## Write-Around
 
 Con la política de write-around, las escrituras se realizan directamente en la memoria principal, omitiendo la caché. Esto evita llenar la caché con datos que no se van a reutilizar, lo que puede ser útil si la escritura es única y no se espera que se lea pronto.
 
