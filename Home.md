@@ -8,7 +8,7 @@ Bienvenidos al curso de Arquitectura de Computadoras. El material desarrollado e
 | Título | Enlace |
 |--------|--------|
 | Medidas de rendimiento| [Link](Medidas-de-rendimiento)|
-| Benchmarking|
+| Benchmarking| [Link] (Benchmarking)
 | Lenguaje ensamblador  | [Link](Lenguaje-ensamblador)|
 | Operaciones en punto flotante | [Link](Punto-Flotante) |
 | Calling conventions           | [Link](Convenciones-de-llamadas-a-función-en-64-bits) |
