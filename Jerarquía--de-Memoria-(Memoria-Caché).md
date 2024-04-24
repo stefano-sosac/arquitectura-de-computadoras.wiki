@@ -146,9 +146,9 @@ Finalmente, el formato de mapeo directo quedaría de la siguiente manera:
 Ahora que ya se cuenta con el formato, es posible entender cómo funciona la interacción entre ambas memorias y el procesador. Para ello, se extenderá el ejemplo anterior. 
 
 Suponer que el procesador hace un requerimiento de memoria de la dirección 0x3. Siguiendo la jerarquía de memoria, la búsqueda debe realizarse primero en la caché. El procedimiento, siguiendo el formato previamente hallado, implica hallar el equivalente en bits de la dirección requerida y buscar el bloque de interés. En este caso:
-| Dirección Hexadecimal| Dirección en binario| Etiqueta (1)| Bloque (1)| Desplazamiento (2)|
-|:-------------:|:-----------:|:-------------------:|:-------------------:|:-------------------:|
-|0x3|0011|0|0|11|
+| Dirección Hexadecimal| Dirección en binario| Etiqueta (1)| Bloque (1)| Desplazamiento (2)| Hit/Miss |
+|:-------------:|:-----------:|:-------------------:|:-------------------:|:-------------------:| :----: |
+|0x3|0011|0|0|11| Miss|
 
 Como se observa el formato indica que se debe buscar en el B0 si se encuentra la etiqueta 0. Dado que la memoria caché inicialmente se encuentra vacía, al realizar este requerimiento se generará un fallo (Miss). Por tanto, lo siguiente es buscar en el siguiente nivel de la jerarquía del sistema, en este caso, la RAM. En dicho nivel efectivamente se encuentra la dirección 0x3. Hay que recordar que la información se traslada por bloque, entonces, para este ejemplo se tomará la información que se encuentra contenida en el bloque que contiene las direcciones desde la 0x0 hasta la 0x3. Ahora el estado de la memoria caché queda como se muestra en la Figura 3.
 ![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/091e9097-559c-4a7c-b3b4-b373e586ee71)
@@ -157,9 +157,9 @@ Figura 3. Estado de la caché después de realizar el llamado a la dirección 0x
 
 Como se observa, ahora la caché contiene los datos del primer bloque de la RAM. Así mismo, se le ha asignado al bloque 0 (B0) la etiqueta 0.
 Para un mejor entendimiento, se seguirá extendiendo el ejemplo. Ahora, imaginar que el procesador hace un requerimiento a la dirección 0x2, entonces, se hará uso del formato para ubicar qué debe buscar en la caché:
-| Dirección Hexadecimal| Dirección en binario| Etiqueta (1)| Bloque (1)| Desplazamiento (2)|
-|:-------------:|:-----------:|:-------------------:|:-------------------:|:-------------------:|
-|0x2|0010|0|0|10|
+| Dirección Hexadecimal| Dirección en binario| Etiqueta (1)| Bloque (1)| Desplazamiento (2)| Hit/Miss|
+|:-------------:|:-----------:|:-------------------:|:-------------------:|:-------------------:|:----:|
+|0x2|0010|0|0|10|Hit|
 
 El formato indica que se debe hacer la búsqueda en el B0 y se debe evaluar si la etiqueta asignada es 0. En este caso, tal como se observa en la Figura. 3, el B0 tiene asignada la etiqueta 0, por tanto, se produce un Hit lo que indica que sí se encontrará el dato que se busca. Una vez producido el Hit ahora se usará el dato de desplazamiento. Según el formato, el desplazamiento es de 10 lo que es equivalente a la posición 2 dentro del bloque. Entonces el dato se buscará en esa posición. Para fines ilustrativos, se ha colocado los desplazamientos de cada elemento en cada byte de B0 en la Figura. 4
 ![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/9069f6d2-5de2-44d7-a205-e96ab1fdc509)
@@ -194,14 +194,34 @@ Por tanto el formato quedaría de la siguiente manera:
 
 Una vez identificado el formato partiremos nuevamente de la distribución mostrada en la Figura 2 (memoria caché vacía). Por tanto, si se realiza el llamado a la dirección 0x3, debería suceder lo siguiente:
 
-| Dirección Hexadecimal| Dirección en binario| Etiqueta (2)| Desplazamiento (2)|
-|:-------------:|:-----------:|:-------------------:|:-------------------:|
-|0x3|0011|00|11|
+| Dirección Hexadecimal| Dirección en binario| Etiqueta (2)| Desplazamiento (2)| Hit/Miss|
+|:-------------:|:-----------:|:-------------------:|:-------------------:| : ---- :|
+|0x3|0011|00|11| Miss|
 
 Como se observa, ahora la etiqueta contiene los bits 00. Por tanto, si bien el contenido es el mismo que el mapeo directo el almacenamiento de la etiqueta es diferente (Ver Figura 5).
 ![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/e580255f-93ee-450e-b42b-161a500a2fc6)
 
 Figura 5. Estado de la memoria caché después de llamar a la dirección 0x3 usando mapeo asociativo
+
+Para un entendimiento adecuado de cómo realizar el reemplazo del bloque, se llamarán a las direcciones 0xA y 0xE de forma consecutiva. Por tanto:
+
+| Dirección Hexadecimal| Dirección en binario| Etiqueta (2)| Desplazamiento (2)| Hit/Miss|
+|:-------------:|:-----------:|:-------------------:|:-------------------:|:----:|
+|0xA|1010|10|10| Miss|
+En este caso, se produce un miss debido a que la etiqueta 10 no se encuentra en ningún bloque. Entonces el estado de la memoria caché queda como en la Figura 6:
+![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/6a975c92-90ab-497f-aac5-c2a6086ddf74)
+
+Figura 6. Estado de la memoria caché después de llamar a la dirección 0xA usando mapeo asociativo
+
+En el llamado a 0xE:
+| Dirección Hexadecimal| Dirección en binario| Etiqueta (2)| Desplazamiento (2)| Hit/Miss|
+|:-------------:|:-----------:|:-------------------:|:-------------------:|:----:|
+|0xE|1110|11|10| Miss|
+También se produce un Miss debido a que la etiqueta 11 no está asociada a ningún bloque de la caché; sin embargo, la caché ya se encuentra llena y se debe reemplazar un bloque. Para efectos prácticos se utilizará el algoritmo de reemplazo FIFO que consiste en saber cuál de los bloques fue el primero en entrar ya que ese será el primero en salir. Para nuestros accesos, el primer bloque en entrar fue B0; por tanto, el estado final de la memoria caché queda implica el reemplazo de este bloque (ver Figura 7).
+
+![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/7b5bf2e9-c39c-42de-b90e-be4072e6514b)
+
+Figura 7. Estado de la memoria caché después de llamar a la dirección 0xE usando mapeo asociativo
 
 
 
