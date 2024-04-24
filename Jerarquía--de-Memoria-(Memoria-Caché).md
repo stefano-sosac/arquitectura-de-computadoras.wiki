@@ -208,15 +208,17 @@ Para un entendimiento adecuado de cómo realizar el reemplazo del bloque, se lla
 | Dirección Hexadecimal| Dirección en binario| Etiqueta (2)| Desplazamiento (2)| Hit/Miss|
 |:-------------:|:-----------:|:-------------------:|:-------------------:|:----:|
 |0xA|1010|10|10| Miss|
+
 En este caso, se produce un miss debido a que la etiqueta 10 no se encuentra en ningún bloque. Entonces el estado de la memoria caché queda como en la Figura 6:
 ![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/6a975c92-90ab-497f-aac5-c2a6086ddf74)
 
 Figura 6. Estado de la memoria caché después de llamar a la dirección 0xA usando mapeo asociativo
 
 En el llamado a 0xE:
-| Dirección Hexadecimal| Dirección en binario| Etiqueta (2)| Desplazamiento (2)| Hit/Miss|
-|:-------------:|:-----------:|:-------------------:|:-------------------:|:----:|
+| Dirección Hexadecimal| Dirección en binario| Etiqueta (2)| Desplazamiento (2)|Hit/Miss|
+|:--------------------:|:-------------------:|:-----------:|:-----------------:|:------:|
 |0xE|1110|11|10| Miss|
+
 También se produce un Miss debido a que la etiqueta 11 no está asociada a ningún bloque de la caché; sin embargo, la caché ya se encuentra llena y se debe reemplazar un bloque. Para efectos prácticos se utilizará el algoritmo de reemplazo FIFO que consiste en saber cuál de los bloques fue el primero en entrar ya que ese será el primero en salir. Para nuestros accesos, el primer bloque en entrar fue B0; por tanto, el estado final de la memoria caché queda implica el reemplazo de este bloque (ver Figura 7).
 
 ![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/7b5bf2e9-c39c-42de-b90e-be4072e6514b)
