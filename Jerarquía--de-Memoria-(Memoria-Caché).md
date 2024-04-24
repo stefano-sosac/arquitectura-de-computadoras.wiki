@@ -225,6 +225,33 @@ También se produce un Miss debido a que la etiqueta 11 no está asociada a ning
 
 Figura 7. Estado de la memoria caché después de llamar a la dirección 0xE usando mapeo asociativo
 
+A continuación, se le invita a brindar el estado final de la memoria caché para los accesos a las direcciones: 0x6, 0xA, 0xD y 0x5.
+
+# Mapeo Asociativo por N - vías
+
+# Políticas de Escritura de Caché
+
+Las políticas de escritura de caché se refieren a cómo se gestionan los datos entre la caché y la memoria principal cuando se realizan operaciones de escritura. Estas políticas son fundamentales para el rendimiento y la coherencia de los sistemas de computadoras.
+
+## Write-Through
+
+Esta política asegura que todas las escrituras a la caché se realicen simultáneamente en la memoria principal. Esto mantiene la coherencia de los datos, pero puede resultar en escrituras más lentas.
+
+## Write-back
+En write-back, las escrituras se realizan solo en la caché. La actualización en la memoria principal se retrasa hasta que el bloque de caché necesita ser reemplazado. Esto se marca con un "dirty bit". Cuando el bloque se reemplaza, si el dirty bit está activado, entonces se escribe en la memoria principal.
+
+# Write-Allocate
+
+La política de write-allocate se usa junto con write-back. Cuando se escribe en una dirección de memoria que no está en la caché, se carga ese bloque en la caché antes de realizar la escritura. Este enfoque es opuesto al de write-around.
+
+# Write-Around
+
+Con la política de write-around, las escrituras se realizan directamente en la memoria principal, omitiendo la caché. Esto evita llenar la caché con datos que no se van a reutilizar, lo que puede ser útil si la escritura es única y no se espera que se lea pronto.
+
+
+
+
+
 
 
 # Ejercicios de aplicación
