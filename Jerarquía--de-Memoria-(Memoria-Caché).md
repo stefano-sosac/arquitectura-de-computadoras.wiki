@@ -192,6 +192,18 @@ Por tanto el formato quedaría de la siguiente manera:
 | Etiqueta (2)| Desplazamiento (2)|
 |-------------|-------------------|
 
+Una vez identificado el formato partiremos nuevamente de la distribución mostrada en la Figura 2 (memoria caché vacía). Por tanto, si se realiza el llamado a la dirección 0x3, debería suceder lo siguiente:
+
+| Dirección Hexadecimal| Dirección en binario| Etiqueta (2)| Desplazamiento (2)|
+|:-------------:|:-----------:|:-------------------:|:-------------------:|
+|0x3|0011|00|11|
+
+Como se observa, ahora la etiqueta contiene los bits 00. Por tanto, si bien el contenido es el mismo que el mapeo directo el almacenamiento de la etiqueta es diferente (Ver Figura 5).
+![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/e580255f-93ee-450e-b42b-161a500a2fc6)
+
+Figura 5. Estado de la memoria caché después de llamar a la dirección 0x3 usando mapeo asociativo
+
+
 
 # Ejercicios de aplicación
 
