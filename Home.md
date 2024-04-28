@@ -10,6 +10,7 @@ Bienvenidos al curso de Arquitectura de Computadoras. El material desarrollado e
 | Medidas de rendimiento| [Link](Medidas-de-rendimiento)|
 | Benchmarking| [Link](Benchmarking)
 | Lenguaje ensamblador  | [Link](Lenguaje-ensamblador)|
+| Depuración de Programas| [Link](Depuración-de-programas)
 | Operaciones en punto flotante | [Link](Punto-Flotante) |
 | Calling conventions           | [Link](Convenciones-de-llamadas-a-función-en-64-bits) |
 | Inspección de objetos binarios y análisis de funciones| [Link](Inspección-de-objetos-binarios-y-análisis-de-código-en-lenguaje-ensamblador-x86)
