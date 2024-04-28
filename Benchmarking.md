@@ -18,7 +18,28 @@ Si consideramos que diferentes benchmarks pueden brindar información sobre el d
   <img src="https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/f819f7a6-d9cc-437f-9637-4b73b3ac922d" width="300">
 </p>
 
-Siendo $n$, $r_i$ y $R$ el número de benchmarks, el ratio de cada benchmark y el ratio total.
+Siendo $n$, $r_i$ y $R$ el número de benchmarks, el ratio de cada benchmark y el ratio total, respectivamente.
+
+##Ejemplo
+
+Se requiere hacer la adquisición de un nuevo sistema de cómputo. Para ello, se han medido los tiempos de ejecución de los benchmark test_cache, image_visualization y storage_latency en el sistema que se desea reemplazar. Entre las opciones de adquisición se cuenta con las computadoras A y B en las cuales también se han medido los tiempos de ejecución de los benchmarks codificiados. Los resultados se adjuntan en la siguiente Tabla:
+
+| Benchmark             | Tiempo de Referencia (us)| Tiempo PC A (us) | Tiempo PC B (us)|
+|-----------------------|------------|----------|----------|
+| test_cache            | 7.02     | 4.12     | 5.97     |
+| image_visualization   | 6.62     | 3.72     | 2.70     |
+| storage_latency       | 4.72     | 3.91     | 3.81     |
+
+Se pide evaluar qué computadora sería la más conveniente para reemplazar al sistema actual.
+
+###Solución
+Primero se evaluará el ratio de cada benchmark:
+
+| Benchmark             | Ratio A ($r_{i}$)|Ratio B ($r_{i}$)|
+|-----------------------|---------|-------|
+| test_cache            | 1.70     |1.17| 
+| image_visualization   | 1.77     |2.45| 
+| storage_latency       | 1.20     |1.23| 
 
 
 
