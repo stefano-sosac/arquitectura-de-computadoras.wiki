@@ -43,5 +43,5 @@ Primero se evaluará el ratio de cada benchmark:
 
 
 Aplicando la fórmula para hallar el ratio general:
-$$(1.70 \times 1.77 \times 1.20)^{\frac{1}{n})$$
+$$(1.70 \times 1.77 \times 1.20)^{\frac{1}{n}}$$
 
