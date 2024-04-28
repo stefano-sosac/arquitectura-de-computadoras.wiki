@@ -37,7 +37,7 @@ Se pide evaluar qué computadora sería la más conveniente para reemplazar al s
 Primero se evaluará el ratio de cada benchmark:
 
 | Benchmark             | Ratio A ($r_{i}$)|Ratio B ($r_{i}$)|
-|-----------------------|---------|-------|
+|-----------------------|:---------:|:-------:|
 | test_cache            | 1.70     |1.17| 
 | image_visualization   | 1.77     |2.45| 
 | storage_latency       | 1.20     |8.54| 
