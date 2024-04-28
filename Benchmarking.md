@@ -98,3 +98,34 @@ Tal como se observa, los tiempos de ejecución no son muy estables; por tanto, e
 
 Linda Null menciona que ante diferentes tiempos de ejecución se suele tomar la mediana, otros autores sugieren el uso de la media armónica. Para fines prácticos, ambos dan resultados que minimizan el impacto de los valores atípicos por lo que son válidos para calcular el tiempo de ejecución.
 
+#Ejercicios:
+
+A continuación se le brinda un conjunto de Benchmarks que deberá ejecutar en Google Colab.
+```python
+import numpy as np
+
+def benchmark_float_operations(size=1000000):
+    a = np.random.rand(size)
+    b = np.random.rand(size)
+    return a * b
+```
+```python
+def benchmark_integer_operations(count=1000000):
+    result = 0
+    for i in range(count):
+        result += i
+    return result
+
+```
+```python
+import os
+
+def benchmark_disk_io():
+    data = 'a' * 1024 * 1024  # 1 MB de datos
+    with open('test_file.txt', 'w') as f:
+        for _ in range(10):  # Escribe 10 MB de datos
+            f.write(data)
+    os.remove('test_file.txt')
+
+
+```
