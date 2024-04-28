@@ -98,9 +98,10 @@ Tal como se observa, los tiempos de ejecución no son muy estables; por tanto, e
 
 Linda Null menciona que ante diferentes tiempos de ejecución se suele tomar la mediana, otros autores sugieren el uso de la media armónica. Para fines prácticos, ambos dan resultados que minimizan el impacto de los valores atípicos por lo que son válidos para calcular el tiempo de ejecución.
 
+Ahora se le invita a realizar los siguientes ejercicios:
 #Ejercicios:
 
-A continuación se le brinda un conjunto de Benchmarks que deberá ejecutar en Google Colab.
+A continuación, se le brinda un conjunto de Benchmarks que deberá ejecutar en Google Colab.
 ```python
 import numpy as np
 
@@ -129,3 +130,5 @@ def benchmark_disk_io():
 
 
 ```
+
+Se le pide
