@@ -49,4 +49,41 @@ $$(1.17 \times 2.45 \times 1.23)^{\frac{1}{3}} = 2.90$$
 
 La computadora A es, en promedio, 1.53 más rápida que el sistema actual, mientras que la computadora B es, en promedio, 2.90 más rápida que la referencia. Por tanto, para este caso particular, la computadora B sería la más adecuada.
 
+##Variaciones del tiempo de ejecución
+De forma práctica, el tiempo de ejecución no suele ser estable sobretodo cuando el sistema operativo tiene más componentes de hardware y softwares complejos que utilizar. Analicemos el siguiente ejemplo:
+```python
+import time
+import matplotlib.pyplot as plt
 
+# Definimos la función para calcular factorial de manera iterativa
+def factorial_iterative(n):
+    result = 1
+    for i in range(1, n + 1):
+        result *= i
+    return result
+
+# Número para el cual calcularemos el factorial
+n = 500
+
+# Listas para guardar los tiempos de ejecución
+times_iterative = []
+
+# Realizamos 50 ejecuciones
+for _ in range(50):
+    # Medir tiempo para el método iterativo
+    tic = time.perf_counter()
+    factorial_iterative(n)
+    toc = time.perf_counter()
+    times_iterative.append(1e6*(toc - tic))
+
+# Generar gráfica
+plt.figure(figsize=(10, 5))
+plt.plot(times_iterative, label='Factorial Iterativo')
+plt.xlabel('Ejecución #')
+plt.ylabel('Tiempo (us)')
+plt.title('Tiempos de Ejecución de Factorial')
+plt.grid()
+plt.legend()
+plt.show()
+plt.close()
+```
