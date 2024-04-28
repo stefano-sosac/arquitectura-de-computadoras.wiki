@@ -18,7 +18,7 @@ Si consideramos que diferentes benchmarks pueden brindar información sobre el d
   <img src="https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/f819f7a6-d9cc-437f-9637-4b73b3ac922d" width="300">
 </p>
 
-Siendo $$n$$, $$r_i$$ y $$R$$ el número de benchmarks, el ratio de cada benchmark y el ratio total.
+Siendo $n$, $r_i$ y $R$ el número de benchmarks, el ratio de cada benchmark y el ratio total.
 
 
 
