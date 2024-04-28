@@ -28,7 +28,7 @@ Se requiere hacer la adquisición de un nuevo sistema de cómputo. Para ello, se
 |-----------------------|:------------:|:----------:|:----------:|
 | test_cache            | 7.02     | 4.12     | 5.97     |
 | image_visualization   | 6.62     | 3.72     | 2.70     |
-| storage_latency       | 4.72     | 3.91     | 3.81     |
+| storage_latency       | 4.72     | 3.91     | 1.81     |
 
 Se pide evaluar qué computadora sería la más conveniente para reemplazar al sistema actual.
 
@@ -39,9 +39,11 @@ Primero se evaluará el ratio de cada benchmark:
 |-----------------------|---------|-------|
 | test_cache            | 1.70     |1.17| 
 | image_visualization   | 1.77     |2.45| 
-| storage_latency       | 1.20     |1.23| 
+| storage_latency       | 1.20     |8.54| 
 
 
 Aplicando la fórmula para hallar el ratio general:
-$$(1.70 \times 1.77 \times 1.20)^{\frac{1}{n}}$$
+$$(1.70 \times 1.77 \times 1.20)^{\frac{1}{3}} = 1.53$$
+$$(1.17 \times 2.45 \times 1.23)^{\frac{1}{3}} = 2.90$$
+
 
