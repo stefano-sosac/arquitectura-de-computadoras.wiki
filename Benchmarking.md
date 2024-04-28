@@ -25,7 +25,7 @@ Siendo $n$, $r_i$ y $R$ el número de benchmarks, el ratio de cada benchmark y e
 Se requiere hacer la adquisición de un nuevo sistema de cómputo. Para ello, se han medido los tiempos de ejecución de los benchmark test_cache, image_visualization y storage_latency en el sistema que se desea reemplazar. Entre las opciones de adquisición se cuenta con las computadoras A y B en las cuales también se han medido los tiempos de ejecución de los benchmarks codificiados. Los resultados se adjuntan en la siguiente Tabla:
 
 | Benchmark             | Tiempo de Referencia (us)| Tiempo PC A (us) | Tiempo PC B (us)|
-|-----------------------|------------|----------|----------|
+|-----------------------|:------------:|:----------:|:----------:|
 | test_cache            | 7.02     | 4.12     | 5.97     |
 | image_visualization   | 6.62     | 3.72     | 2.70     |
 | storage_latency       | 4.72     | 3.91     | 3.81     |
@@ -42,5 +42,6 @@ Primero se evaluará el ratio de cada benchmark:
 | storage_latency       | 1.20     |1.23| 
 
 
-
+Aplicando la fórmula para hallar el ratio general:
+$$ (1.70 \times 1.77 \times 1.20)^{\frac{1}{n})$$
 
