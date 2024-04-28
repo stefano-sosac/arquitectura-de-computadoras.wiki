@@ -95,3 +95,6 @@ Al ejecutar este código en Google Colab, se obtendrá el siguiente resultado:
 ![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/041172c2-ed43-4f4d-8db1-4a50a6a176c0)
 
 Tal como se observa, los tiempos de ejecución no son muy estables; por tanto, es necesario utilizar un único que valor que sea lo suficientemente representativo del tiempo de ejecución del sistema de cómputo.
+
+Linda Null menciona que ante diferentes tiempos de ejecución se suele tomar la mediana, otros autores sugieren el uso de la media armónica. Para fines prácticos, ambos dan resultados que minimizan el impacto de los valores atípicos por lo que son válidos para calcular el tiempo de ejecución.
+
