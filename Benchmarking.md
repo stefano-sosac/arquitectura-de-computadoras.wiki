@@ -99,9 +99,10 @@ Tal como se observa, los tiempos de ejecución no son muy estables; por tanto, e
 Linda Null menciona que ante diferentes tiempos de ejecución se suele tomar la mediana, otros autores sugieren el uso de la media armónica. Para fines prácticos, ambos dan resultados que minimizan el impacto de los valores atípicos por lo que son válidos para calcular el tiempo de ejecución.
 
 Ahora se le invita a realizar los siguientes ejercicios:
-#Ejercicios:
 
-A continuación, se le brinda un conjunto de Benchmarks que deberá ejecutar en Google Colab.
+#Ejercicios
+#Ejercicio 1
+A continuación, se le brinda un conjunto de Benchmarks:
 ```python
 import numpy as np
 
@@ -131,4 +132,10 @@ def benchmark_disk_io():
 
 ```
 
-Se le pide
+Se le pide:
+1. Identificar qué componente del sistema de cómputo se está evaluando en cada benchmark
+2. Ejecutar y extraer los tiempos de ejecución característicos de la función en Google Colab. Puede utilizar 50 iteraciones y extraer la mediana.
+3. Ejecutar y extraer los tiempos de ejecución característicos de la función en dos computadoras distintas
+4. Hacer un análisis basado en los ratios relativos y general para hallar en qué computadora se ejecuta mejor cada benchmark y qué computadora es mejor (o peor) tomando como referencia lo ejecutado en Google Colab.
+
+
