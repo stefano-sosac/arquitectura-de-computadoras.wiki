@@ -47,4 +47,6 @@ Aplicando la fórmula para hallar el ratio general:
 $$(1.70 \times 1.77 \times 1.20)^{\frac{1}{3}} = 1.53$$
 $$(1.17 \times 2.45 \times 1.23)^{\frac{1}{3}} = 2.90$$
 
+La computadora A es, en promedio, 1.53 más rápida que el sistema actual, mientras que la computadora B es, en promedio, 2.90 más rápida que la referencia. Por tanto, para este caso particular, la computadora B sería la más adecuada.
+
 
