@@ -51,6 +51,9 @@ La computadora A es, en promedio, 1.53 más rápida que el sistema actual, mient
 
 ##Variaciones del tiempo de ejecución
 De forma práctica, el tiempo de ejecución no suele ser estable sobretodo cuando el sistema operativo tiene más componentes de hardware y softwares complejos que utilizar. Analicemos el siguiente ejemplo:
+
+Se le brinda un código en Python que calcula el factorial de forma iterativa. La implementación de este código está diseñado específicamente para ser de alta carga computacional y no se encuentra optimizado. El código ejecutará la función 50 veces y se mostrará el tiempo de ejecución de todas las iteraciones: 
+
 ```python
 import time
 import matplotlib.pyplot as plt
@@ -87,3 +90,8 @@ plt.legend()
 plt.show()
 plt.close()
 ```
+
+Al ejecutar este código en Google Colab, se obtendrá el siguiente resultado:
+![image](https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/041172c2-ed43-4f4d-8db1-4a50a6a176c0)
+
+Tal como se observa, los tiempos de ejecución no son muy estables; por tanto, es necesario utilizar un único que valor que sea lo suficientemente representativo del tiempo de ejecución del sistema de cómputo.
