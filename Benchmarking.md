@@ -5,6 +5,7 @@ El rendimiento de una computadora se puede definir como cuánto tiempo toma real
   <img src="https://github.com/stefano-sosac/arquitectura-de-computadoras/assets/25858803/ab89f71e-25ed-4df5-ac20-2bda120fe5cf" width="300">
 </p>
 
+
 En concreto, Hennessy & Patterson plantean que la mejor forma de medir el performance es el tiempo de ejecución de programas reales. Estos programas incluyen actividades como almacenamiento, acceso a memoria, actividades de I/O, overhead por el sistema operativo, entre otros.
 
 La motivación principal de evaluar el rendimiento es la comparación entre computadoras para evaluar una nueva. Esto permite al usuario entender una perspectiva global sobre qué tan bueno es un nuevo sistema utilizando programas que ya involucran diferentes características de una computadora. Estos programas se conocen como "Benchmarks"
