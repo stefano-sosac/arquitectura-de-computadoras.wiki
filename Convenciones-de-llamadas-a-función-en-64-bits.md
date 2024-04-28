@@ -205,7 +205,7 @@ Código en ensamblador que calcula norma-2 de un vector de _floats_. A esta oper
 asmFloatNormTwo:
 	xorpd	xmm0,	xmm0
 	xorpd	xmm1,	xmm1
-	cmp	rdx,	0
+	cmp	rsi,	0
 	je	done
 next:
 	movss	xmm0,	[rdi]
