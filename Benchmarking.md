@@ -21,7 +21,7 @@ Si consideramos que diferentes benchmarks pueden brindar información sobre el d
 
 Siendo $n$, $r_i$ y $R$ el número de benchmarks, el ratio de cada benchmark y el ratio total, respectivamente.
 
-##Ejemplo
+## Ejemplo
 
 Se requiere hacer la adquisición de un nuevo sistema de cómputo. Para ello, se han medido los tiempos de ejecución de los benchmark test_cache, image_visualization y storage_latency en el sistema que se desea reemplazar. Entre las opciones de adquisición se cuenta con las computadoras A y B en las cuales también se han medido los tiempos de ejecución de los benchmarks codificados. Los resultados se adjuntan en la siguiente Tabla:
 
@@ -33,7 +33,7 @@ Se requiere hacer la adquisición de un nuevo sistema de cómputo. Para ello, se
 
 Se pide evaluar qué computadora sería la más conveniente para reemplazar al sistema actual.
 
-###Solución
+### Solución
 Primero se evaluará el ratio de cada benchmark:
 
 | Benchmark             | Ratio A ($r_{i}$)|Ratio B ($r_{i}$)|
@@ -100,8 +100,8 @@ Linda Null menciona que ante diferentes tiempos de ejecución se suele tomar la 
 
 Ahora se le invita a realizar los siguientes ejercicios:
 
-#Ejercicios
-#Ejercicio 1
+# Ejercicios
+# Ejercicio 1
 A continuación, se le brinda un conjunto de Benchmarks:
 ```python
 import numpy as np
