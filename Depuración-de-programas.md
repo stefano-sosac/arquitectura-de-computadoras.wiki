@@ -17,7 +17,7 @@
 
 Depurar (_debug_) un programa con fallas (_bugs_) es el proceso de confirmar, sentencia por sentencia, que los supuestos que afirmamos que hace el programa se cumplen. Cuando se ubica la línea exacta de código en la cual esos supuestos no se cumplen, es cuando se afirma que se ha detectado la falla (_bug_).
 
-GDB (_GNU Project debugger_) permite entender que es lo que sucede al interior de un programa cuando se está ejecutando, o analizar el estado del mismo cuando ocurre alguna falla. GDB puede realizar una serie de tareas que permiten la correcta depuración del código fuente. GDB puede realizar una serie de tareas que permiten la correcta depuración del código fuente. Entre ellas tenemos:
+GDB (_GNU Project debugger_) permite entender que es lo que sucede al interior de un programa cuando se está ejecutando, o analizar el estado del mismo cuando ocurre alguna falla. GDB puede realizar una serie de tareas que permiten la correcta depuración del código fuente. Entre ellas tenemos:
 
 * Iniciar un programa especificando las condiciones que puedan afectar su funcionamiento.
 * Detener el programa cuando alguna condición se cumpla.
