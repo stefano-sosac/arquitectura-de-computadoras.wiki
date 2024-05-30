@@ -249,11 +249,6 @@ La política de write-allocate se usa junto con write-back. Cuando se escribe en
 Con la política de write-around, las escrituras se realizan directamente en la memoria principal, omitiendo la caché. Esto evita llenar la caché con datos que no se van a reutilizar, lo que puede ser útil si la escritura es única y no se espera que se lea pronto.
 
 
-
-
-
-
-
 # Ejercicios de aplicación
 
 A continuación, se dará un conjunto de ejercicios relacionados a la explicación del tema.
