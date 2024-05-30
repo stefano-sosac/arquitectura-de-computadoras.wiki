@@ -238,7 +238,7 @@ La idea de este mapeo es establecer cuántas vías existen en cada conjunto. Par
 
 ### Ejemplo
 
-Un sistema direccionable por byte cuenta con 
+Un sistema direccionable por byte cuenta con 16 MiB de almacenamiento. Adicionalmente, cuenta con una memoria caché de 32 KiB de tamaño y cada bloque de la caché cuenta con una capacidad de 128 bytes. Si el sistema utiliza un mapeo de 16 vías, hallar el formato correspondiente.
 
 # Políticas de Escritura de Caché
 
