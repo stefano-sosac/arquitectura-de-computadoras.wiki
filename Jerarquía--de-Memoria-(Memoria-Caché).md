@@ -238,6 +238,7 @@ La idea de este mapeo es establecer cuántas vías existen en cada conjunto. Par
 
 ### Ejemplo
 
+Un sistema direccionable por byte cuenta con 
 
 # Políticas de Escritura de Caché
 
@@ -245,14 +246,14 @@ Las políticas de escritura de caché se refieren a cómo se gestionan los datos
 
 ## Write-Through
 
-Esta política asegura que todas las escrituras a la caché se realicen simultáneamente en la memoria principal. Esto mantiene la coherencia de los datos, pero puede resultar en escrituras más lentas.
+Esta política asegura que todas las escrituras a la caché se realicen simultáneamente en la memoria principal. Esto mantiene la coherencia de los datos, pero puede resultar en escrituras más lentas debido a que se pueden generar cuellos de botella.
 
 ## Write-back
-En write-back, las escrituras se realizan solo en la caché. La actualización en la memoria principal se retrasa hasta que el bloque de caché necesita ser reemplazado. Esto se marca con un "dirty bit". Cuando el bloque se reemplaza, si el dirty bit está activado, entonces se escribe en la memoria principal.
+En write-back, las escrituras se realizan solo en la caché. La actualización en la memoria principal se retrasa hasta que el bloque de caché necesita ser reemplazado. Esto se marca con un "dirty bit". Cuando el bloque se reemplaza, si el dirty bit está activado, entonces se escribe en la memoria principal, de lo contrario, la data se perdería.
 
 ## Write-Allocate
 
-La política de write-allocate se usa junto con write-back. Cuando se escribe en una dirección de memoria que no está en la caché, se carga ese bloque en la caché antes de realizar la escritura. Este enfoque es opuesto al de write-around.
+La política de write-allocate se usa junto con write-back. Cuando se escribe en una dirección de memoria que no está en la caché, se carga ese bloque en la caché antes de realizar la escritura en la memoria principal. Este enfoque es opuesto al de write-around.
 
 ## Write-Around
 
