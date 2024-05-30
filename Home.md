@@ -15,8 +15,7 @@ Bienvenidos al curso de Arquitectura de Computadoras. El material desarrollado e
 | Calling conventions           | [Link](Convenciones-de-llamadas-a-función-en-64-bits) |
 | Inspección de objetos binarios y análisis de funciones| [Link](Inspección-de-objetos-binarios-y-análisis-de-código-en-lenguaje-ensamblador-x86)
 | SIMD                          | [Link](SIMD-(Single-Instruction-Multiple-Data))             |
-| Jerarquía de Memoria (Memoria Caché)
-            | [Link](Jerarquía--de-Memoria-(Memoria-Caché))                                             |
+| Jerarquía de Memoria (Memoria Caché)| [Link](Jerarquía--de-Memoria-(Memoria-Caché))                                             
 | Memoria Virtual|[Link](Memoria-Virtual)
 | Paralelismo|
 
