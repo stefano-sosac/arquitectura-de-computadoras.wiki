@@ -108,7 +108,6 @@ Así mismo, es importante definir los siguientes términos:
 
 * Etiqueta: Se usa para identificar si los datos que se buscan están en la caché y para verificar si la información es la correcta. La cantidad de bits destinada a la etiqueta dependerá del tamaño de la memoria principal, así como del tipo de mapeo.
 
-
 ## Mapeo Directo
 Es la forma más sencilla de asignar una posición de la caché a cada valor de palabra de la memoria principal. Consiste en asignar una posición de la caché basándose en la dirección de dicha palabra. Este método se denomina Mapeo directo, puesto que cada posición de MP se mapea “directamente” con una posición en la memoria caché.
 
@@ -228,6 +227,18 @@ Figura 7. Estado de la memoria caché después de llamar a la dirección 0xE usa
 A continuación, se le invita a brindar el estado final de la memoria caché para los accesos a las direcciones: 0x6, 0xA, 0xD y 0x5.
 
 # Mapeo Asociativo por N - vías
+
+El mapeo asociativo por N-vías tiene como objetivo combinar los dos enfoques anteriores. Para ello, la propuesta del formato cambia a lo siguiente:
+
+1. Cantidad de bits para representar la dirección física
+2. Cantidad de bits para representar la cantidad de conjuntos
+3. Cantidad de bits para representar la desplazamiento
+4. Cantidad de bits para representar la etiqueta
+
+La idea de este mapeo es establecer cuántas vías existen en cada conjunto. Para ello, se define vías como la cantidad de bloques que existen en cada conjunto.
+
+### Ejemplo
+
 
 # Políticas de Escritura de Caché
 
