@@ -195,7 +195,7 @@ Por tanto el formato quedaría de la siguiente manera:
 Una vez identificado el formato partiremos nuevamente de la distribución mostrada en la Figura 2 (memoria caché vacía). Por tanto, si se realiza el llamado a la dirección 0x3, debería suceder lo siguiente:
 
 | Dirección Hexadecimal| Dirección en binario| Etiqueta (2)| Desplazamiento (2)| Hit/Miss|
-|:-------------:|:-----------:|:-------------------:|:-------------------:| : ---- :|
+|:--------------------:|:-------------------:|:-----------:|:-----------------:|:-------:|
 |0x3|0011|00|11| Miss|
 
 Como se observa, ahora la etiqueta contiene los bits 00. Por tanto, si bien el contenido es el mismo que el mapeo directo el almacenamiento de la etiqueta es diferente (Ver Figura 5).
