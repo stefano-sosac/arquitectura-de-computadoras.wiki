@@ -247,6 +247,15 @@ Por dato, la cantidad de bits que se necesita para representar todas las direcci
 
 Recordar que el valor de la etiqueta es siempre la cantidad sobrante de bits.
 
+## Ejercicio 
+
+Una computadora direccionable por byte tiene una Memoria Caché que consta de 8 bloques de 4 bytes cada uno. Si cada dirección se puede representar con 8 bits y la MC está originalmente vacía. Se le pide lo siguiente:
+
+* Formato de mapeo directo, asociativo y asociativo por 2 vías.
+
+* Realizar un bosquejo de la MC cuando la memoria accede a las siguientes direcciones: 0x06, 0x0A, 0x0B,0x0C, 0x1A, 0x1F, 0x05, 0x08, 0x01F. Utilizando los mapeos previos. En caso necesite reemplazar algún bloque en los mapeos asociativos se debe utilizar FIFO. Además, hallar el hit y el miss ratio.
+
+
 # Políticas de Escritura de Caché
 
 Las políticas de escritura de caché se refieren a cómo se gestionan los datos entre la caché y la memoria principal cuando se realizan operaciones de escritura. Estas políticas son fundamentales para el rendimiento y la coherencia de los sistemas de computadoras.
