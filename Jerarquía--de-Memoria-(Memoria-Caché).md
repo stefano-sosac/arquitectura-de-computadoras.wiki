@@ -259,7 +259,7 @@ Una computadora direccionable por byte tiene una Memoria Caché que consta de 8 
 ## **Niveles de memoria caché, tamaños y mapeos**
 ```bash
 getconf -a | grep CACHE
-
+```
 # Políticas de Escritura de Caché
 
 Las políticas de escritura de caché se refieren a cómo se gestionan los datos entre la caché y la memoria principal cuando se realizan operaciones de escritura. Estas políticas son fundamentales para el rendimiento y la coherencia de los sistemas de computadoras.
