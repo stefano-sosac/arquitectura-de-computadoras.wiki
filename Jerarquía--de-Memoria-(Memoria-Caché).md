@@ -255,6 +255,10 @@ Una computadora direccionable por byte tiene una Memoria Caché que consta de 8 
 
 * Realizar un bosquejo de la MC cuando la memoria accede a las siguientes direcciones: 0x06, 0x0A, 0x0B,0x0C, 0x1A, 0x1F, 0x05, 0x08, 0x01F. Utilizando los mapeos previos. En caso necesite reemplazar algún bloque en los mapeos asociativos se debe utilizar FIFO. Además, hallar el hit y el miss ratio.
 
+# Características de la Jerarquía de Memoria en una computadora
+## **Niveles de memoria caché, tamaños y mapeos**
+```bash
+getconf -a | grep CACHE
 
 # Políticas de Escritura de Caché
 
@@ -274,6 +278,8 @@ La política de write-allocate se usa junto con write-back. Cuando se escribe en
 ## Write-Around
 
 Con la política de write-around, las escrituras se realizan directamente en la memoria principal, omitiendo la caché. Esto evita llenar la caché con datos que no se van a reutilizar, lo que puede ser útil si la escritura es única y no se espera que se lea pronto.
+
+
 
 
 # Ejercicios de aplicación
