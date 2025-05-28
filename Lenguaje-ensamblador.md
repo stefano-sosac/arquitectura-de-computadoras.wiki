@@ -489,3 +489,11 @@ _start:
 	syscall
 ```
 # Ejercicios
+## Ejercicio 1
+Codificar un programa en lenguaje ensamblador que contenga en la sección de datos 10 números de tipo word y verifique cuantos pares e impares existen.
+## Ejercicio 2
+Codificar un programa en lenguaje ensamblador que calcule la moda de un conjunto de números declarados en la sección de datos.
+## Ejercicio 3
+Codificar un programa en lenguaje ensamblador que cuente cuantas letras repetidas tiene la frase "Arquitectura de Computadoras"
+## Ejercicio 4
+Codificar un programa en lenguaje ensamblador que retorne el equivalente ascii de la palabra "tortilla"
