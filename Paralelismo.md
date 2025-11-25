@@ -84,12 +84,13 @@ SUP = Ts / Tm
 
 Idealmente: SUP = N
 
-En la práctica, si s es la fracción serial: Tm = (s)(Ts) + (1-s) Ts / N
+En la práctica, sea f' la fracción serial: Tm = (f')(Ts) + (1-f') Ts / N
 
-Por Amdahl: SUP = 1 / (s + (1-f’) / N)
+Por Amdahl: SUP = 1 / (f' + (1-f’) / N)
 
 Despejando: f’ = (1 / SUP - 1 / N) / (1 - 1 / N)
 
+A diferencia de las leyes anteriores, esta ley busca predecir la fracción serial efectiva, la cual incluye overhead, sincronización, comunicación, entre otros.
 
 ## Isoeficiencia
 - Esta métrica está propuesta para evaluar la escalabilidad de algoritmos paralelos.
