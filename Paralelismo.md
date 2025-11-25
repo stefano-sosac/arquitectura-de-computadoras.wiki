@@ -77,6 +77,7 @@ inherentemente secuencial. Por tanto, no se calcula propiamente un SUP pero sí 
 - La diferencia con la ley de Amdahl es que Karp-Flatt reconoce que la fracción paralelizable no está libre de ser afectada por carga de trabajo y arquitectura del sistema. 
 
 Ts: Tiempo sin mejora
+
 Tm: Tiempo con mejora
 
 SUP = Ts / Tm
