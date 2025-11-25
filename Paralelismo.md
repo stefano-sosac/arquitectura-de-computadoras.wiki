@@ -76,11 +76,14 @@ Scaled SUP = (s + Np) / (s+p) = (s + Np) = Ns + N(1-s) + Np = N + (1-N)s
 inherentemente secuencial. Por tanto, no se calcula propiamente un SUP pero sí ayuda a entender la eficiencia del paralelismo en un programa.
 - La diferencia con la ley de Amdahl es que Karp-Flatt reconoce que la fracción paralelizable no está libre de ser afectada por carga de trabajo y arquitectura del sistema. 
 
-SUP = Tiempo sin mejora (Ts) / Tiempo con mejora (Tm)
+Ts: Tiempo sin mejora
+Tm: Tiempo con mejora
+
+SUP = Ts / Tm
 
 Idealmente: SUP = N
 
-En la práctica, si asumimos f’ como fracción serial: Tm = (f’)(Ts) + (f’) Ts/N
+En la práctica, si f' es la fracción serial: Tm = (f’)(Ts) + (f’) Ts/N
 
 Por Amdahl: SUP = 1/(f’+(1-f’)/N)
 
