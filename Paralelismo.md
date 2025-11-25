@@ -92,7 +92,7 @@ Despejando: f’ = (1 / SUP - 1 / N) / (1 - 1 / N)
 
 A diferencia de las leyes anteriores, esta ley busca predecir la fracción serial efectiva, la cual incluye overhead, sincronización, comunicación, entre otros.
 
-## Isoeficiencia
+<!-- ## Isoeficiencia
 - Esta métrica está propuesta para evaluar la escalabilidad de algoritmos paralelos.
 - La idea es evaluar el aumento de tamaño del problema y el número de procesadores mientras se mantiene una eficiencia constante.
-- Busca responder la pregunta ¿cuánto más necesito aumentar el tamaño del problema para mantener la misma eficiencia de un algoritmo paralelo?
+- Busca responder la pregunta ¿cuánto más necesito aumentar el tamaño del problema para mantener la misma eficiencia de un algoritmo paralelo?-->
