@@ -14,15 +14,23 @@ Problemas que se solucionan:
 
 # Arquitectura de procesadores - Tecnología
 1. Paralelismo a nivel de bit
-* Realizar cálculos con varios bits en simultáneo.
-* Máximo valor para arquitecturas actuales → 64 bits.
+   - Realizar cálculos con varios bits en simultáneo.
+   - Máximo valor para arquitecturas actuales → 64 bits.
+
 2. Paralelismo por pipeline
-* De 2 a 26 etapas. Dependiente de la arquitectura (RISC o CISC).
-* Superpipelining → pipelines en paralelo.
-* ¿Problemas? → dependencia de datos.
+   - De 2 a 26 etapas, dependiente de la arquitectura (RISC o CISC).
+   - Superpipelining → pipelines más profundos y rápidos.
+   - Problemas:
+     - Dependencias de datos
+     - Riesgos estructurales
+     - Riesgos de control (saltos)
+
 3. Paralelismo por múltiples unidades funcionales
-* Diferentes unidades (e.g. ALU, FPU, unidades de salto, load/store) trabajando en paralelo.
-* Procesadores superescalares y VLIW (Very Long Instruction Word) → restricciones según la dependencia de datos.
+   - Diferentes unidades trabajando en paralelo: ALU, FPU, unidades de salto, load/store.
+   - Arquitecturas superescalares y VLIW (Very Long Instruction Word).
+   - Restricciones: ILP disponible y dependencias de datos.
+   - Emisión simple vs. emisión múltiple (1, 2, 3 o más instrucciones por ciclo).
+
 4. Paralelismo por procesos o Thread Level Parallelism (TLP)
    - Ejecución simultánea de múltiples hilos o procesos independientes.
    - Hilos comparten memoria; procesos no.
@@ -37,11 +45,9 @@ Problemas que se solucionan:
    - Caches compartidas → coherencia con MESI/MOESI.
    - Escala bien cuando las tareas son independientes.
 
-Las formas de paralelismo previamente mencionadas asumen un control de
-flujo single sequential por el compilador. Esto determina el orden de
+# Consideraciones
+Las formas de paralelismo previamente mencionadas asumen un control de flujo single sequential por el compilador. Esto determina el orden de
 ejecución.
-- Desde el punto de vista del programador tiene la ventaja de programación
-secuencial y ejecución de instrucciones en paralelo.
-- Límites alcanzados - Ley de Moore → incrementar el tamaño de la memoria
-caché (más transistores en el integrado de Si)
+- Desde el punto de vista del programador tiene la ventaja de programación secuencial y ejecución de instrucciones en paralelo.
+- Límites alcanzados - Ley de Moore → incrementar el tamaño de la memoria caché (más transistores en el integrado de Si)
 - ¿Problema? Penalización por mayores tiempos de acceso.
