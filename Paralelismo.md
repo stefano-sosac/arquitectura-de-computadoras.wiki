@@ -96,3 +96,49 @@ A diferencia de las leyes anteriores, esta ley busca predecir la fracción seria
 - Esta métrica está propuesta para evaluar la escalabilidad de algoritmos paralelos.
 - La idea es evaluar el aumento de tamaño del problema y el número de procesadores mientras se mantiene una eficiencia constante.
 - Busca responder la pregunta ¿cuánto más necesito aumentar el tamaño del problema para mantener la misma eficiencia de un algoritmo paralelo?-->
+
+
+# ¿Qué significa usar `multiprocessing` en Python?
+
+`multiprocessing` es un módulo de Python que permite ejecutar varias funciones al mismo tiempo usando **procesos independientes**.  
+Cada proceso tiene su propia memoria y puede ejecutarse en un **núcleo distinto del CPU**, logrando **paralelismo real**.
+
+Cuando usamos `multiprocessing`:
+
+- El programa principal crea **procesos hijos**.
+- Cada proceso hijo ejecuta una función específica.
+- Los procesos pueden ejecutarse **en paralelo**, aprovechando varios núcleos.
+- Cada proceso tiene su **propio espacio de memoria**, separado del proceso padre.
+- Para coordinar la ejecución, se usa:
+  - `start()` → iniciar el proceso
+  - `join()` → esperar a que termine
+- No comparten variables por defecto, por lo que la comunicación debe hacerse mediante:
+  - `Queue`
+  - `Pipe`
+  - `Value`
+  - `Array`
+  - `Manager()`
+
+## ¿Por qué usar `multiprocessing`?
+
+Se utiliza cuando necesitamos **acelerar tareas CPU-bound**, como:
+
+- Cálculos matemáticos pesados  
+- Procesamiento de imágenes o señales  
+- Simulaciones numéricas  
+- Algoritmos que consumen mucho CPU  
+
+El módulo permite dividir el trabajo en partes y ejecutarlas en paralelo, reduciendo significativamente el tiempo de ejecución cuando hay varios núcleos disponibles.
+
+## Ejemplo mínimo
+
+```python
+import multiprocessing as mp
+
+def worker(n):
+    print(f"Proceso ejecutando tarea {n}")
+
+if __name__ == "__main__":
+    p = mp.Process(target=worker, args=(5,))
+    p.start()
+    p.join()
