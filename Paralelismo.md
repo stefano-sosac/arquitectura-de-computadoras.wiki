@@ -98,7 +98,7 @@ A diferencia de las leyes anteriores, esta ley busca predecir la fracción seria
 - Busca responder la pregunta ¿cuánto más necesito aumentar el tamaño del problema para mantener la misma eficiencia de un algoritmo paralelo?-->
 
 
-# ¿Qué significa usar `multiprocessing` en Python?
+# Multiprocessing
 
 `multiprocessing` es un módulo de Python que permite ejecutar varias funciones al mismo tiempo usando **procesos independientes**.  
 Cada proceso tiene su propia memoria y puede ejecutarse en un **núcleo distinto del CPU**, logrando **paralelismo real**.
