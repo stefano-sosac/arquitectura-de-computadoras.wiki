@@ -66,4 +66,12 @@ Figura: (Izquierda) Representación gráfica de la postulación de la Ley de Amd
 
 ## Ley de Karp-Flat
 
+- Es una métrica alternativa para medir el rendimiento de un algoritmo paralelo propuesto por Alan H. Karp y Horace P. Flatt
+- Se introduce el concepto de “fracción serial determinada”, el cual es una medida de la fracción de la ejecución de un programa paralelo que es
+inherentemente secuencial. Por tanto, no se calcula propiamente un SUP pero sí ayuda a entender la eficiencia del paralelismo en un programa.
+- La diferencia con la ley de Amdahl es que Karp-Flatt reconoce que la fracción paralelizable no está libre de ser afectada por carga de trabajo y arquitectura del sistema. 
+
 ## Isoeficiencia
+- Esta métrica está propuesta para evaluar la escalabilidad de algoritmos paralelos.
+- La idea es evaluar el aumento de tamaño del problema y el número de procesadores mientras se mantiene una eficiencia constante.
+- Busca responder la pregunta ¿cuánto más necesito aumentar el tamaño del problema para mantener la misma eficiencia de un algoritmo paralelo?
