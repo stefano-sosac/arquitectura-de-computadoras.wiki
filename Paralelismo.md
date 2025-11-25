@@ -57,6 +57,13 @@ ejecución.
 ## Ley de Amdalh
 
 ## Ley de Gustafson (Gustafson-Barsis)
+- Nace como respuesta a la Ley de Amdahl.
+- Su definición no está basada en el tiempo de ejecución sino en la cantidad de trabajo que se puede ahorrar ante el procesamiento paralelo.
+- Esta ley postula que a medida que aumentamos el tamaño total de los problemas a resolver, se aprovecha de manera efectiva la computación paralela.
+<img width="1177" height="226" alt="image" src="https://github.com/user-attachments/assets/c6eb16cd-8c3a-48e3-90b4-59f038182eb7" />
+
+
+
 
 ## Ley de Karp-Flat
 
