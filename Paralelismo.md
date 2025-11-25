@@ -51,3 +51,13 @@ ejecución.
 - Desde el punto de vista del programador tiene la ventaja de programación secuencial y ejecución de instrucciones en paralelo.
 - Límites alcanzados - Ley de Moore → incrementar el tamaño de la memoria caché (más transistores en el integrado de Si)
 - ¿Problema? Penalización por mayores tiempos de acceso.
+
+# Métricas para evaluar el nivel de paralelismo
+
+## Ley de Amdalh
+
+## Ley de Gustafson (Gustafson-Barsis)
+
+## Ley de Karp-Flat
+
+## Isoeficiencia
