@@ -84,11 +84,11 @@ SUP = Ts / Tm
 
 Idealmente: SUP = N
 
-En la práctica, si f' es la fracción serial: Tm = (f’)(Ts) + (f’) Ts/N
+En la práctica, si s es la fracción serial: Tm = (s)(Ts) + (1-s) Ts / N
 
-Por Amdahl: SUP = 1/(f’+(1-f’)/N)
+Por Amdahl: SUP = 1 / (s + (1-f’) / N)
 
-Despejando: f’ = (1/SUP-1/N)/(1-1/N)
+Despejando: f’ = (1 / SUP - 1 / N) / (1 - 1 / N)
 
 
 ## Isoeficiencia
