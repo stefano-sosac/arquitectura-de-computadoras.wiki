@@ -71,6 +71,17 @@ Figura: (Izquierda) Representación gráfica de la postulación de la Ley de Amd
 inherentemente secuencial. Por tanto, no se calcula propiamente un SUP pero sí ayuda a entender la eficiencia del paralelismo en un programa.
 - La diferencia con la ley de Amdahl es que Karp-Flatt reconoce que la fracción paralelizable no está libre de ser afectada por carga de trabajo y arquitectura del sistema. 
 
+SUP = Tiempo sin mejora (Ts) / Tiempo con mejora (Tm)
+
+Idealmente: SUP = N
+
+En la práctica, si asumimos f’ como fracción serial: Tm = (f’)(Ts) + (f’) Ts/N
+
+Por Amdahl: SUP = 1/(f’+(1-f’)/N)
+
+Despejando: f’ = (1/SUP-1/N)/(1-1/N)
+
+
 ## Isoeficiencia
 - Esta métrica está propuesta para evaluar la escalabilidad de algoritmos paralelos.
 - La idea es evaluar el aumento de tamaño del problema y el número de procesadores mientras se mantiene una eficiencia constante.
