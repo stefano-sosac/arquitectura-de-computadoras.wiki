@@ -13,14 +13,14 @@ Problemas que se solucionan:
 * Problemas que deben solucionarse en tiempos altamente restrictivos
 
 # Arquitectura de procesadores - Tecnología
-Paralelismo a nivel de bit
-Realizar cálculos con varios bits en simultáneo.
-Máximo valor para arquitecturas actuales → 64 bits.
+1. Paralelismo a nivel de bit
+* Realizar cálculos con varios bits en simultáneo.
+* Máximo valor para arquitecturas actuales → 64 bits.
 2. Paralelismo por pipeline
-De 2 a 26 etapas. Dependiente de la arquitectura (RISC o CISC).
-Superpipelining → pipelines en paralelo.
-¿Problemas? → dependencia de datos.
+* De 2 a 26 etapas. Dependiente de la arquitectura (RISC o CISC).
+* Superpipelining → pipelines en paralelo.
+* ¿Problemas? → dependencia de datos.
 3. Paralelismo por múltiples unidades funcionales
-Diferentes unidades (e.g. ALU, FPU, unidades de salto, load/store) trabajando en paralelo.
-Procesadores superescalares y VLIW (Very Long Instruction Word) → restricciones según la dependencia de datos.
+* Diferentes unidades (e.g. ALU, FPU, unidades de salto, load/store) trabajando en paralelo.
+* Procesadores superescalares y VLIW (Very Long Instruction Word) → restricciones según la dependencia de datos.
 4. Paralelismo por procesos o thread level
