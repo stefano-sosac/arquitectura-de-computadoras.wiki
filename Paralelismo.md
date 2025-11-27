@@ -174,7 +174,7 @@ if __name__ == "__main__":
 
     # Speedup
     print(f"\nSpeedup aproximado: {t_seq / t_par:.2f}")
-
+```
 
 # Ejemplo Matriz-Vector
 ```python
@@ -247,3 +247,4 @@ if __name__ == "__main__":
     print("\n=== Validación numérica ===")
     print("Max diferencia secuencial :", diff_seq)
     print("Max diferencia paralelo   :", diff_par)
+```
