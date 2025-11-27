@@ -176,3 +176,74 @@ if __name__ == "__main__":
     print(f"\nSpeedup aproximado: {t_seq / t_par:.2f}")
 
 
+# Ejemplo Matriz-Vector
+```python
+
+import time
+import numpy as np
+from multiprocessing import Pool, cpu_count
+from itertools import repeat
+
+# Matriz - Vector
+def matvec_python(mat, vec, out):
+    for j in range(len(vec)):
+        acc = 0
+        for i in range(len(vec)):
+            acc += mat[j, i] * vec[i]
+        out[j] = acc
+
+# vector - vector - para ser usado por multiprocessing
+def dot_worker(row, vec):
+    s = 0
+    for i in range(len(vec)):
+        s += row[i] * vec[i]
+    return s
+
+# Versión paralela con multiprocessing
+def matvec_parallel(mat, vec, num_procs):
+    with Pool(processes=num_procs) as p:
+        args = zip(mat, repeat(vec))
+        result = p.starmap(dot_worker, args)
+    return result
+
+
+if __name__ == "__main__":
+    M = 2048
+    N = 2048
+
+    # Matriz y vector 
+    A = np.random.randint(9, size=(M, N))
+    x = np.random.randint(9, size=(N,))
+    out_python = np.zeros_like(x)
+
+    # 1. NumPy (baseline)
+    t0 = time.perf_counter()
+    y_numpy = A.dot(x)
+    t1 = time.perf_counter()
+
+    # 2. Secuencial Python
+    t2 = time.perf_counter()
+    matvec_python(A, x, out_python)
+    t3 = time.perf_counter()
+
+    # 3. Paralelo Python (multiprocessing)
+    NUM_PROCS = cpu_count()       # usa todos los cores disponibles
+    t4 = time.perf_counter()
+    y_parallel = matvec_parallel(A, x, NUM_PROCS)
+    t5 = time.perf_counter()
+
+    # -------------------------
+    # Resultados
+    # -------------------------
+    print("\n=== Tiempos (en segundos) ===")
+    print(f"NumPy dot            : {t1 - t0:.4f} s")
+    print(f"Secuencial Python    : {t3 - t2:.4f} s")
+    print(f"Paralelo ({NUM_PROCS} procesos): {t5 - t4:.4f} s")
+
+    # Validación
+    diff_seq = np.max(np.abs(out_python - y_numpy))
+    diff_par = np.max(np.abs(np.array(y_parallel) - y_numpy))
+
+    print("\n=== Validación numérica ===")
+    print("Max diferencia secuencial :", diff_seq)
+    print("Max diferencia paralelo   :", diff_par)
